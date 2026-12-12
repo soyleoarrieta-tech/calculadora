@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Calculadora gratis de Wall Street con Leo: armá tu portafolio según tu edad y mirá cuánto puede crecer tu dinero.">
 <meta property="og:title" content="Calculadora de tu portafolio · Wall Street con Leo">
 <meta property="og:description" content="Gratis: armá tu portafolio según tu edad y mirá cuánto puede crecer tu dinero. Por @WallStreetConLeo.">
 <meta property="og:image" content="https://soyleoarrieta-tech.github.io/calculadora/img/vista.jpg">
 <meta property="og:url" content="https://soyleoarrieta-tech.github.io/calculadora/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo-oveja-chico.png">
-
+<meta name="description" content="Calculadora gratis de Wall Street con Leo: armá tu portafolio según tu edad y mirá cuánto puede crecer tu dinero.">
 <title>Calculadora de tu portafolio · Wall Street con Leo</title>
 <meta name="claude:search" content="Calculadora gratuita de Wall Street con Leo para armar tu portafolio de inversión: calculás tu reserva, tu reparto entre acciones y defensa según tu edad, armás tu torta con canastas (ETF) o empresas y ves cuánto puede crecer tu dinero con los años. Fondo negro con amarillo, pasos y gráfico de torta. Simulador de interés compuesto y planificador de portafolio.">
 <!-- Calculadora de proyección para la clase del Círculo «Tu portafolio, a la medida de tu piecito» (El Pasante, 11/12/2026).
@@ -73,13 +71,26 @@ tr.hit td{background:rgba(248,186,0,.12)}
 .big2 b{color:var(--y)}
 .chips.e button{font-size:14px}
 .filas{width:100%;margin-top:12px}
-.fila{display:grid;grid-template-columns:1.3fr 1.2fr .8fr .9fr 1fr 30px;gap:8px;align-items:center;margin-top:8px}
+.fila{display:grid;grid-template-columns:26px 1.4fr 1.3fr .8fr 1fr 30px;gap:8px;align-items:center;margin-top:8px}
+.fila .mano{cursor:grab;touch-action:none;user-select:none;color:var(--g);font-size:20px;line-height:1;text-align:center;padding:6px 0;border-radius:8px}
+.fila .mano:hover{color:var(--y);background:#141417}
+.fila.arr{opacity:.55;outline:2px dashed var(--y);border-radius:10px}
+.fila.dest{box-shadow:0 -3px 0 var(--y)}
+.fila.dest-ab{box-shadow:0 3px 0 var(--y)}
+.fila.cab .mano{cursor:default;background:none}
+.herr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rango{display:flex;align-items:center;gap:14px;margin-top:10px}
+.rango input[type=range]{flex:1;accent-color:#22C55E;height:28px}
+.rango b{font-size:26px;color:var(--gr);min-width:44px;text-align:right}
+.vhl{display:grid;grid-template-columns:1fr 190px;gap:8px 12px;align-items:center;margin-top:12px;max-width:540px}
+.vhl input{font:inherit;font-size:15px;font-weight:700;color:var(--w);background:#0C0C0E;border:2px solid var(--line);border-radius:10px;padding:8px;width:100%}
+.vhl span{font-weight:800}
 .fila.cab{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
 .fila input,.fila select{font:inherit;font-size:15px;font-weight:700;color:var(--w);background:#0C0C0E;border:2px solid var(--line);border-radius:10px;padding:8px;width:100%;min-width:0}
 .fila .usd{font-weight:800;text-align:right;font-size:15px}
 .fila .x{background:none;border:0;color:var(--g2);font-size:20px;cursor:pointer}
 .fila .mv{font-size:13px;font-weight:800;text-align:right}
-@media(max-width:620px){.fila{grid-template-columns:1fr 1fr .7fr 30px}.fila .usd,.fila .vh,.fila.cab .h5,.fila.cab .h4{display:none}}
+@media(max-width:620px){.fila{grid-template-columns:24px 1fr 1fr .7fr 28px}.fila .usd,.fila.cab .h4{display:none}.vhl{grid-template-columns:1fr 150px}}
 .add{font:inherit;font-weight:800;font-size:14px;margin-top:12px;padding:8px 14px;border-radius:10px;border:2px dashed var(--line);background:none;color:var(--g);cursor:pointer}
 .torta{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:20px;align-items:center}
 @media(max-width:620px){.torta{grid-template-columns:1fr}}
@@ -136,7 +147,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
         <h3>Paso 2 · <span>tu reparto</span></h3>
         <label>Tu edad</label><div class="in"><input type="number" id="a-edad" value="42" min="18" max="90" step="1"><span>años</span></div>
         <label>Si el mercado cae un 30 %, vos…</label><div class="chips e" id="a-est"><button data-v="-10">😱 Vendo todo (−10)</button><button data-v="0" class="on">😐 Espero</button><button data-v="10">😎 Compro más (+10)</button></div>
-        <label>Satélite (lo de la clase), de cada 100</label><div class="chips e" id="a-sat"><button data-v="0">0</button><button data-v="10" class="on">10</button><button data-v="20">20</button></div>
+        <label>Satélite · Método Oveja Negra (MON), de cada 100 · de 0 a 20</label><div class="rango"><input type="range" id="a-sat" min="0" max="20" step="1" value="10"><b id="a-satv">10</b></div>
         <div class="big2" id="a-plan"></div>
       </div>
     </div>
@@ -146,12 +157,12 @@ tr.hit td{background:rgba(248,186,0,.12)}
       <label>Tu camino (te llena las canastas de ejemplo; después cambiá lo que quieras)</label>
       <div class="chips e" id="a-cam"><button data-v="A">1️⃣ A · Todo en uno</button><button data-v="B" class="on">🧺 B · Con canastas</button><button data-v="C">🏢 C · Con empresas</button></div>
       <div class="filas" id="a-filas"></div>
-      <button class="add" id="a-add">+ Sumar una canasta o empresa</button>
+      <div class="herr"><button class="add" id="a-add">+ Sumar una canasta o empresa</button><button class="add" id="a-ord">↕ Juntar por tipo</button><span class="sub" style="font-size:13px;margin-top:12px">Arrastrá desde ⠿ para mover una fila.</span></div>
       <div class="torta" style="margin-top:16px"><svg id="a-torta" viewBox="-110 -110 220 220"></svg><div><div class="leyt" id="a-ley"></div><div class="big2" id="a-chk"></div></div></div>
     </div>
     <div class="card">
       <h3>Paso 4 · <span>ordená la mochila</span> (una o dos veces por año)</h3>
-      <div class="sub" style="margin-top:8px">Poné en la columna «Vale hoy» lo que vale cada una en tu bróker. Te dice cuánto mover para volver a tu torta.</div>
+      <div class="sub" style="margin-top:8px">Esto no se llena solo: cuando ya tengas tus canastas, abrí tu bróker y copiá cuánto vale hoy cada una. Te dice cuánto mover para volver a tu torta.</div><div class="vhl" id="a-vh"></div>
       <div class="big2" id="a-reb">Todavía no pusiste lo que vale hoy cada una.</div>
     </div>
   </div>
@@ -282,29 +293,43 @@ tr.hit td{background:rgba(248,186,0,.12)}
     }
   }
   // ---- Armá tu portafolio
-  var COL = {n:'#F8BA00', e:'#FB923C', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', s:'Satélite', d:'Defensa', m:'Todo en uno'};
+  var COL = {n:'#F8BA00', e:'#FB923C', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', s:'Satélite · MON', d:'Defensa', m:'Todo en uno'};
   var MIX = {AOA:80, AOR:60, AOM:40, AOK:30};
   var est = 0, sat = 10, cam = 'B', filas = [];
   function plan(){ var acc = Math.max(10, Math.min(100, 110 - num('a-edad') + est)); return {acc:acc, def:100 - acc, sat:Math.min(sat, acc), nuc:acc - Math.min(sat, acc)}; }
   function llenar(){
     var p = plan(), r = function(x){ return Math.round(x); };
     if (cam === 'A'){ var f = p.acc >= 70 ? 'AOA' : p.acc >= 50 ? 'AOR' : p.acc >= 35 ? 'AOM' : 'AOK';
-      filas = [{t:f, k:'m', p:100 - p.sat}]; if (p.sat) filas.push({t:'Lo de la clase', k:'s', p:p.sat}); }
-    else if (cam === 'B') filas = [{t:'VOO', k:'n', p:r(p.nuc*.7)}, {t:'VXUS', k:'n', p:p.nuc - r(p.nuc*.7)}, {t:'Lo de la clase', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.75)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.75)}];
-    else filas = [{t:'VOO', k:'n', p:r(p.nuc*.5)}, {t:'KO', k:'e', p:r(p.nuc*.5/3)}, {t:'PG', k:'e', p:r(p.nuc*.5/3)}, {t:'JNJ', k:'e', p:p.nuc - r(p.nuc*.5) - 2*r(p.nuc*.5/3)}, {t:'Lo de la clase', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.7)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.7)}];
+      filas = [{t:f, k:'m', p:100 - p.sat}]; if (p.sat) filas.push({t:'Método Oveja Negra', k:'s', p:p.sat}); }
+    else if (cam === 'B') filas = [{t:'VOO', k:'n', p:r(p.nuc*.7)}, {t:'VXUS', k:'n', p:p.nuc - r(p.nuc*.7)}, {t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.75)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.75)}];
+    else filas = [{t:'VOO', k:'n', p:r(p.nuc*.5)}, {t:'KO', k:'e', p:r(p.nuc*.5/3)}, {t:'PG', k:'e', p:r(p.nuc*.5/3)}, {t:'JNJ', k:'e', p:p.nuc - r(p.nuc*.5) - 2*r(p.nuc*.5/3)}, {t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.7)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.7)}];
     filas = filas.filter(function(f){ return f.p > 0; }).map(function(f){ f.h = ''; return f; });
     pintarFilas();
   }
   function pintarFilas(){
-    var h = '<div class="fila cab"><div>Canasta o empresa</div><div>Tipo</div><div>De cada 100</div><div class="h4">Dólares</div><div class="h5">Vale hoy</div><div></div></div>';
+    var h = '<div class="fila cab"><div class="mano"></div><div>Canasta o empresa</div><div>Tipo</div><div>De cada 100</div><div class="h4">Dólares</div><div></div></div>';
     filas.forEach(function(f, i){
-      h += '<div class="fila"><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','s','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
-        '</select><input type="number" data-i="'+i+'" data-c="p" value="'+f.p+'" min="0" max="100"><div class="usd" id="u'+i+'"></div><input class="vh" type="number" placeholder="US$" data-i="'+i+'" data-c="h" value="'+f.h+'"><button class="x" data-i="'+i+'">×</button></div>';
+      h += '<div class="fila" data-f="'+i+'"><div class="mano" data-i="'+i+'" title="Arrastrá para mover">⠿</div><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','s','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
+        '</select><input type="number" data-i="'+i+'" data-c="p" value="'+f.p+'" min="0" max="100"><div class="usd" id="u'+i+'"></div><button class="x" data-i="'+i+'">×</button></div>';
     });
     $('a-filas').innerHTML = h;
-    $('a-filas').querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', function(){ var f = filas[+el.dataset.i], c = el.dataset.c; f[c] = (c === 'p') ? (parseFloat(el.value) || 0) : el.value; armar(); }); });
+    $('a-filas').querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', function(){ var f = filas[+el.dataset.i], c = el.dataset.c; f[c] = (c === 'p') ? (parseFloat(el.value) || 0) : el.value; if (c === 't'){ var sp = $('a-vh').children[2 * (+el.dataset.i)]; if (sp) sp.textContent = el.value.replace(/</g,'') || 'Sin nombre'; } armar(); }); });
     $('a-filas').querySelectorAll('.x').forEach(function(b){ b.addEventListener('click', function(){ filas.splice(+b.dataset.i, 1); pintarFilas(); }); });
+    $('a-filas').querySelectorAll('.mano[data-i]').forEach(function(m){ m.addEventListener('pointerdown', arrastrar); });
+    $('a-vh').innerHTML = filas.map(function(f, i){ return '<span>' + (String(f.t).replace(/</g,'') || 'Sin nombre') + '</span><input type="number" min="0" placeholder="US$ que vale hoy" data-i="'+i+'" value="'+f.h+'">'; }).join('');
+    $('a-vh').querySelectorAll('input').forEach(function(el){ el.addEventListener('input', function(){ filas[+el.dataset.i].h = el.value; armar(); }); });
     armar();
+  }
+  function arrastrar(ev){ // mover una fila con el dedo o el mouse
+    ev.preventDefault(); var de = +ev.currentTarget.dataset.i, a = de, cont = $('a-filas');
+    cont.querySelector('[data-f="'+de+'"]').classList.add('arr');
+    function mover(e){ var rs = [].slice.call(cont.querySelectorAll('[data-f]')); a = 0;
+      rs.forEach(function(r, k){ var b = r.getBoundingClientRect(); if (e.clientY > b.top + b.height / 2) a = k; });
+      var b0 = rs[0].getBoundingClientRect(); if (e.clientY < b0.top + b0.height / 2) a = 0;
+      rs.forEach(function(r){ r.classList.remove('dest', 'dest-ab'); }); if (a !== de) rs[a].classList.add(a < de ? 'dest' : 'dest-ab'); }
+    function soltar(){ document.removeEventListener('pointermove', mover); document.removeEventListener('pointerup', soltar); document.removeEventListener('pointercancel', soltar);
+      if (a !== de){ var f = filas.splice(de, 1)[0]; filas.splice(a, 0, f); } pintarFilas(); }
+    document.addEventListener('pointermove', mover); document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
   }
   function partes(){ // reparte cada fila en tipos (la de «todo en uno» se parte en acciones y defensa)
     var out = [];
@@ -314,7 +339,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
   function armar(){
     var g = num('a-gasto'), p = plan(), cap = num('a-cap');
     $('a-res').innerHTML = 'Tu reserva: ' + fmt(g) + ' × 6 = <b>' + fmt(g * 6) + '</b><br><span class="sub">Aparte, en dólares que sacás cuando quieras. No va en el portafolio.</span>';
-    $('a-plan').innerHTML = '110 − ' + num('a-edad') + (est ? (est > 0 ? ' + ' : ' − ') + Math.abs(est) : '') + ' = <b>' + p.acc + '</b> de cada 100 a acciones<br>Tu plan: núcleo <b>' + p.nuc + '</b> · satélite <b style="color:var(--gr)">' + p.sat + '</b> · defensa <b style="color:var(--bl)">' + p.def + '</b>';
+    $('a-plan').innerHTML = '110 − ' + num('a-edad') + (est ? (est > 0 ? ' + ' : ' − ') + Math.abs(est) : '') + ' = <b>' + p.acc + '</b> de cada 100 a acciones<br>Tu plan: núcleo <b>' + p.nuc + '</b> · satélite MON <b style="color:var(--gr)">' + p.sat + '</b> · defensa <b style="color:var(--bl)">' + p.def + '</b>';
     var tot = 0; filas.forEach(function(f, i){ tot += f.p; var u = $('u'+i); if (u) u.textContent = fmt(cap * f.p / 100); });
     var ps = partes(), suma = {n:0, e:0, s:0, d:0}; ps.forEach(function(x){ suma[x.k] += x.p; });
     // torta
@@ -323,13 +348,13 @@ tr.hit td{background:rgba(248,186,0,.12)}
       var c = COL[x.k], op = 1 - 0.18 * (tonos[x.k]++ % 3);
       var d = (x.p >= base - 1e-9) ? 'M0,-100 A100,100 0 1 1 -0.01,-100 Z' : 'M0,0 L' + (100*Math.cos(a0)).toFixed(2) + ',' + (100*Math.sin(a0)).toFixed(2) + ' A100,100 0 ' + big + ' 1 ' + (100*Math.cos(a1)).toFixed(2) + ',' + (100*Math.sin(a1)).toFixed(2) + ' Z';
       svg += '<path d="' + d + '" fill="' + c + '" fill-opacity="' + op + '" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.6"/>';
-      var am = (a0 + a1) / 2; if (x.p/base > .06) svg += '<text x="' + (64*Math.cos(am)).toFixed(1) + '" y="' + (64*Math.sin(am)+4).toFixed(1) + '" fill="#0A0A0A" font-size="11" font-weight="900" text-anchor="middle">' + (x.t.length > 8 ? x.t.slice(0, 7) + '…' : x.t) + '</text>';
+      var am = (a0 + a1) / 2; if (x.p/base > .06) svg += '<text x="' + (64*Math.cos(am)).toFixed(1) + '" y="' + (64*Math.sin(am)+4).toFixed(1) + '" fill="#0A0A0A" font-size="11" font-weight="900" text-anchor="middle">' + (/oveja negra/i.test(x.t) ? 'MON' : x.t.length > 8 ? x.t.slice(0, 7) + '…' : x.t) + '</text>';
       a0 = a1; });
     if (tot < 100) svg += '<path d="M0,0 L' + (100*Math.cos(a0)).toFixed(2) + ',' + (100*Math.sin(a0)).toFixed(2) + ' A100,100 0 ' + ((-Math.PI/2 + 2*Math.PI - a0) > Math.PI ? 1 : 0) + ' 1 0,-100 Z" fill="#26262B"/>';
     svg += '<circle r="38" fill="#09090A" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.6"/><text y="-2" fill="#F7F5EE" font-size="20" font-weight="900" text-anchor="middle">' + Math.round(tot) + '</text><text y="16" fill="#A1A1AA" font-size="9" font-weight="800" text-anchor="middle">DE CADA 100</text>';
     $('a-torta').innerHTML = svg;
     var acc = suma.n + suma.e + suma.s;
-    $('a-ley').innerHTML = [['n','Núcleo · canastas'],['e','Núcleo · empresas'],['s','Satélite'],['d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[0]]+'"></i>'+k[1]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
+    $('a-ley').innerHTML = [['n','Núcleo · canastas'],['e','Núcleo · empresas'],['s','Satélite · MON'],['d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[0]]+'"></i>'+k[1]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
     var msg = '';
     if (Math.round(tot) !== 100) msg = '<span class="no">Tu torta suma ' + Math.round(tot) + ' de cada 100: ' + (tot < 100 ? 'te faltan ' + Math.round(100 - tot) : 'te sobran ' + Math.round(tot - 100)) + '.</span>';
     else { var dif = Math.round(acc - p.acc);
@@ -345,11 +370,12 @@ tr.hit td{background:rgba(248,186,0,.12)}
   }
   function chips(id, fn){ document.querySelectorAll('#' + id + ' button').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('#' + id + ' button').forEach(function(x){ x.classList.toggle('on', x === b); }); fn(b.dataset.v); }); }); }
   chips('a-est', function(v){ est = +v; llenar(); });
-  chips('a-sat', function(v){ sat = +v; llenar(); });
+  $('a-sat').addEventListener('input', function(){ sat = +$('a-sat').value; $('a-satv').textContent = sat; llenar(); });
   chips('a-cam', function(v){ cam = v; llenar(); });
   $('a-edad').addEventListener('input', llenar);
   $('a-gasto').addEventListener('input', armar); $('a-cap').addEventListener('input', armar);
   $('a-add').addEventListener('click', function(){ filas.push({t:'', k:'n', p:0, h:''}); pintarFilas(); });
+  $('a-ord').addEventListener('click', function(){ var o = {m:0, n:1, e:2, s:3, d:4}; filas = filas.map(function(f, i){ return [f, i]; }).sort(function(x, y){ return (o[x[0].k] - o[y[0].k]) || (x[1] - y[1]); }).map(function(x){ return x[0]; }); pintarFilas(); });
   llenar();
 
   document.querySelectorAll('.grid input').forEach(function(i){ i.addEventListener('input', calc); });
