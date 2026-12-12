@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calculadora gratis de Wall Street con Leo: armá tu portafolio según tu edad y mirá cuánto puede crecer tu dinero.">
+<meta property="og:title" content="Calculadora de tu portafolio · Wall Street con Leo">
+<meta property="og:description" content="Gratis: armá tu portafolio según tu edad y mirá cuánto puede crecer tu dinero. Por @WallStreetConLeo.">
+<meta property="og:image" content="https://soyleoarrieta-tech.github.io/calculadora/img/vista.jpg">
+<meta property="og:url" content="https://soyleoarrieta-tech.github.io/calculadora/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-oveja-chico.png">
+
+<title>Calculadora de tu portafolio · Wall Street con Leo</title>
+<meta name="claude:search" content="Calculadora gratuita de Wall Street con Leo para armar tu portafolio de inversión: calculás tu reserva, tu reparto entre acciones y defensa según tu edad, armás tu torta con canastas (ETF) o empresas y ves cuánto puede crecer tu dinero con los años. Fondo negro con amarillo, pasos y gráfico de torta. Simulador de interés compuesto y planificador de portafolio.">
+<!-- Calculadora de proyección para la clase del Círculo «Tu portafolio, a la medida de tu piecito» (El Pasante, 11/12/2026).
+     Interés compuesto mensual con un rendimiento anual parejo. Es una simulación, no una promesa ni una recomendación. -->
+<style>
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-Variable.ttf") format("truetype");font-weight:100 900}
+:root{--bg:#09090A;--bg2:#141417;--line:#2A2A30;--y:#F8BA00;--w:#F7F5EE;--g:#A1A1AA;--g2:#6B6B73;--gr:#22C55E;--bl:#38BDF8;--rd:#EF4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--w);-webkit-font-smoothing:antialiased;padding:28px 18px 60px}
+.wrap{max-width:1100px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.2em;font-size:13px;color:var(--g)} .brand b{color:var(--y)}
+h1{font-size:clamp(28px,5vw,48px);font-weight:900;text-transform:uppercase;line-height:1;margin:14px 0 6px}
+h1 span{color:var(--y)}
+.sub{color:var(--g);font-size:15px;font-weight:600}
+.tabs{display:flex;gap:10px;margin:22px 0 16px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--g);cursor:pointer}
+.tabs button.on{border-color:var(--y);color:#0A0A0A;background:var(--y)}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:22px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#17171B,#101013);border:1.5px solid rgba(255,255,255,.22);border-radius:20px;padding:20px}
+label{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin:14px 0 6px}
+label:first-child{margin-top:0}
+.in{display:flex;align-items:center;background:#0C0C0E;border:2px solid var(--line);border-radius:12px;padding:0 12px}
+.in:focus-within{border-color:var(--y)}
+.in span{color:var(--g2);font-weight:800}
+input[type=number]{font:inherit;font-size:20px;font-weight:800;color:var(--w);background:transparent;border:0;outline:0;padding:11px 8px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips button{font:inherit;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:2px solid var(--line);background:transparent;color:var(--g);cursor:pointer}
+.chips button.on{border-color:var(--y);color:var(--y)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.res{grid-template-columns:1fr}}
+.res div{background:#0C0C0E;border:2px solid var(--line);border-radius:14px;padding:14px}
+.res small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.res b{display:block;white-space:nowrap;font-size:clamp(22px,3vw,32px);font-weight:900;margin-top:6px}
+.res .big{border-color:var(--y)} .res .big b{color:var(--y)}
+.hoy{font-size:14px;color:var(--g);margin-top:10px;font-weight:600}
+.hoy b{color:var(--w)}
+svg{width:100%;height:auto;display:block;margin-top:16px}
+svg text{font-family:"Montserrat",system-ui,sans-serif;font-weight:700}
+.ley{display:flex;gap:16px;font-size:13px;font-weight:800;margin-top:8px;flex-wrap:wrap}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:right;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);padding:8px;border-bottom:2px solid var(--y)}
+td{text-align:right;padding:7px 8px;border-bottom:1px solid #222227;font-weight:700}
+th:first-child,td:first-child{text-align:left}
+tr.hit td{background:rgba(248,186,0,.12)}
+.tbl{max-height:340px;overflow:auto;margin-top:6px}
+.aviso{font-size:12px;color:var(--g2);margin-top:22px;line-height:1.5;font-weight:600}
+.meta{font-size:18px;font-weight:700;line-height:1.45;margin-top:14px}
+.meta b{color:var(--y);font-size:26px}
+.hide{display:none}
+#armar{display:grid;gap:18px}
+#armar.hide{display:none}
+#armar h3{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+#armar h3 span{color:var(--y)}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.pasos{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;margin-top:12px;line-height:1.4}
+.big2 b{color:var(--y)}
+.chips.e button{font-size:14px}
+.filas{width:100%;margin-top:12px}
+.fila{display:grid;grid-template-columns:1.3fr 1.2fr .8fr .9fr 1fr 30px;gap:8px;align-items:center;margin-top:8px}
+.fila.cab{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.fila input,.fila select{font:inherit;font-size:15px;font-weight:700;color:var(--w);background:#0C0C0E;border:2px solid var(--line);border-radius:10px;padding:8px;width:100%;min-width:0}
+.fila .usd{font-weight:800;text-align:right;font-size:15px}
+.fila .x{background:none;border:0;color:var(--g2);font-size:20px;cursor:pointer}
+.fila .mv{font-size:13px;font-weight:800;text-align:right}
+@media(max-width:620px){.fila{grid-template-columns:1fr 1fr .7fr 30px}.fila .usd,.fila .vh,.fila.cab .h5,.fila.cab .h4{display:none}}
+.add{font:inherit;font-weight:800;font-size:14px;margin-top:12px;padding:8px 14px;border-radius:10px;border:2px dashed var(--line);background:none;color:var(--g);cursor:pointer}
+.torta{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:20px;align-items:center}
+@media(max-width:620px){.torta{grid-template-columns:1fr}}
+.ok{color:var(--gr)} .no{color:var(--rd)}
+.leyt div{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px;padding:6px 0;border-bottom:1px solid #222227}
+.leyt i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+
+/* 12/12 · marca @WallStreetConLeo (pedido de Leo: que quien abra el link lo siga) */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--w);font-weight:900;letter-spacing:.14em;font-size:14px}
+.logo img{width:48px;height:48px;border-radius:50%;background:#000;border:2px solid var(--y)}.logo b{color:var(--y)}
+.redes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);color:var(--w);background:#16161A}
+.btn svg{width:24px;height:24px;flex:none;display:block;margin:0}.btn{line-height:1}.btn:hover{border-color:#fff}
+.btn:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+.hola{display:flex;align-items:center;gap:16px;margin:22px 0 4px;padding:16px 18px;border-radius:18px;background:var(--bg2);border:1.5px solid rgba(255,255,255,.22)}
+.hola img{width:84px;height:84px;border-radius:50%;border:3px solid var(--w);flex:none;object-fit:cover}
+.hola p{font-size:15px;line-height:1.45;color:var(--g)}.hola p b{color:var(--w)}.hola .at{color:var(--y);font-weight:900}
+.sigue{margin-top:34px;padding:28px 22px;border-radius:22px;background:linear-gradient(180deg,#1A1A1F,#111114);border:1.5px solid rgba(255,255,255,.28);color:var(--w);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sigue img{width:110px;height:110px;border-radius:50%;border:3px solid #fff;flex:none;object-fit:cover}
+.sigue div{flex:1 1 260px}.sigue h2{font-size:clamp(24px,4vw,34px);font-weight:900;text-transform:uppercase;line-height:1.05}
+.sigue p{font-size:16px;font-weight:600;margin:8px 0 14px}
+.sigue p{color:var(--g)}.sigue p b{color:var(--y)}
+.firma{margin-top:16px;text-align:center;color:var(--g2);font-size:13px;font-weight:700;letter-spacing:.06em}
+.dondediv{margin:14px 0 8px;padding:12px 14px;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;font-size:14px;line-height:1.55;color:#d9d9de}.dondediv a{color:var(--y);font-weight:700}.dondediv span{color:#9a9aa3;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="https://www.instagram.com/wallstreetconleo/"><img src="img/logo-oveja-chico.png" alt=""><span><b>WALL STREET</b> CON LEO</span></a>
+    <div class="redes"><a class="btn lleno" href="https://www.instagram.com/wallstreetconleo/"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>Seguime en Instagram</a><a class="btn" href="https://www.youtube.com/@wallstreetconleo"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y="0" width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8l7.6-4.4z" fill="#fff"/></svg>YouTube</a></div>
+  </div>
+  <div class="hola"><img src="img/leo-perfil.jpg" alt="Leo Arrieta"><p><b>Hola, soy Leo.</b> Enseño a invertir en acciones y ETFs de Estados Unidos, en simple y desde cero. Esta calculadora es gratis: usala y compartila. Me encontrás como <span class="at">@WallStreetConLeo</span>.</p></div>
+  <h1>Calculadora de <span>tu portafolio</span></h1>
+  <div class="sub">Armá tu portafolio paso a paso y mirá cuánto puede ser tu dinero con los años.</div>
+
+  <div class="tabs">
+    <button class="on" data-t="armar">🥧 Armá tu portafolio</button>
+    <button data-t="proy">📈 ¿Cuánto voy a tener?</button>
+    <button data-t="meta">🎯 ¿Cuánto pongo por mes para llegar?</button>
+    <button data-t="num">🏖️ ¿Cuál es mi número para vivir de esto?</button>
+    <button data-t="div">💵 ¿Cuánto me pagan los dividendos?</button>
+  </div>
+
+  <div id="armar">
+    <div class="pasos">
+      <div class="card">
+        <h3>Paso 1 · <span>tu reserva</span></h3>
+        <label>Lo que gastás por mes</label><div class="in"><span>US$</span><input type="number" id="a-gasto" value="1500" min="0" step="100"></div>
+        <div class="big2" id="a-res"></div>
+      </div>
+      <div class="card">
+        <h3>Paso 2 · <span>tu reparto</span></h3>
+        <label>Tu edad</label><div class="in"><input type="number" id="a-edad" value="42" min="18" max="90" step="1"><span>años</span></div>
+        <label>Si el mercado cae un 30 %, vos…</label><div class="chips e" id="a-est"><button data-v="-10">😱 Vendo todo (−10)</button><button data-v="0" class="on">😐 Espero</button><button data-v="10">😎 Compro más (+10)</button></div>
+        <label>Satélite (lo de la clase), de cada 100</label><div class="chips e" id="a-sat"><button data-v="0">0</button><button data-v="10" class="on">10</button><button data-v="20">20</button></div>
+        <div class="big2" id="a-plan"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Paso 3 · <span>tu camino y tu torta</span></h3>
+      <label>¿Cuánto vas a invertir?</label><div class="in" style="max-width:320px"><span>US$</span><input type="number" id="a-cap" value="10000" min="0" step="500"></div>
+      <label>Tu camino (te llena las canastas de ejemplo; después cambiá lo que quieras)</label>
+      <div class="chips e" id="a-cam"><button data-v="A">1️⃣ A · Todo en uno</button><button data-v="B" class="on">🧺 B · Con canastas</button><button data-v="C">🏢 C · Con empresas</button></div>
+      <div class="filas" id="a-filas"></div>
+      <button class="add" id="a-add">+ Sumar una canasta o empresa</button>
+      <div class="torta" style="margin-top:16px"><svg id="a-torta" viewBox="-110 -110 220 220"></svg><div><div class="leyt" id="a-ley"></div><div class="big2" id="a-chk"></div></div></div>
+    </div>
+    <div class="card">
+      <h3>Paso 4 · <span>ordená la mochila</span> (una o dos veces por año)</h3>
+      <div class="sub" style="margin-top:8px">Poné en la columna «Vale hoy» lo que vale cada una en tu bróker. Te dice cuánto mover para volver a tu torta.</div>
+      <div class="big2" id="a-reb">Todavía no pusiste lo que vale hoy cada una.</div>
+    </div>
+  </div>
+
+  <div class="grid hide" id="grid">
+    <div class="card">
+      <div id="f-proy">
+        <label>Lo que ya tenés invertido</label><div class="in"><span>US$</span><input type="number" id="ini" value="1000" min="0" step="100"></div>
+        <label>Lo que ponés por mes</label><div class="in"><span>US$</span><input type="number" id="mes" value="300" min="0" step="50"></div>
+      </div>
+      <div id="f-meta" class="hide">
+        <label>¿A cuánto querés llegar?</label><div class="in"><span>US$</span><input type="number" id="obj" value="300000" min="0" step="10000"></div>
+        <label>Lo que ya tenés invertido</label><div class="in"><span>US$</span><input type="number" id="ini2" value="1000" min="0" step="100"></div>
+      </div>
+      <div id="f-num" class="hide">
+        <label>Lo que gastás por mes</label><div class="in"><span>US$</span><input type="number" id="gasto" value="1000" min="0" step="100"></div>
+        <label>Pensión u otro ingreso fijo por mes</label><div class="in"><span>US$</span><input type="number" id="pension" value="0" min="0" step="100"></div>
+        <label>Cuánto sacás por año, de cada 100</label><div class="in"><input type="number" id="retiro" value="4" min="1" max="10" step="0.5"><span>%</span></div>
+      </div>
+      <div id="f-div" class="hide">
+        <label>Lo que tenés en empresas de dividendos</label><div class="in"><span>US$</span><input type="number" id="dcap" value="25000" min="0" step="1000"></div>
+        <label>Cuánto te pagan por año, de cada 100</label><div class="in"><input type="number" id="dy" value="3" min="0" max="12" step="0.1"><span>%</span></div>
+        <label>Cuánto suben el dividendo por año</label><div class="in"><input type="number" id="dg" value="5" min="0" max="15" step="0.5"><span>%</span></div>
+        <label>¿Reinvertís los dividendos?</label><div class="chips" id="dre"><button data-v="1" class="on">Sí, los reinvierto</button><button data-v="0">No, los cobro</button></div>
+        <div class="dondediv"><b>¿Dónde miro cuándo y cuánto paga cada empresa?</b> Gratis:
+          <a href="https://stockanalysis.com/" target="_blank" rel="noopener">stockanalysis.com</a> (ponés el ticker → «Dividends») ·
+          <a href="https://www.nasdaq.com/market-activity/dividends" target="_blank" rel="noopener">calendario de Nasdaq</a> ·
+          <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> (ficha → «Dividends») · y la página de la empresa («Investors» → «Dividends»).<br>
+          <span>«Ex-Dividend Date» = fecha de corte: la acción tiene que ser tuya antes de ese día. «Pay Date» = el día que te cae el dinero.</span></div>
+      </div>
+      <div id="f-comun">
+        <label>Años</label><div class="in"><input type="number" id="anios" value="30" min="1" max="60" step="1"><span>años</span></div>
+        <div id="f-rend">
+        <label>Cuánto crece por año (lo suponés vos)</label><div class="in"><input type="number" id="rend" value="6" min="0" max="15" step="0.5"><span>%</span></div>
+        <div class="chips" id="chips"><button data-r="4">Prudente 4 %</button><button data-r="6" class="on">Del medio 6 %</button><button data-r="8">Con estómago 8 %</button></div>
+        <label>Cuánto suben los precios por año (inflación)</label><div class="in"><input type="number" id="infl" value="3" min="0" max="15" step="0.5"><span>%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="salida">
+      <div id="o-proy">
+        <div class="res">
+          <div class="big"><small>Vas a tener</small><b id="r-total">—</b></div>
+          <div><small>Pusiste vos</small><b id="r-puesto">—</b></div>
+          <div><small>Lo que puso el tiempo</small><b id="r-gan" style="color:var(--gr)">—</b></div>
+        </div>
+        <div class="hoy" id="r-hoy"></div>
+        <svg id="graf" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="ley"><span><i style="background:var(--bl)"></i>Lo que pusiste</span><span><i style="background:var(--y)"></i>Lo que puso el tiempo</span></div>
+        <div class="tbl"><table id="tabla"></table></div>
+      </div>
+      <div id="o-meta" class="hide"><div class="meta" id="m-txt"></div></div>
+      <div id="o-num" class="hide"><div class="meta" id="n-txt"></div></div>
+      <div id="o-div" class="hide"><div class="meta" id="d-txt"></div><div class="tbl"><table id="dtabla"></table></div></div>
+    </div>
+  </div>
+
+  <div class="aviso">Contenido educativo · No es recomendación de inversión. Es una simulación con un rendimiento parejo todos los años, algo que el mercado nunca tiene: hay años que sube y años que cae. No resta impuestos ni comisiones. Lo que pasó no garantiza lo que viene. El aporte se suma a fin de cada mes y el rendimiento se compone todos los meses.</div>
+
+  <section class="sigue">
+    <img src="img/leo-perfil.jpg" alt="Leo Arrieta">
+    <div>
+      <h2>¿Te sirvió? <span style="color:var(--y)">Seguime</span></h2>
+      <p>Todas las semanas explico cómo invertir en Estados Unidos, paso a paso y sin vueltas. Soy <b>@WallStreetConLeo</b>.</p>
+      <div class="redes"><a class="btn lleno" href="https://www.instagram.com/wallstreetconleo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>Seguime en Instagram</a><a class="btn" href="https://www.youtube.com/@wallstreetconleo"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y="0" width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8l7.6-4.4z" fill="#fff"/></svg>Suscribite en YouTube</a></div>
+    </div>
+  </section>
+  <div class="firma">Hecha por @WallStreetConLeo · Contenido educativo · No es recomendación de inversión</div>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(x){ return 'US$ ' + Math.round(x).toLocaleString('es-AR'); };
+  var num = function(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+  var tab = 'armar', reinv = true;
+
+  function serie(ini, mes, anios, R){
+    var r = Math.pow(1 + R, 1/12) - 1, v = ini, out = [{a:0, v:ini, p:ini}], p = ini;
+    for (var a = 1; a <= anios; a++){ for (var m = 0; m < 12; m++){ v = v * (1 + r) + mes; p += mes; } out.push({a:a, v:v, p:p}); }
+    return out;
+  }
+  function mesPara(obj, ini, anios, R){
+    var r = Math.pow(1 + R, 1/12) - 1, n = anios * 12, f = Math.pow(1 + r, n);
+    var falta = obj - ini * f; if (falta <= 0) return 0;
+    return r === 0 ? falta / n : falta * r / (f - 1);
+  }
+  function grafico(s){
+    var W = 700, H = 300, L = 70, B = 30, T = 10, max = s[s.length-1].v || 1, n = s.length, bw = (W - L - 10) / n;
+    var paso = Math.pow(10, Math.floor(Math.log10(max))); if (max / paso < 3) paso /= 2;
+    var g = '';
+    for (var y = 0; y <= max; y += paso){ var yy = H - B - (y / max) * (H - B - T);
+      g += '<line x1="'+L+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="#222227"/><text x="'+(L-8)+'" y="'+(yy+4)+'" fill="#6B6B73" font-size="11" text-anchor="end">'+(y>=1e6?(y/1e6).toLocaleString('es-AR')+' M':(y/1e3).toLocaleString('es-AR')+' mil')+'</text>'; }
+    s.forEach(function(d, i){
+      var x = L + i * bw + bw * .12, w = bw * .76, hp = (d.p / max) * (H - B - T), hv = (d.v / max) * (H - B - T);
+      g += '<rect x="'+x+'" y="'+(H-B-hv)+'" width="'+w+'" height="'+Math.max(0,hv-hp)+'" fill="#F8BA00" rx="2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>';
+      g += '<rect x="'+x+'" y="'+(H-B-hp)+'" width="'+w+'" height="'+hp+'" fill="#38BDF8" rx="2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>';
+      if (n <= 16 || d.a % 5 === 0) g += '<text x="'+(x+w/2)+'" y="'+(H-10)+'" fill="#A1A1AA" font-size="11" text-anchor="middle">'+d.a+'</text>';
+    });
+    $('graf').innerHTML = g;
+  }
+  function calc(){
+    var anios = Math.max(1, Math.min(60, Math.round(num('anios')))), R = num('rend') / 100, inf = num('infl') / 100;
+    var defl = Math.pow(1 + inf, anios);
+    if (tab === 'proy'){
+      var s = serie(num('ini'), num('mes'), anios, R), f = s[s.length-1];
+      $('r-total').textContent = fmt(f.v); $('r-puesto').textContent = fmt(f.p); $('r-gan').textContent = fmt(f.v - f.p);
+      $('r-hoy').innerHTML = 'Con una inflación del ' + num('infl') + ' % por año, eso compraría lo mismo que <b>' + fmt(f.v / defl) + '</b> de hoy.';
+      grafico(s);
+      $('tabla').innerHTML = '<tr><th>Año</th><th>Pusiste</th><th>Tenés</th><th>En dinero de hoy</th></tr>' + s.slice(1).map(function(d){
+        return '<tr' + (d.a % 10 === 0 ? ' class="hit"' : '') + '><td>' + d.a + '</td><td>' + fmt(d.p) + '</td><td>' + fmt(d.v) + '</td><td>' + fmt(d.v / Math.pow(1 + inf, d.a)) + '</td></tr>'; }).join('');
+    } else if (tab === 'meta'){
+      var obj = num('obj'), m = mesPara(obj, num('ini2'), anios, R), mHoy = mesPara(obj * defl, num('ini2'), anios, R);
+      $('m-txt').innerHTML = 'Para llegar a ' + fmt(obj) + ' en ' + anios + ' años, rindiendo un ' + num('rend') + ' % por año, tenés que poner por mes:<br><b>' + fmt(m) + '</b><br><br>Y si querés que esos ' + fmt(obj) + ' compren lo mismo que hoy (con un ' + num('infl') + ' % de inflación), necesitás llegar a ' + fmt(obj * defl) + ': son <b>' + fmt(mHoy) + '</b> por mes.';
+    } else if (tab === 'div'){
+      var cap = num('dcap'), y = num('dy') / 100, gr = num('dg') / 100, filas = '', fin = 0, finCap = cap;
+      for (var a = 0; a <= anios; a++){
+        var c2 = reinv ? cap * Math.pow(1 + y + gr, a) : cap * Math.pow(1 + gr, a), cobro = c2 * y;
+        if (a === anios){ fin = cobro; finCap = c2; }
+        if (a > 0 && (a <= 10 || a % 5 === 0)) filas += '<tr' + (a % 10 === 0 ? ' class="hit"' : '') + '><td>' + a + '</td><td>' + fmt(c2) + '</td><td>' + fmt(cobro) + '</td><td>' + fmt(cobro / 12) + '</td></tr>';
+      }
+      $('d-txt').innerHTML = 'Hoy te pagan unos <b>' + fmt(cap * y) + '</b> por año: ' + fmt(cap * y / 12) + ' por mes.<br><br>En ' + anios + ' años, ' + (reinv ? 'reinvirtiendo' : 'sin reinvertir') + ', te pagarían unos <b>' + fmt(fin) + '</b> por año: ' + fmt(fin / 12) + ' por mes, y tus empresas valdrían unos ' + fmt(finCap) + '.<br><span style="color:var(--g);font-size:14px">Supone que el precio sube igual que el dividendo. Antes de impuestos: a un inversionista de afuera de EE.UU. le suelen retener una parte.</span>';
+      $('dtabla').innerHTML = '<tr><th>Año</th><th>Valen</th><th>Te pagan por año</th><th>Por mes</th></tr>' + filas;
+    } else {
+      var falta = Math.max(0, num('gasto') - num('pension')), pct = Math.max(.5, num('retiro')) / 100, numero = falta * 12 / pct;
+      var m2 = mesPara(numero * defl, 0, anios, R);
+      $('n-txt').innerHTML = 'Gastás ' + fmt(num('gasto')) + ' por mes y tu pensión cubre ' + fmt(num('pension')) + '. Te faltan ' + fmt(falta) + ' por mes, ' + fmt(falta * 12) + ' por año.<br><br>Sacando un ' + num('retiro') + ' % por año, tu número es:<br><b>' + fmt(numero) + '</b> <span style="color:var(--g);font-size:15px">(en dinero de hoy)</span><br><br>Para juntarlo en ' + anios + ' años, rindiendo un ' + num('rend') + ' % y con un ' + num('infl') + ' % de inflación, son unos <b>' + fmt(m2) + '</b> por mes desde cero.';
+    }
+  }
+  // ---- Armá tu portafolio
+  var COL = {n:'#F8BA00', e:'#FB923C', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', s:'Satélite', d:'Defensa', m:'Todo en uno'};
+  var MIX = {AOA:80, AOR:60, AOM:40, AOK:30};
+  var est = 0, sat = 10, cam = 'B', filas = [];
+  function plan(){ var acc = Math.max(10, Math.min(100, 110 - num('a-edad') + est)); return {acc:acc, def:100 - acc, sat:Math.min(sat, acc), nuc:acc - Math.min(sat, acc)}; }
+  function llenar(){
+    var p = plan(), r = function(x){ return Math.round(x); };
+    if (cam === 'A'){ var f = p.acc >= 70 ? 'AOA' : p.acc >= 50 ? 'AOR' : p.acc >= 35 ? 'AOM' : 'AOK';
+      filas = [{t:f, k:'m', p:100 - p.sat}]; if (p.sat) filas.push({t:'Lo de la clase', k:'s', p:p.sat}); }
+    else if (cam === 'B') filas = [{t:'VOO', k:'n', p:r(p.nuc*.7)}, {t:'VXUS', k:'n', p:p.nuc - r(p.nuc*.7)}, {t:'Lo de la clase', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.75)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.75)}];
+    else filas = [{t:'VOO', k:'n', p:r(p.nuc*.5)}, {t:'KO', k:'e', p:r(p.nuc*.5/3)}, {t:'PG', k:'e', p:r(p.nuc*.5/3)}, {t:'JNJ', k:'e', p:p.nuc - r(p.nuc*.5) - 2*r(p.nuc*.5/3)}, {t:'Lo de la clase', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.7)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.7)}];
+    filas = filas.filter(function(f){ return f.p > 0; }).map(function(f){ f.h = ''; return f; });
+    pintarFilas();
+  }
+  function pintarFilas(){
+    var h = '<div class="fila cab"><div>Canasta o empresa</div><div>Tipo</div><div>De cada 100</div><div class="h4">Dólares</div><div class="h5">Vale hoy</div><div></div></div>';
+    filas.forEach(function(f, i){
+      h += '<div class="fila"><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','s','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
+        '</select><input type="number" data-i="'+i+'" data-c="p" value="'+f.p+'" min="0" max="100"><div class="usd" id="u'+i+'"></div><input class="vh" type="number" placeholder="US$" data-i="'+i+'" data-c="h" value="'+f.h+'"><button class="x" data-i="'+i+'">×</button></div>';
+    });
+    $('a-filas').innerHTML = h;
+    $('a-filas').querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', function(){ var f = filas[+el.dataset.i], c = el.dataset.c; f[c] = (c === 'p') ? (parseFloat(el.value) || 0) : el.value; armar(); }); });
+    $('a-filas').querySelectorAll('.x').forEach(function(b){ b.addEventListener('click', function(){ filas.splice(+b.dataset.i, 1); pintarFilas(); }); });
+    armar();
+  }
+  function partes(){ // reparte cada fila en tipos (la de «todo en uno» se parte en acciones y defensa)
+    var out = [];
+    filas.forEach(function(f){ if (f.k === 'm'){ var a = MIX[(f.t||'').toUpperCase().trim()] || 60; out.push({t:f.t+' (acciones)', k:'n', p:f.p*a/100}); out.push({t:f.t+' (defensa)', k:'d', p:f.p*(100-a)/100}); } else out.push({t:f.t, k:f.k, p:f.p}); });
+    return out;
+  }
+  function armar(){
+    var g = num('a-gasto'), p = plan(), cap = num('a-cap');
+    $('a-res').innerHTML = 'Tu reserva: ' + fmt(g) + ' × 6 = <b>' + fmt(g * 6) + '</b><br><span class="sub">Aparte, en dólares que sacás cuando quieras. No va en el portafolio.</span>';
+    $('a-plan').innerHTML = '110 − ' + num('a-edad') + (est ? (est > 0 ? ' + ' : ' − ') + Math.abs(est) : '') + ' = <b>' + p.acc + '</b> de cada 100 a acciones<br>Tu plan: núcleo <b>' + p.nuc + '</b> · satélite <b style="color:var(--gr)">' + p.sat + '</b> · defensa <b style="color:var(--bl)">' + p.def + '</b>';
+    var tot = 0; filas.forEach(function(f, i){ tot += f.p; var u = $('u'+i); if (u) u.textContent = fmt(cap * f.p / 100); });
+    var ps = partes(), suma = {n:0, e:0, s:0, d:0}; ps.forEach(function(x){ suma[x.k] += x.p; });
+    // torta
+    var a0 = -Math.PI/2, svg = '', base = Math.max(tot, 100), tonos = {n:0, e:0, s:0, d:0};
+    ps.forEach(function(x){ if (x.p <= 0) return; var a1 = a0 + 2*Math.PI*x.p/base, big = (a1 - a0) > Math.PI ? 1 : 0;
+      var c = COL[x.k], op = 1 - 0.18 * (tonos[x.k]++ % 3);
+      var d = (x.p >= base - 1e-9) ? 'M0,-100 A100,100 0 1 1 -0.01,-100 Z' : 'M0,0 L' + (100*Math.cos(a0)).toFixed(2) + ',' + (100*Math.sin(a0)).toFixed(2) + ' A100,100 0 ' + big + ' 1 ' + (100*Math.cos(a1)).toFixed(2) + ',' + (100*Math.sin(a1)).toFixed(2) + ' Z';
+      svg += '<path d="' + d + '" fill="' + c + '" fill-opacity="' + op + '" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.6"/>';
+      var am = (a0 + a1) / 2; if (x.p/base > .06) svg += '<text x="' + (64*Math.cos(am)).toFixed(1) + '" y="' + (64*Math.sin(am)+4).toFixed(1) + '" fill="#0A0A0A" font-size="11" font-weight="900" text-anchor="middle">' + (x.t.length > 8 ? x.t.slice(0, 7) + '…' : x.t) + '</text>';
+      a0 = a1; });
+    if (tot < 100) svg += '<path d="M0,0 L' + (100*Math.cos(a0)).toFixed(2) + ',' + (100*Math.sin(a0)).toFixed(2) + ' A100,100 0 ' + ((-Math.PI/2 + 2*Math.PI - a0) > Math.PI ? 1 : 0) + ' 1 0,-100 Z" fill="#26262B"/>';
+    svg += '<circle r="38" fill="#09090A" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.6"/><text y="-2" fill="#F7F5EE" font-size="20" font-weight="900" text-anchor="middle">' + Math.round(tot) + '</text><text y="16" fill="#A1A1AA" font-size="9" font-weight="800" text-anchor="middle">DE CADA 100</text>';
+    $('a-torta').innerHTML = svg;
+    var acc = suma.n + suma.e + suma.s;
+    $('a-ley').innerHTML = [['n','Núcleo · canastas'],['e','Núcleo · empresas'],['s','Satélite'],['d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[0]]+'"></i>'+k[1]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
+    var msg = '';
+    if (Math.round(tot) !== 100) msg = '<span class="no">Tu torta suma ' + Math.round(tot) + ' de cada 100: ' + (tot < 100 ? 'te faltan ' + Math.round(100 - tot) : 'te sobran ' + Math.round(tot - 100)) + '.</span>';
+    else { var dif = Math.round(acc - p.acc);
+      msg = 'Acciones: <b>' + Math.round(acc) + '</b> · defensa: <b style="color:var(--bl)">' + Math.round(suma.d) + '</b><br>' + (Math.abs(dif) <= 2 ? '<span class="ok">✔ Coincide con tu plan.</span>' : '<span class="no">Tu plan dice ' + p.acc + ' en acciones: ' + (dif > 0 ? 'te sobran ' + dif : 'te faltan ' + (-dif)) + '.</span>');
+      if (suma.s > 20) msg += '<br><span class="no">El satélite, nunca más de 20.</span>'; }
+    $('a-chk').innerHTML = msg;
+    // ordenar la mochila
+    var vh = filas.map(function(f){ return parseFloat(f.h) || 0; }), hoy = vh.reduce(function(a, b){ return a + b; }, 0);
+    if (hoy > 0 && Math.round(tot) === 100){
+      var li = filas.map(function(f, i){ var meta = hoy * f.p / 100, d = meta - vh[i]; return '<div>' + f.t + ': hoy ' + fmt(vh[i]) + ' · tu plan ' + fmt(meta) + ' → ' + (Math.abs(d) < hoy * .01 ? '<span class="ok">está bien</span>' : d > 0 ? '<span class="ok">comprá ' + fmt(d) + '</span>' : '<span class="no">te sobran ' + fmt(-d) + '</span>') + '</div>'; }).join('');
+      $('a-reb').innerHTML = 'Hoy tu mochila vale <b>' + fmt(hoy) + '</b>.<div class="leyt" style="margin-top:10px">' + li + '</div><span class="sub">Primero, sin vender: poné el aporte del mes en las que dicen «comprá». Si no alcanza, recién ahí vendés lo que sobra.</span>';
+    } else $('a-reb').innerHTML = hoy > 0 ? 'Primero hacé que tu torta sume 100.' : 'Todavía no pusiste lo que vale hoy cada una.';
+  }
+  function chips(id, fn){ document.querySelectorAll('#' + id + ' button').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('#' + id + ' button').forEach(function(x){ x.classList.toggle('on', x === b); }); fn(b.dataset.v); }); }); }
+  chips('a-est', function(v){ est = +v; llenar(); });
+  chips('a-sat', function(v){ sat = +v; llenar(); });
+  chips('a-cam', function(v){ cam = v; llenar(); });
+  $('a-edad').addEventListener('input', llenar);
+  $('a-gasto').addEventListener('input', armar); $('a-cap').addEventListener('input', armar);
+  $('a-add').addEventListener('click', function(){ filas.push({t:'', k:'n', p:0, h:''}); pintarFilas(); });
+  llenar();
+
+  document.querySelectorAll('.grid input').forEach(function(i){ i.addEventListener('input', calc); });
+  document.querySelectorAll('#chips button').forEach(function(b){ b.addEventListener('click', function(){
+    $('rend').value = b.dataset.r; document.querySelectorAll('#chips button').forEach(function(x){ x.classList.toggle('on', x === b); }); calc(); }); });
+  $('rend').addEventListener('input', function(){ document.querySelectorAll('#chips button').forEach(function(x){ x.classList.toggle('on', x.dataset.r === $('rend').value); }); });
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){
+    tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    $('armar').classList.toggle('hide', tab !== 'armar'); $('grid').classList.toggle('hide', tab === 'armar'); if (tab === 'armar') return;
+    ['proy','meta','num','div'].forEach(function(k){ $('f-' + k).classList.toggle('hide', k !== tab); $('o-' + k).classList.toggle('hide', k !== tab); });
+    $('f-rend').classList.toggle('hide', tab === 'div');
+    calc(); }); });
+  document.querySelectorAll('#dre button').forEach(function(b){ b.addEventListener('click', function(){
+    reinv = b.dataset.v === '1'; document.querySelectorAll('#dre button').forEach(function(x){ x.classList.toggle('on', x === b); }); calc(); }); });
+  var h = location.hash.slice(1); var bt = document.querySelector('.tabs button[data-t="' + h + '"]'); if (bt) bt.click();
+})();
+</script>
+</body>
+</html>
