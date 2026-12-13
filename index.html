@@ -9,7 +9,6 @@
 <meta property="og:url" content="https://soyleoarrieta-tech.github.io/calculadora/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Calculadora gratis de Wall Street con Leo: armá tu portafolio según tu edad y mirá cuánto puede crecer tu dinero.">
 <title>Portafolio Oveja Negra · Wall Street con Leo</title>
 <meta name="claude:search" content="Calculadora gratuita de Wall Street con Leo para armar tu portafolio de inversión: calculás tu reserva, tu reparto entre acciones y defensa según tu edad, armás tu torta con canastas (ETF) o empresas y ves cuánto puede crecer tu dinero con los años. Fondo negro con amarillo, pasos y gráfico de torta. Simulador de interés compuesto y planificador de portafolio.">
 <!-- Calculadora de proyección para la clase del Círculo «Tu portafolio, a la medida de tu piecito» (El Pasante, 11/12/2026).
@@ -79,6 +78,14 @@ tr.hit td{background:rgba(248,186,0,.12)}
 .fila.dest-ab{box-shadow:0 3px 0 var(--y)}
 .fila.cab .mano{cursor:default;background:none}
 .herr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.avmon{margin-top:12px;font-size:13px;line-height:1.45;color:var(--g);background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:10px 12px}.avmon b{color:var(--w)}
+.plan p{font-size:15px;line-height:1.5;margin-top:8px;color:#D4D4D8}.plan p b{color:var(--y)}
+.plan .pq{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-top:16px}.plan .pq:first-child{margin-top:4px}
+.plan .pcta{font-size:30px;font-weight:900;margin-top:8px}.plan .pcta b{color:var(--y)}
+.plan .pr{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan .pr i{width:12px;height:44px;border-radius:6px}.plan .pr b{font-size:17px}.plan .pr small{display:block;color:var(--g);font-size:13px;margin-top:2px}
+.plan .pr span{font-size:30px;font-weight:900;text-align:right;line-height:1}.plan .pr em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--g);margin-top:3px}
+.plan .pnota{font-size:12px;color:var(--g);margin-top:8px}
 .rango{display:flex;align-items:center;gap:14px;margin-top:10px}
 .rango input[type=range]{flex:1;accent-color:#22C55E;height:28px}
 .rango b{font-size:26px;color:var(--gr);min-width:44px;text-align:right}
@@ -139,29 +146,28 @@ tr.hit td{background:rgba(248,186,0,.12)}
   <div id="armar">
     <div class="pasos">
       <div class="card">
-        <h3>Paso 1 · <span>tu reserva</span></h3>
-        <label>Lo que gastás por mes</label><div class="in"><span>US$</span><input type="number" id="a-gasto" value="1500" min="0" step="100"></div>
-        <div class="big2" id="a-res"></div>
-      </div>
-      <div class="card">
-        <h3>Paso 2 · <span>tu reparto</span></h3>
+        <h3>Paso 1 · <span>tu reparto</span></h3>
         <label>Tu edad</label><div class="in"><input type="number" id="a-edad" value="42" min="18" max="90" step="1"><span>años</span></div>
         <label>Si el mercado cae un 30 %, vos…</label><div class="chips e" id="a-est"><button data-v="-10">😱 Vendo todo (−10)</button><button data-v="0" class="on">😐 Espero</button><button data-v="10">😎 Compro más (+10)</button></div>
         <label>Satélite · Método Oveja Negra (MON), de cada 100 · de 0 a 20</label><div class="rango"><input type="range" id="a-sat" min="0" max="20" step="1" value="10"><b id="a-satv">10</b></div>
-        <div class="big2" id="a-plan"></div>
+        <div class="avmon">⚠️ El satélite es solo para alumnos del Círculo que aplican el <b>Método Oveja Negra</b>. Si no estás en el Círculo o recién arrancás, <b>dejalo en 0</b>.</div>
+      </div>
+      <div class="card">
+        <h3>Tu plan · <span>según tus datos</span></h3>
+        <div class="plan" id="a-plan"></div>
       </div>
     </div>
     <div class="card">
-      <h3>Paso 3 · <span>tu camino y tu torta</span></h3>
+      <h3>Paso 2 · <span>tu camino y tu torta</span></h3>
       <label>¿Cuánto vas a invertir?</label><div class="in" style="max-width:320px"><span>US$</span><input type="number" id="a-cap" value="10000" min="0" step="500"></div>
       <label>Tu camino (te llena las canastas de ejemplo; después cambiá lo que quieras)</label>
-      <div class="chips e" id="a-cam"><button data-v="A">1️⃣ A · Todo en uno</button><button data-v="B" class="on">🧺 B · Con canastas</button><button data-v="C">🏢 C · Con empresas</button></div>
+      <div class="chips e" id="a-cam"><button data-v="A">1️⃣ A · Todo en uno</button><button data-v="B" class="on">🧺 B · Con canastas</button><button data-v="C">🏢 C · Solo empresas</button><button data-v="D">🧺+🏢 D · Mixto</button></div>
       <div class="filas" id="a-filas"></div>
       <div class="herr"><button class="add" id="a-add">+ Sumar una canasta o empresa</button><button class="add" id="a-ord">↕ Juntar por tipo</button><span class="sub" style="font-size:13px;margin-top:12px">Arrastrá desde ⠿ para mover una fila.</span></div>
       <div class="torta" style="margin-top:16px"><svg id="a-torta" viewBox="-110 -110 220 220"></svg><div><div class="leyt" id="a-ley"></div><div class="big2" id="a-chk"></div></div></div>
     </div>
     <div class="card">
-      <h3>Paso 4 · <span>ordená la mochila</span> (una o dos veces por año)</h3>
+      <h3>Paso 3 · <span>ordená la mochila</span> (una o dos veces por año)</h3>
       <div class="sub" style="margin-top:8px">Esto no se llena solo: cuando ya tengas tus canastas, abrí tu bróker y copiá cuánto vale hoy cada una. Te dice cuánto mover para volver a tu torta.</div><div class="vhl" id="a-vh"></div>
       <div class="big2" id="a-reb">Todavía no pusiste lo que vale hoy cada una.</div>
     </div>
@@ -302,6 +308,8 @@ tr.hit td{background:rgba(248,186,0,.12)}
     if (cam === 'A'){ var f = p.acc >= 70 ? 'AOA' : p.acc >= 50 ? 'AOR' : p.acc >= 35 ? 'AOM' : 'AOK';
       filas = [{t:f, k:'m', p:100 - p.sat}]; if (p.sat) filas.push({t:'Método Oveja Negra', k:'s', p:p.sat}); }
     else if (cam === 'B') filas = [{t:'VOO', k:'n', p:r(p.nuc*.7)}, {t:'VXUS', k:'n', p:p.nuc - r(p.nuc*.7)}, {t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.75)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.75)}];
+    else if (cam === 'C'){ var em = ['KO','PG','JNJ','MSFT','JPM','XOM','HD','MCD'], c8 = Math.floor(p.nuc / 8), resto = p.nuc - 8 * c8;
+      filas = em.map(function(t, i){ return {t:t, k:'e', p:c8 + (i < resto ? 1 : 0)}; }).concat([{t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.7)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.7)}]); }
     else filas = [{t:'VOO', k:'n', p:r(p.nuc*.5)}, {t:'KO', k:'e', p:r(p.nuc*.5/3)}, {t:'PG', k:'e', p:r(p.nuc*.5/3)}, {t:'JNJ', k:'e', p:p.nuc - r(p.nuc*.5) - 2*r(p.nuc*.5/3)}, {t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.7)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.7)}];
     filas = filas.filter(function(f){ return f.p > 0; }).map(function(f){ f.h = ''; return f; });
     pintarFilas();
@@ -337,9 +345,17 @@ tr.hit td{background:rgba(248,186,0,.12)}
     return out;
   }
   function armar(){
-    var g = num('a-gasto'), p = plan(), cap = num('a-cap');
-    $('a-res').innerHTML = 'Tu reserva: ' + fmt(g) + ' × 6 = <b>' + fmt(g * 6) + '</b><br><span class="sub">Aparte, en dólares que sacás cuando quieras. No va en el portafolio.</span>';
-    $('a-plan').innerHTML = '110 − ' + num('a-edad') + (est ? (est > 0 ? ' + ' : ' − ') + Math.abs(est) : '') + ' = <b>' + p.acc + '</b> de cada 100 a acciones<br>Tu plan: núcleo <b>' + p.nuc + '</b> · satélite MON <b style="color:var(--gr)">' + p.sat + '</b> · defensa <b style="color:var(--bl)">' + p.def + '</b>';
+    var p = plan(), cap = num('a-cap');
+    var ed = num('a-edad'), base = 110 - ed, usd = function(x){ return cap ? ' · ' + fmt(cap * x / 100) : ''; };
+    $('a-plan').innerHTML = '<div class="pq">¿De dónde sale?</div><p>En Wall Street se usa la <b>regla del 110</b>: a 110 le restás tu edad, y eso es lo que va a acciones de cada 100 que inviertas.</p>' +
+      '<div class="pcta">110 − ' + ed + ' = <b>' + base + '</b></div>' +
+      (est ? '<p>Como ante una caída del 30 % ' + (est > 0 ? 'comprarías más, le <b>sumamos 10</b>' : 'venderías, le <b>restamos 10</b>') + ': quedan <b>' + p.acc + '</b>.</p>' : '') +
+      '<p>De cada 100 dólares, <b>' + p.acc + '</b> van a acciones y <b style="color:var(--bl)">' + p.def + '</b> a defensa.</p>' +
+      '<div class="pq">Así queda tu plan</div>' +
+      '<div class="pr"><i style="background:var(--y)"></i><div><b>Núcleo</b><small>La base: canastas o empresas sólidas que guardás por años.</small></div><span>' + p.nuc + '<em>de cada 100' + usd(p.nuc) + '</em></span></div>' +
+      '<div class="pr"><i style="background:var(--gr)"></i><div><b>Satélite · MON</b><small>' + (p.sat ? 'Lo que manejás con el Método Oveja Negra.' : 'No usás satélite: todo va al núcleo y a la defensa.') + '</small></div><span>' + p.sat + '<em>de cada 100' + usd(p.sat) + '</em></span></div>' +
+      '<div class="pr"><i style="background:var(--bl)"></i><div><b>Defensa</b><small>Bonos y casi efectivo: te sostienen cuando el mercado cae.</small></div><span>' + p.def + '<em>de cada 100' + usd(p.def) + '</em></span></div>' +
+      (p.sat ? '<div class="pnota">Núcleo ' + p.nuc + ' = ' + p.acc + ' en acciones − ' + p.sat + ' del satélite.</div>' : '');
     var tot = 0; filas.forEach(function(f, i){ tot += f.p; var u = $('u'+i); if (u) u.textContent = fmt(cap * f.p / 100); });
     var ps = partes(), suma = {n:0, e:0, s:0, d:0}; ps.forEach(function(x){ suma[x.k] += x.p; });
     // torta
@@ -373,7 +389,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
   $('a-sat').addEventListener('input', function(){ sat = +$('a-sat').value; $('a-satv').textContent = sat; llenar(); });
   chips('a-cam', function(v){ cam = v; llenar(); });
   $('a-edad').addEventListener('input', llenar);
-  $('a-gasto').addEventListener('input', armar); $('a-cap').addEventListener('input', armar);
+  $('a-cap').addEventListener('input', armar);
   $('a-add').addEventListener('click', function(){ filas.push({t:'', k:'n', p:0, h:''}); pintarFilas(); });
   $('a-ord').addEventListener('click', function(){ var o = {m:0, n:1, e:2, s:3, d:4}; filas = filas.map(function(f, i){ return [f, i]; }).sort(function(x, y){ return (o[x[0].k] - o[y[0].k]) || (x[1] - y[1]); }).map(function(x){ return x[0]; }); pintarFilas(); });
   llenar();
