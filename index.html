@@ -70,6 +70,28 @@ tr.hit td{background:rgba(248,186,0,.12)}
 .big2 b{color:var(--y)}
 .chips.e button{font-size:14px}
 .filas{width:100%;margin-top:12px}
+.lista-t{margin-top:22px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.lista-t span{color:var(--y)}
+.fila.k-n,.fila.k-e{--fc:#F8BA00}.fila.k-s{--fc:#22C55E}.fila.k-d{--fc:#38BDF8}.fila.k-m{--fc:#F8BA00}
+.fila[class*="k-"]{border-radius:12px;padding:4px 6px 4px 0;background:color-mix(in srgb,var(--fc) 13%,transparent);box-shadow:inset 6px 0 0 var(--fc)}
+.fila.k-m{background:linear-gradient(90deg,rgba(248,186,0,.15),rgba(56,189,248,.15));box-shadow:inset 6px 0 0 #F8BA00}
+.fila[class*="k-"] input,.fila[class*="k-"] select{border-color:color-mix(in srgb,var(--fc) 60%,transparent)}
+.fila[class*="k-"] select{color:var(--fc)}.fila.k-m select{color:#F7F5EE}
+.fila[class*="k-"] .usd{color:var(--fc)}
+.todo{margin-top:16px;border:1.5px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.02)}
+.todo-t{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.todo-t span{color:var(--y)}
+.todo-h{font-size:14px;color:#D4D4D8;margin-top:6px;line-height:1.45}.todo-h b{color:var(--y)}
+.todo-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.todo-g{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.todo-g{grid-template-columns:1fr}}
+.todo .tc{position:relative;font:inherit;text-align:left;background:#141417;border:2px solid var(--line);border-radius:14px;color:var(--w);padding:14px;cursor:pointer}
+.todo .tc.rec{border-color:rgba(248,186,0,.55)}.todo .tc.on{border-color:var(--y);background:rgba(248,186,0,.1)}
+.todo .tc .tk{display:block;font-size:24px;font-weight:900}.todo .tc small{display:block;color:var(--g);font-size:12px;font-weight:700}
+.todo .tc .mz{font-size:28px;font-weight:900;color:var(--y);margin-top:8px}.todo .tc .mz span{color:var(--bl)}
+.todo .tc .mini{height:8px;border-radius:5px;background:var(--bl);overflow:hidden;margin-top:6px}.todo .tc .mini i{display:block;height:100%;background:var(--y)}
+.todo .tc ul{list-style:none;margin:10px 0 0;padding:0;font-size:12px;color:#D4D4D8;line-height:1.6}.todo .tc ul b{color:var(--w)}
+.todo .tc .rt{position:absolute;top:10px;right:10px;font-size:10px;font-weight:900;color:#0A0A0B;background:var(--y);border-radius:6px;padding:2px 6px}
+.todo .tc .ok2{position:absolute;top:34px;right:10px;font-size:10px;font-weight:900;color:var(--y)}
+.todo-n{font-size:12px;color:var(--g);margin-top:10px}
 .fila{display:grid;grid-template-columns:26px 1.4fr 1.3fr .8fr 1fr 30px;gap:8px;align-items:center;margin-top:8px}
 .fila .mano{cursor:grab;touch-action:none;user-select:none;color:var(--g);font-size:20px;line-height:1;text-align:center;padding:6px 0;border-radius:8px}
 .fila .mano:hover{color:var(--y);background:#141417}
@@ -162,9 +184,11 @@ tr.hit td{background:rgba(248,186,0,.12)}
       <label>¿Cuánto vas a invertir?</label><div class="in" style="max-width:320px"><span>US$</span><input type="number" id="a-cap" value="10000" min="0" step="500"></div>
       <label>Tu camino (te llena las canastas de ejemplo; después cambiá lo que quieras)</label>
       <div class="chips e" id="a-cam"><button data-v="A">1️⃣ A · Todo en uno</button><button data-v="B" class="on">🧺 B · Con canastas</button><button data-v="C">🏢 C · Solo empresas</button><button data-v="D">🧺+🏢 D · Mixto</button></div>
+      <div class="todo hide" id="a-todo"></div>
+      <div class="torta" style="margin-top:16px"><svg id="a-torta" viewBox="-110 -110 220 220"></svg><div><div class="leyt" id="a-ley"></div><div class="big2" id="a-chk"></div></div></div>
+      <div class="lista-t">Lo que elegiste · <span>tu lista</span></div>
       <div class="filas" id="a-filas"></div>
       <div class="herr"><button class="add" id="a-add">+ Sumar una canasta o empresa</button><button class="add" id="a-ord">↕ Juntar por tipo</button><span class="sub" style="font-size:13px;margin-top:12px">Arrastrá desde ⠿ para mover una fila.</span></div>
-      <div class="torta" style="margin-top:16px"><svg id="a-torta" viewBox="-110 -110 220 220"></svg><div><div class="leyt" id="a-ley"></div><div class="big2" id="a-chk"></div></div></div>
     </div>
     <div class="card">
       <h3>Paso 3 · <span>ordená la mochila</span> (una o dos veces por año)</h3>
@@ -299,7 +323,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
     }
   }
   // ---- Armá tu portafolio
-  var COL = {n:'#F8BA00', e:'#FB923C', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', s:'Satélite · MON', d:'Defensa', m:'Todo en uno'};
+  var COL = {n:'#F8BA00', e:'#F8BA00', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', s:'Satélite · MON', d:'Defensa', m:'Todo en uno'};
   var MIX = {AOA:80, AOR:60, AOM:40, AOK:30};
   var est = 0, sat = 10, cam = 'B', filas = [];
   function plan(){ var acc = Math.max(10, Math.min(100, 110 - num('a-edad') + est)); return {acc:acc, def:100 - acc, sat:Math.min(sat, acc), nuc:acc - Math.min(sat, acc)}; }
@@ -317,16 +341,16 @@ tr.hit td{background:rgba(248,186,0,.12)}
   function pintarFilas(){
     var h = '<div class="fila cab"><div class="mano"></div><div>Canasta o empresa</div><div>Tipo</div><div>De cada 100</div><div class="h4">Dólares</div><div></div></div>';
     filas.forEach(function(f, i){
-      h += '<div class="fila" data-f="'+i+'"><div class="mano" data-i="'+i+'" title="Arrastrá para mover">⠿</div><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','s','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
+      h += '<div class="fila k-'+f.k+'" data-f="'+i+'"><div class="mano" data-i="'+i+'" title="Arrastrá para mover">⠿</div><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','s','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
         '</select><input type="number" data-i="'+i+'" data-c="p" value="'+f.p+'" min="0" max="100"><div class="usd" id="u'+i+'"></div><button class="x" data-i="'+i+'">×</button></div>';
     });
     $('a-filas').innerHTML = h;
-    $('a-filas').querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', function(){ var f = filas[+el.dataset.i], c = el.dataset.c; f[c] = (c === 'p') ? (parseFloat(el.value) || 0) : el.value; if (c === 't'){ var sp = $('a-vh').children[2 * (+el.dataset.i)]; if (sp) sp.textContent = el.value.replace(/</g,'') || 'Sin nombre'; } armar(); }); });
+    $('a-filas').querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', function(){ var f = filas[+el.dataset.i], c = el.dataset.c; f[c] = (c === 'p') ? (parseFloat(el.value) || 0) : el.value; if (c === 't'){ var sp = $('a-vh').children[2 * (+el.dataset.i)]; if (sp) sp.textContent = el.value.replace(/</g,'') || 'Sin nombre'; } if (c === 'k') el.closest('.fila').className = 'fila k-' + el.value; armar(); if (c !== 'p') pintarTodo(); }); });
     $('a-filas').querySelectorAll('.x').forEach(function(b){ b.addEventListener('click', function(){ filas.splice(+b.dataset.i, 1); pintarFilas(); }); });
     $('a-filas').querySelectorAll('.mano[data-i]').forEach(function(m){ m.addEventListener('pointerdown', arrastrar); });
     $('a-vh').innerHTML = filas.map(function(f, i){ return '<span>' + (String(f.t).replace(/</g,'') || 'Sin nombre') + '</span><input type="number" min="0" placeholder="US$ que vale hoy" data-i="'+i+'" value="'+f.h+'">'; }).join('');
     $('a-vh').querySelectorAll('input').forEach(function(el){ el.addEventListener('input', function(){ filas[+el.dataset.i].h = el.value; armar(); }); });
-    armar();
+    pintarTodo(); armar();
   }
   function arrastrar(ev){ // mover una fila con el dedo o el mouse
     ev.preventDefault(); var de = +ev.currentTarget.dataset.i, a = de, cont = $('a-filas');
@@ -338,6 +362,22 @@ tr.hit td{background:rgba(248,186,0,.12)}
     function soltar(){ document.removeEventListener('pointermove', mover); document.removeEventListener('pointerup', soltar); document.removeEventListener('pointercancel', soltar);
       if (a !== de){ var f = filas.splice(de, 1)[0]; filas.splice(a, 0, f); } pintarFilas(); }
     document.addEventListener('pointermove', mover); document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
+  }
+  var TODO = [['AOA', 'La que se anima', 30, 2.3, 'Cada 3 meses'], ['AOR', 'La del medio', 50, 2.8, 'Cada 3 meses'], ['AOM', 'La tranquila', 70, 3.3, 'Cada 3 meses'], ['AOK', 'La muy tranquila', 80, 3.6, 'Todos los meses']];
+  function pintarTodo(){
+    var box = $('a-todo'); box.classList.toggle('hide', cam !== 'A'); if (cam !== 'A') return;
+    var p = plan(), rec = p.acc >= 70 ? 'AOA' : p.acc >= 50 ? 'AOR' : p.acc >= 35 ? 'AOM' : 'AOK', ya = '';
+    filas.forEach(function(f){ if (f.k === 'm') ya = String(f.t).toUpperCase().trim(); });
+    box.innerHTML = '<div class="todo-t">Las canastas <span>todo en uno</span> de iShares</div><div class="todo-h">Una sola canasta que ya trae acciones y bonos mezclados, y se ordena sola. Primer número: acciones. Segundo: defensa. Tocá la que querés: <b>la que dice «Tu plan» es la más cercana a tus ' + p.acc + ' en acciones.</b></div><div class="todo-g">' +
+      TODO.map(function(x){ var a = MIX[x[0]];
+        return '<button class="tc' + (ya === x[0] ? ' on' : '') + (rec === x[0] ? ' rec' : '') + '" data-t="' + x[0] + '">' + (rec === x[0] ? '<span class="rt">TU PLAN</span>' : '') + (ya === x[0] ? '<span class="ok2">✔ En tu torta</span>' : '') +
+          '<b class="tk">' + x[0] + '</b><small>' + x[1] + '</small><div class="mz">' + a + ' <span>/ ' + (100 - a) + '</span></div><div class="mini"><i style="width:' + a + '%"></i></div>' +
+          '<ul><li>Cerca de los <b>' + x[2] + ' años</b></li><li>Te cobra <b>US$ 1,50</b> por año c/1.000</li><li>Te paga <b>≈ US$ ' + Math.round(x[3] * 10) + '</b> por año c/1.000</li><li>' + x[4] + '</li></ul></button>'; }).join('') +
+      '</div><div class="todo-n">Datos de stockanalysis.com y de iShares al 12/12/2026. Cobran 0,15 % por año (con descuento). Armarlo vos con canastas separadas sale más barato, pero lo tenés que ordenar vos.</div>';
+    box.querySelectorAll('.tc').forEach(function(b){ b.addEventListener('click', function(){
+      var p2 = plan(), i = -1; filas.forEach(function(f, k){ if (f.k === 'm' && i < 0) i = k; });
+      if (i < 0) filas.unshift({t:b.dataset.t, k:'m', p:100 - p2.sat, h:''}); else filas[i].t = b.dataset.t;
+      pintarFilas(); }); });
   }
   function partes(){ // reparte cada fila en tipos (la de «todo en uno» se parte en acciones y defensa)
     var out = [];
@@ -370,7 +410,8 @@ tr.hit td{background:rgba(248,186,0,.12)}
     svg += '<circle r="38" fill="#09090A" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.6"/><text y="-2" fill="#F7F5EE" font-size="20" font-weight="900" text-anchor="middle">' + Math.round(tot) + '</text><text y="16" fill="#A1A1AA" font-size="9" font-weight="800" text-anchor="middle">DE CADA 100</text>';
     $('a-torta').innerHTML = svg;
     var acc = suma.n + suma.e + suma.s;
-    $('a-ley').innerHTML = [['n','Núcleo · canastas'],['e','Núcleo · empresas'],['s','Satélite · MON'],['d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[0]]+'"></i>'+k[1]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
+    suma.ne = suma.n + suma.e;
+    $('a-ley').innerHTML = [['ne','n','Núcleo · canastas y empresas'],['s','s','Satélite · MON'],['d','d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[1]]+'"></i>'+k[2]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
     var msg = '';
     if (Math.round(tot) !== 100) msg = '<span class="no">Tu torta suma ' + Math.round(tot) + ' de cada 100: ' + (tot < 100 ? 'te faltan ' + Math.round(100 - tot) : 'te sobran ' + Math.round(tot - 100)) + '.</span>';
     else { var dif = Math.round(acc - p.acc);
