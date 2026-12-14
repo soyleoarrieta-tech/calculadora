@@ -199,8 +199,6 @@ tr.hit td{background:rgba(248,186,0,.12)}
         <h3>Paso 1 · <span>tu reparto</span></h3>
         <label>Tu edad</label><div class="in"><input type="number" id="a-edad" value="42" min="18" max="90" step="1"><span>años</span></div>
         <label>Si el mercado cae un 30 %, vos…</label><div class="chips e" id="a-est"><button data-v="-10">😱 Vendo todo (−10)</button><button data-v="0" class="on">😐 Espero</button><button data-v="10">😎 Compro más (+10)</button></div>
-        <label>Satélite · Método Oveja Negra (MON), de cada 100 · de 0 a 20</label><div class="rango"><input type="range" id="a-sat" min="0" max="20" step="1" value="10"><b id="a-satv">10</b></div>
-        <div class="avmon">⚠️ El satélite es solo para alumnos del Círculo que aplican el <b>Método Oveja Negra</b>. Si no estás en el Círculo o recién arrancás, <b>dejalo en 0</b>.</div>
       </div>
       <div class="card">
         <h3>Tu plan · <span>según tus datos</span></h3>
@@ -370,9 +368,9 @@ tr.hit td{background:rgba(248,186,0,.12)}
     }
   }
   // ---- Armá tu portafolio
-  var COL = {n:'#F8BA00', e:'#F8BA00', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', s:'Satélite · MON', d:'Defensa', m:'Todo en uno'};
+  var COL = {n:'#F8BA00', e:'#F8BA00', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', d:'Defensa', m:'Todo en uno'};
   var MIX = {AOA:80, AOR:60, AOM:40, AOK:30};
-  var est = 0, sat = 10, cam = 'B', filas = [];
+  var est = 0, sat = 0, cam = 'B', filas = [];
   function plan(){ var acc = Math.max(10, Math.min(100, 110 - num('a-edad') + est)); return {acc:acc, def:100 - acc, sat:Math.min(sat, acc), nuc:acc - Math.min(sat, acc)}; }
   function llenar(){
     var p = plan(), r = function(x){ return Math.round(x); };
@@ -388,7 +386,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
   function pintarFilas(){
     var h = '<div class="fila cab"><div class="mano"></div><div>Canasta o empresa</div><div>Tipo</div><div>De cada 100</div><div class="h4">Dólares</div><div></div></div>';
     filas.forEach(function(f, i){
-      h += '<div class="fila k-'+f.k+'" data-f="'+i+'"><div class="mano" data-i="'+i+'" title="Arrastrá para mover">⠿</div><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','s','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
+      h += '<div class="fila k-'+f.k+'" data-f="'+i+'"><div class="mano" data-i="'+i+'" title="Arrastrá para mover">⠿</div><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
         '</select><input type="number" data-i="'+i+'" data-c="p" value="'+f.p+'" min="0" max="100"><div class="usd" id="u'+i+'"></div><button class="x" data-i="'+i+'">×</button></div>';
     });
     $('a-filas').innerHTML = h;
@@ -440,9 +438,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
       '<p>De cada 100 dólares, <b>' + p.acc + '</b> van a acciones y <b style="color:var(--bl)">' + p.def + '</b> a defensa.</p>' +
       '<div class="pq">Así queda tu plan</div>' +
       '<div class="pr"><i style="background:var(--y)"></i><div><b>Núcleo</b><small>La base: canastas o empresas sólidas que guardás por años.</small></div><span>' + p.nuc + '<em>de cada 100' + usd(p.nuc) + '</em></span></div>' +
-      '<div class="pr"><i style="background:var(--gr)"></i><div><b>Satélite · MON</b><small>' + (p.sat ? 'Lo que manejás con el Método Oveja Negra.' : 'No usás satélite: todo va al núcleo y a la defensa.') + '</small></div><span>' + p.sat + '<em>de cada 100' + usd(p.sat) + '</em></span></div>' +
-      '<div class="pr"><i style="background:var(--bl)"></i><div><b>Defensa</b><small>Bonos y casi efectivo: te sostienen cuando el mercado cae.</small></div><span>' + p.def + '<em>de cada 100' + usd(p.def) + '</em></span></div>' +
-      (p.sat ? '<div class="pnota">Núcleo ' + p.nuc + ' = ' + p.acc + ' en acciones − ' + p.sat + ' del satélite.</div>' : '');
+      '<div class="pr"><i style="background:var(--bl)"></i><div><b>Defensa</b><small>Bonos y casi efectivo: te sostienen cuando el mercado cae.</small></div><span>' + p.def + '<em>de cada 100' + usd(p.def) + '</em></span></div>' ;
     var tot = 0; filas.forEach(function(f, i){ tot += f.p; var u = $('u'+i); if (u) u.textContent = fmt(cap * f.p / 100); });
     var ps = partes(), suma = {n:0, e:0, s:0, d:0}; ps.forEach(function(x){ suma[x.k] += x.p; });
     // torta
@@ -458,12 +454,12 @@ tr.hit td{background:rgba(248,186,0,.12)}
     $('a-torta').innerHTML = svg;
     var acc = suma.n + suma.e + suma.s;
     suma.ne = suma.n + suma.e;
-    $('a-ley').innerHTML = [['ne','n','Núcleo · canastas y empresas'],['s','s','Satélite · MON'],['d','d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[1]]+'"></i>'+k[2]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
+    $('a-ley').innerHTML = [['ne','n','Núcleo · canastas y empresas'],['d','d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[1]]+'"></i>'+k[2]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
     var msg = '';
     if (Math.round(tot) !== 100) msg = '<span class="no">Tu torta suma ' + Math.round(tot) + ' de cada 100: ' + (tot < 100 ? 'te faltan ' + Math.round(100 - tot) : 'te sobran ' + Math.round(tot - 100)) + '.</span>';
     else { var dif = Math.round(acc - p.acc);
       msg = 'Acciones: <b>' + Math.round(acc) + '</b> · defensa: <b style="color:var(--bl)">' + Math.round(suma.d) + '</b><br>' + (Math.abs(dif) <= 2 ? '<span class="ok">✔ Coincide con tu plan.</span>' : '<span class="no">Tu plan dice ' + p.acc + ' en acciones: ' + (dif > 0 ? 'te sobran ' + dif : 'te faltan ' + (-dif)) + '.</span>');
-      if (suma.s > 20) msg += '<br><span class="no">El satélite, nunca más de 20.</span>'; }
+      }
     $('a-chk').innerHTML = msg;
     // ordenar la mochila
     var vh = filas.map(function(f){ return parseFloat(f.h) || 0; }), hoy = vh.reduce(function(a, b){ return a + b; }, 0);
@@ -475,7 +471,6 @@ tr.hit td{background:rgba(248,186,0,.12)}
   }
   function chips(id, fn){ document.querySelectorAll('#' + id + ' button').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('#' + id + ' button').forEach(function(x){ x.classList.toggle('on', x === b); }); fn(b.dataset.v); }); }); }
   chips('a-est', function(v){ est = +v; llenar(); });
-  $('a-sat').addEventListener('input', function(){ sat = +$('a-sat').value; $('a-satv').textContent = sat; llenar(); });
   chips('a-cam', function(v){ cam = v; llenar(); });
   $('a-edad').addEventListener('input', llenar);
   $('a-cap').addEventListener('input', armar);
@@ -592,13 +587,13 @@ tr.hit td{background:rgba(248,186,0,.12)}
       else { grupo[gk(f.k)][0] += p0; grupo[gk(f.k)][1] += p1; } });
     var corr = Math.max.apply(null, ['n','s','d'].map(function(k){ return Math.abs(grupo[k][1] - grupo[k][0]); })), toca = faltan <= 0 || corr > 5;
     var est = toca ? '🔔 <b>Te toca rebalancear.</b><br>' + (faltan <= 0 ? 'Llegó la fecha que elegiste (' + fecha(prox) + ').' : 'Una parte de tu torta se corrió ' + corr.toFixed(1).replace('.', ',') + ' puntos (más de 5): no esperes a la fecha.') : '🟢 <b>Tu torta está en orden.</b><br>Próxima revisión: <b>' + fecha(prox) + '</b> (faltan ' + faltan + ' días). Si antes una parte se corre más de 5 puntos, te aviso acá.';
-    var NG = {n:'Núcleo', s:'Satélite · MON', d:'Defensa'}, CG = {n:'#F8BA00', s:'#22C55E', d:'#38BDF8'};
+    var NG = {n:'Núcleo', s:'Otro', d:'Defensa'}, CG = {n:'#F8BA00', s:'#22C55E', d:'#38BDF8'};
     var h = '<div class="al-est' + (toca ? ' toca' : '') + '">' + est + '</div>';
     h += '<div class="s-tab"><div class="cab"><span style="text-align:left">Parte</span><span>Tu plan</span><span>Hoy</span><span>Se corrió</span></div>' + ['n','s','d'].filter(function(k){ return grupo[k][0] > 0; }).map(function(k){ var dd = grupo[k][1] - grupo[k][0];
       return '<div style="--fc:' + CG[k] + '"><b>' + NG[k] + '</b><span>' + Math.round(grupo[k][0]) + '</span><span>' + grupo[k][1].toFixed(1).replace('.', ',') + '</span><span class="' + (Math.abs(dd) > 5 ? 'no' : 'ok') + '">' + (dd >= 0 ? '+' : '−') + Math.abs(dd).toFixed(1).replace('.', ',') + '</span></div>'; }).join('') + '</div>';
     h += '<div class="s-tab"><div class="cab"><span style="text-align:left">Para volver a tu torta</span><span>Vale hoy</span><span>Debería</span><span>Mové</span></div>' + fs.map(function(f, i){ var meta = tot * f.p / 100, dd = meta - val[i];
       return '<div style="--fc:' + (f.k === 'm' ? '#F8BA00' : COL[f.k] || '#888') + '"><b>' + esc(tk(f)) + '</b><span>' + fmt(val[i]) + '</span><span>' + fmt(meta) + '</span><span class="' + (Math.abs(dd) < tot * .005 ? '' : dd >= 0 ? 'ok' : 'no') + '">' + (Math.abs(dd) < tot * .005 ? 'nada' : (dd > 0 ? 'Comprá ' : 'Vendé ') + fmt(Math.abs(dd))) + '</span></div>'; }).join('') + '</div>';
-    h += '<div class="sub" style="font-size:12px;margin-top:8px">Primero, sin vender: poné el aporte nuevo en las que dicen «Comprá». Si no alcanza, recién ahí vendés lo que sobra. El MON lo cuento quieto: ajustalo con tu método.</div>';
+    h += '<div class="sub" style="font-size:12px;margin-top:8px">Primero, sin vender: poné el aporte nuevo en las que dicen «Comprá». Si no alcanza, recién ahí vendés lo que sobra.</div>';
     var dd8 = prox.replace(/-/g, ''), d2 = masMeses(prox, 0).replace(/-/g, '');
     var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Rebalancear mi Portafolio Oveja Negra') + '&dates=' + dd8 + '/' + dd8 + '&details=' + encodeURIComponent('Abrí tu Portafolio Oveja Negra, Paso 3: te dice qué comprar y qué vender para volver a tu torta.');
     var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//WallStreetConLeo//Portafolio Oveja Negra//ES\r\nBEGIN:VEVENT\r\nUID:pon-' + dd8 + '@wallstreetconleo\r\nDTSTAMP:' + hoyS.replace(/-/g, '') + 'T120000Z\r\nDTSTART;VALUE=DATE:' + dd8 + '\r\nSUMMARY:Rebalancear mi Portafolio Oveja Negra\r\nDESCRIPTION:Abrí tu Portafolio Oveja Negra\\, Paso 3: te dice qué mover.\r\nRRULE:FREQ=MONTHLY;INTERVAL=' + sCada + '\r\nBEGIN:VALARM\r\nTRIGGER:-PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Rebalancear mi portafolio\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
@@ -618,8 +613,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
   document.querySelectorAll('#s-cada button').forEach(function(x){ x.classList.toggle('on', +x.dataset.v === sCada); });
   chips('s-cada', function(v){ sCada = +v; if (ACE){ ACE.cada = sCada; guardar(); } seguir(); });
   if (window.ResizeObserver) new ResizeObserver(function(){ if (PRE) seguir(); }).observe($('s-linea'));
-  (function(){ var x = new XMLHttpRequest(); x.open('GET', 'precios.json?v=' + Date.now()); x.onload = function(){ try { PRE = JSON.parse(x.responseText); seguir(); } catch (e) { $('s-res').innerHTML = 'No pude leer los precios.'; } };
-    x.onerror = function(){ $('s-res').innerHTML = 'No pude cargar los precios. Probá de nuevo en un rato.'; }; x.send(); })();
+  (function(){ var urls = ['https://soyleoarrieta-tech.github.io/calculadora/precios.json', 'precios.json']; function pedir(i){ var x = new XMLHttpRequest(); x.open('GET', urls[i] + '?v=' + Date.now()); x.onload = function(){ try { if (x.status !== 200) throw 0; PRE = JSON.parse(x.responseText); seguir(); } catch (e) { if (i + 1 < urls.length) pedir(i + 1); else $('s-res').innerHTML = 'No pude leer los precios.'; } }; x.onerror = function(){ if (i + 1 < urls.length) pedir(i + 1); else $('s-res').innerHTML = 'No pude leer los precios.'; }; x.send(); } pedir(0); })();
 
   document.querySelectorAll('.grid input').forEach(function(i){ i.addEventListener('input', calc); });
   document.querySelectorAll('#chips button').forEach(function(b){ b.addEventListener('click', function(){

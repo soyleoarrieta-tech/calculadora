@@ -1,0 +1,19 @@
+# Baja los precios de cierre de cada día de mercado para el Paso 3 de la calculadora (gratis, Yahoo Finance).
+name: Precios del día
+on:
+  schedule:
+    - cron: '30 22 * * 1-5'   # 17:30 de Nueva York (invierno), después del cierre
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 datos/precios.py datos/tickers.json precios.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add precios.json
+          git diff --cached --quiet || (git commit -m "Precios al $(date -u +%F)" && git push)
