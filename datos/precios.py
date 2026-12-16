@@ -12,10 +12,14 @@ UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}
 def bajar(t):
     for intento in range(3):
         try:
-            u = 'https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5y&interval=1d&events=div' % t.replace('.', '-')
-            r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30))['chart']['result'][0]
-            ts = r['timestamp']; ac = r['indicators']['adjclose'][0]['adjclose']
-            return t, {dt.datetime.fromtimestamp(a, dt.timezone.utc).date().isoformat(): round(c, 3 if c < 20 else 2) for a, c in zip(ts, ac) if c}
+            out = {}
+            # Yahoo a veces atrasa uno o dos días en el pedido de 5 años: se pide aparte el último mes y se suma.
+            for rango in ('5y', '1mo'):
+                u = 'https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=1d&events=div' % (t.replace('.', '-'), rango)
+                r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30))['chart']['result'][0]
+                ts = r['timestamp']; ac = r['indicators']['adjclose'][0]['adjclose']
+                out.update({dt.datetime.fromtimestamp(a, dt.timezone.utc).date().isoformat(): round(c, 3 if c < 20 else 2) for a, c in zip(ts, ac) if c})
+            return t, out
         except Exception as e:
             time.sleep(2 + 3 * intento)
     return t, {}

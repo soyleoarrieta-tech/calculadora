@@ -3,6 +3,7 @@ name: Precios del día
 on:
   schedule:
     - cron: '30 22 * * 1-5'   # 17:30 de Nueva York (invierno), después del cierre
+    - cron: '30 11 * * 2-6'   # de respaldo, a la mañana siguiente (GitHub a veces atrasa o saltea el de la tarde)
   workflow_dispatch:
 permissions:
   contents: write
