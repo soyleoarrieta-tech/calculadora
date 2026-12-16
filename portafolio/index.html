@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portafolio Oveja Negra · Versión Círculo · Wall Street con Leo</title>
+<!-- Calculadora de proyección para la clase del Círculo «Tu portafolio, a la medida de tu piecito» (El Pasante, 11/12/2026).
+     Interés compuesto mensual con un rendimiento anual parejo. Es una simulación, no una promesa ni una recomendación. -->
+<style>
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-Variable.ttf") format("truetype");font-weight:100 900}
+:root{--bg:#09090A;--bg2:#141417;--line:#2A2A30;--y:#F8BA00;--w:#F7F5EE;--g:#A1A1AA;--g2:#6B6B73;--gr:#22C55E;--bl:#38BDF8;--rd:#EF4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--w);-webkit-font-smoothing:antialiased;padding:28px 18px 60px}
+.wrap{max-width:1100px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.2em;font-size:13px;color:var(--g)} .brand b{color:var(--y)}
+h1{font-size:clamp(28px,5vw,48px);font-weight:900;text-transform:uppercase;line-height:1;margin:14px 0 6px}
+h1 span{color:var(--y)}
+.sub{color:var(--g);font-size:15px;font-weight:600}
+.tabs{display:flex;gap:10px;margin:22px 0 16px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--g);cursor:pointer}
+.tabs button.on{border-color:var(--y);color:#0A0A0A;background:var(--y)}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:22px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#17171B,#101013);border:1.5px solid rgba(255,255,255,.22);border-radius:20px;padding:20px}
+label{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin:14px 0 6px}
+label:first-child{margin-top:0}
+.in{display:flex;align-items:center;background:#0C0C0E;border:2px solid var(--line);border-radius:12px;padding:0 12px}
+.in:focus-within{border-color:var(--y)}
+.in span{color:var(--g2);font-weight:800}
+input[type=number]{font:inherit;font-size:20px;font-weight:800;color:var(--w);background:transparent;border:0;outline:0;padding:11px 8px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips button{font:inherit;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:2px solid var(--line);background:transparent;color:var(--g);cursor:pointer}
+.chips button.on{border-color:var(--y);color:var(--y)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.res{grid-template-columns:1fr}}
+.res div{background:#0C0C0E;border:2px solid var(--line);border-radius:14px;padding:14px}
+.res small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.res b{display:block;white-space:nowrap;font-size:clamp(22px,3vw,32px);font-weight:900;margin-top:6px}
+.res .big{border-color:var(--y)} .res .big b{color:var(--y)}
+.hoy{font-size:14px;color:var(--g);margin-top:10px;font-weight:600}
+.hoy b{color:var(--w)}
+svg{width:100%;height:auto;display:block;margin-top:16px}
+svg text{font-family:"Montserrat",system-ui,sans-serif;font-weight:700}
+.ley{display:flex;gap:16px;font-size:13px;font-weight:800;margin-top:8px;flex-wrap:wrap}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:right;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);padding:8px;border-bottom:2px solid var(--y)}
+td{text-align:right;padding:7px 8px;border-bottom:1px solid #222227;font-weight:700}
+th:first-child,td:first-child{text-align:left}
+tr.hit td{background:rgba(248,186,0,.12)}
+.tbl{max-height:340px;overflow:auto;margin-top:6px}
+.aviso{font-size:12px;color:var(--g2);margin-top:22px;line-height:1.5;font-weight:600}
+.meta{font-size:18px;font-weight:700;line-height:1.45;margin-top:14px}
+.meta b{color:var(--y);font-size:26px}
+.hide{display:none}
+#armar{display:grid;gap:18px}
+#armar.hide{display:none}
+#armar h3{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+#armar h3 span{color:var(--y)}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.pasos{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;margin-top:12px;line-height:1.4}
+.big2 b{color:var(--y)}
+.chips.e button{font-size:14px}
+.filas{width:100%;margin-top:12px}
+.lista-t{margin-top:22px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.lista-t span{color:var(--y)}
+.fila.k-n,.fila.k-e{--fc:#F8BA00}.fila.k-s{--fc:#22C55E}.fila.k-d{--fc:#38BDF8}.fila.k-m{--fc:#F8BA00}
+.fila[class*="k-"]{border-radius:12px;padding:4px 6px 4px 0;background:color-mix(in srgb,var(--fc) 13%,transparent);box-shadow:inset 6px 0 0 var(--fc)}
+.fila.k-m{background:linear-gradient(90deg,rgba(248,186,0,.15),rgba(56,189,248,.15));box-shadow:inset 6px 0 0 #F8BA00}
+.fila[class*="k-"] input,.fila[class*="k-"] select{border-color:color-mix(in srgb,var(--fc) 60%,transparent)}
+.fila[class*="k-"] select{color:var(--fc)}.fila.k-m select{color:#F7F5EE}
+.fila[class*="k-"] .usd{color:var(--fc)}
+.todo{margin-top:16px;border:1.5px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.02)}
+.todo-t{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.todo-t span{color:var(--y)}
+.todo-h{font-size:14px;color:#D4D4D8;margin-top:6px;line-height:1.45}.todo-h b{color:var(--y)}
+.todo-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.todo-g{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.todo-g{grid-template-columns:1fr}}
+.todo .tc{position:relative;font:inherit;text-align:left;background:#141417;border:2px solid var(--line);border-radius:14px;color:var(--w);padding:14px;cursor:pointer}
+.todo .tc.rec{border-color:rgba(248,186,0,.55)}.todo .tc.on{border-color:var(--y);background:rgba(248,186,0,.1)}
+.todo .tc .tk{display:block;font-size:24px;font-weight:900}.todo .tc small{display:block;color:var(--g);font-size:12px;font-weight:700}
+.todo .tc .mz{font-size:28px;font-weight:900;color:var(--y);margin-top:8px}.todo .tc .mz span{color:var(--bl)}
+.todo .tc .mini{height:8px;border-radius:5px;background:var(--bl);overflow:hidden;margin-top:6px}.todo .tc .mini i{display:block;height:100%;background:var(--y)}
+.todo .tc ul{list-style:none;margin:10px 0 0;padding:0;font-size:12px;color:#D4D4D8;line-height:1.6}.todo .tc ul b{color:var(--w)}
+.todo .tc .rt{position:absolute;top:10px;right:10px;font-size:10px;font-weight:900;color:#0A0A0B;background:var(--y);border-radius:6px;padding:2px 6px}
+.todo .tc .ok2{position:absolute;top:34px;right:10px;font-size:10px;font-weight:900;color:var(--y)}
+.todo-n{font-size:12px;color:var(--g);margin-top:10px}
+.fila{display:grid;grid-template-columns:26px 1.4fr 1.3fr .8fr 1fr 30px;gap:8px;align-items:center;margin-top:8px}
+.fila .mano{cursor:grab;touch-action:none;user-select:none;color:var(--g);font-size:20px;line-height:1;text-align:center;padding:6px 0;border-radius:8px}
+.fila .mano:hover{color:var(--y);background:#141417}
+.fila.arr{opacity:.55;outline:2px dashed var(--y);border-radius:10px}
+.fila.dest{box-shadow:0 -3px 0 var(--y)}
+.fila.dest-ab{box-shadow:0 3px 0 var(--y)}
+.fila.cab .mano{cursor:default;background:none}
+.herr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.avmon{margin-top:12px;font-size:13px;line-height:1.45;color:var(--g);background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:10px 12px}.avmon b{color:var(--w)}
+.plan p{font-size:15px;line-height:1.5;margin-top:8px;color:#D4D4D8}.plan p b{color:var(--y)}
+.plan .pq{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-top:16px}.plan .pq:first-child{margin-top:4px}
+.plan .pcta{font-size:30px;font-weight:900;margin-top:8px}.plan .pcta b{color:var(--y)}
+.plan .pr{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan .pr i{width:12px;height:44px;border-radius:6px}.plan .pr b{font-size:17px}.plan .pr small{display:block;color:var(--g);font-size:13px;margin-top:2px}
+.plan .pr span{font-size:30px;font-weight:900;text-align:right;line-height:1}.plan .pr em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--g);margin-top:3px}
+.plan .pnota{font-size:12px;color:var(--g);margin-top:8px}
+.rango{display:flex;align-items:center;gap:14px;margin-top:10px}
+.rango input[type=range]{flex:1;accent-color:#22C55E;height:28px}
+.rango b{font-size:26px;color:var(--gr);min-width:44px;text-align:right}
+.vhl{display:grid;grid-template-columns:1fr 190px;gap:8px 12px;align-items:center;margin-top:12px;max-width:540px}
+.vhl input{font:inherit;font-size:15px;font-weight:700;color:var(--w);background:#0C0C0E;border:2px solid var(--line);border-radius:10px;padding:8px;width:100%}
+.vhl span{font-weight:800}
+.fila.cab{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.fila input,.fila select{font:inherit;font-size:15px;font-weight:700;color:var(--w);background:#0C0C0E;border:2px solid var(--line);border-radius:10px;padding:8px;width:100%;min-width:0}
+.fila .usd{font-weight:800;text-align:right;font-size:15px}
+.fila .x{background:none;border:0;color:var(--g2);font-size:20px;cursor:pointer}
+.fila .mv{font-size:13px;font-weight:800;text-align:right}
+@media(max-width:620px){.fila{grid-template-columns:24px 1fr 1fr .7fr 28px}.fila .usd,.fila.cab .h4{display:none}.vhl{grid-template-columns:1fr 150px}}
+.add{font:inherit;font-weight:800;font-size:14px;margin-top:12px;padding:8px 14px;border-radius:10px;border:2px dashed var(--line);background:none;color:var(--g);cursor:pointer}
+.torta{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:20px;align-items:center}
+@media(max-width:620px){.torta{grid-template-columns:1fr}}
+.ok{color:var(--gr)} .no{color:var(--rd)}
+.leyt div{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px;padding:6px 0;border-bottom:1px solid #222227}
+.leyt i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+
+/* 12/12 · marca @WallStreetConLeo (pedido de Leo: que quien abra el link lo siga) */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--w);font-weight:900;letter-spacing:.14em;font-size:14px}
+.logo img{width:48px;height:48px;border-radius:50%;background:#000;border:2px solid var(--y)}.logo b{color:var(--y)}
+.redes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);color:var(--w);background:#16161A}
+.btn svg{width:24px;height:24px;flex:none;display:block;margin:0}.btn{line-height:1}.btn:hover{border-color:#fff}
+.btn:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+.hola{display:flex;align-items:center;gap:16px;margin:22px 0 4px;padding:16px 18px;border-radius:18px;background:var(--bg2);border:1.5px solid rgba(255,255,255,.22)}
+.hola img{width:84px;height:84px;border-radius:50%;border:3px solid var(--w);flex:none;object-fit:cover}
+.hola p{font-size:15px;line-height:1.45;color:var(--g)}.hola p b{color:var(--w)}.hola .at{color:var(--y);font-weight:900}
+.sigue{margin-top:34px;padding:28px 22px;border-radius:22px;background:linear-gradient(180deg,#1A1A1F,#111114);border:1.5px solid rgba(255,255,255,.28);color:var(--w);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sigue img{width:110px;height:110px;border-radius:50%;border:3px solid #fff;flex:none;object-fit:cover}
+.sigue div{flex:1 1 260px}.sigue h2{font-size:clamp(24px,4vw,34px);font-weight:900;text-transform:uppercase;line-height:1.05}
+.sigue p{font-size:16px;font-weight:600;margin:8px 0 14px}
+.sigue p{color:var(--g)}.sigue p b{color:var(--y)}
+.firma{margin-top:16px;text-align:center;color:var(--g2);font-size:13px;font-weight:700;letter-spacing:.06em}
+.dondediv{margin:14px 0 8px;padding:12px 14px;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;font-size:14px;line-height:1.55;color:#d9d9de}.dondediv a{color:var(--y);font-weight:700}.dondediv span{color:#9a9aa3;font-size:13px}
+
+.seg-ok{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.acepto{background:var(--gr);color:#04140A;border:0;border-radius:14px;font:900 17px inherit;font-family:inherit;padding:14px 22px;cursor:pointer;min-height:48px}
+.acepto.ya{background:#1E1E22;color:var(--gr);border:1.5px solid var(--gr)}
+.borrar{background:none;border:0;color:var(--g2);font:700 13px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+.s-est{font-size:14px;color:var(--g);line-height:1.45}.s-est b{color:var(--w)}
+.s-res{margin-top:14px;font-size:15px;line-height:1.5}.s-res .big{display:block;font-size:34px;font-weight:900;line-height:1.1;margin:4px 0}
+.s-res .sube{color:var(--gr)}.s-res .baja{color:var(--rd)}
+.s-lin{position:relative;margin-top:10px}.s-lin svg{display:block;width:100%;height:240px}
+.s-tip{position:absolute;top:0;pointer-events:none;background:#1E1E22;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;white-space:nowrap;transform:translateX(-50%);display:none}
+.s-bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-top:16px}
+.s-bar{display:grid;grid-template-rows:70px 70px auto;text-align:center;font-size:11px;font-weight:800}
+.s-bar .up,.s-bar .dn{position:relative}.s-bar .up{border-bottom:1px solid var(--g2)}
+.s-bar .up i,.s-bar .dn i{position:absolute;left:12%;right:12%;border-radius:5px}
+.s-bar .up i{bottom:0;background:var(--gr)}.s-bar .dn i{top:0;background:var(--rd)}
+.s-bar .up em,.s-bar .dn em{position:absolute;left:0;right:0;font-style:normal;color:var(--w)}
+.s-bar small{color:var(--g);margin-top:4px;font-size:10px;text-transform:uppercase}.s-bar.on small{color:var(--y)}
+.s-tab{margin-top:14px;display:grid;gap:6px}
+.s-tab div{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;font-size:13px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--fc,#888) 12%,#121214);box-shadow:inset 5px 0 0 var(--fc,#888)}
+.s-tab div.cab{background:none;box-shadow:none;color:var(--g);font-size:11px;font-weight:800;text-transform:uppercase}
+.s-tab b{font-weight:900}.s-tab span{text-align:right}
+.alarma{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.alarma h4{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.alarma h4 span{color:var(--y)}
+.al-est{margin-top:12px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;background:#14231A;border:1.5px solid var(--gr)}
+.al-est.toca{background:#2A1414;border-color:var(--rd)}.al-est b{font-size:18px}
+.al-lnk{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.al-lnk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#1E1E22;border:1px solid var(--line);color:var(--w);font-weight:800;font-size:14px;text-decoration:none}
+@media(max-width:620px){.s-bar{grid-template-rows:56px 56px auto}.s-bar small{font-size:9px}.s-tab div{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));font-size:12px;padding:8px}}
+
+.mp-g{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.mp-t{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+.mp-t table{border-collapse:separate;border-spacing:6px 6px;min-width:720px;width:100%}
+.mp-t th{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g);text-align:center;padding:4px}
+.mp-t th img{width:26px;height:26px;border-radius:50%;display:block;margin:0 auto 4px;background:#fff}
+.mp-r{background:var(--bg2);border-left:4px solid var(--y);border-radius:10px;padding:8px 12px;min-width:190px}
+.mp-r b{display:block;font-size:15px}.mp-r small{color:var(--g);font-size:12px;font-weight:600}
+.mp-c{font:inherit;width:100%;background:#1C1C21;border:1.5px solid var(--line);border-radius:10px;color:var(--w);padding:7px 6px;cursor:pointer;text-align:center;line-height:1.15}
+.mp-c b{display:block;font-size:16px;font-weight:900}.mp-c span{font-size:12px;color:var(--g);font-weight:700}.mp-c i{display:block;font-style:normal;font-size:10px;color:var(--g2)}
+.mp-c.best{border-color:var(--gr)}.mp-c.best span{color:var(--gr)}
+.mp-c:hover,.mp-c:focus{border-color:var(--y);outline:none}.mp-c.ya{background:rgba(248,186,0,.14);border-color:var(--y)}
+.mp-c .mas{display:inline-block;margin-left:4px;color:var(--y);font-weight:900}
+.cal-t{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.cal-t table{border-collapse:separate;border-spacing:4px 4px;min-width:900px;width:100%}
+.cal-t th{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g);padding:3px}
+.cal-t td{height:34px;font-size:13px}
+.cal-t td.gr{color:var(--y);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:12px;padding-top:12px}
+.cal-t td.nm{background:var(--bg2);border-left:4px solid var(--y);border-radius:8px;padding:0 10px;white-space:nowrap;min-width:230px}
+.cal-t td.nm img{width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:8px;background:#fff}
+.cal-t td.nm b{font-size:14px;margin-right:6px}.cal-t td.nm small{color:var(--g);font-size:12px}.cal-t td.nm em{font-style:normal;float:right;margin-left:8px}
+.cal-t td.fq{font-weight:800;text-align:center;font-size:12px}.cal-t td.yy{text-align:center;font-weight:800}
+.cal-t td.m{background:#141417;border-radius:6px;text-align:center;font-weight:900;color:#0A0A0B;min-width:34px}
+.cal-t td.ad button{font:inherit;font-weight:900;font-size:13px;border:1.5px solid var(--y);background:transparent;color:var(--y);border-radius:8px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+.cal-t td.ad button.ya{background:var(--y);color:#0A0A0B}
+.cob{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.cob h4{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.cob h4 span{color:var(--y)}
+.cob .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;margin-top:12px}
+.cob .bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.cob .bar i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--gr);min-height:2px}
+.cob .bar i.no{background:#2A2A30}
+.cob .bar small{font-size:10px;font-weight:800;color:var(--w);margin-bottom:3px;white-space:nowrap}
+.cob .mes{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:4px;font-size:10px;font-weight:800;color:var(--g);text-align:center;text-transform:uppercase}
+.cob .txt{margin-top:10px;font-size:14px;line-height:1.5}.cob .txt b{color:var(--y)}
+.cob .cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.cob .cm{background:#121214;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cob .cm.vac{border-style:dashed;opacity:.85}
+.cob .cm h5{margin:0;display:flex;justify-content:space-between;align-items:center;gap:6px;background:#1C1C21;padding:7px 10px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.cob .cm h5 span{color:var(--gr);font-size:13px;letter-spacing:0}.cob .cm.vac h5 span{color:var(--g2)}
+.cob .cm ul{list-style:none;margin:0;padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cob .cm li{background:color-mix(in srgb,var(--fc) 14%,#0E0E10);border-left:4px solid var(--fc);border-radius:8px;padding:6px 6px 5px;text-align:center;line-height:1.15}
+.cob .cm li img{width:26px;height:26px;border-radius:50%;background:#fff;display:block;margin:0 auto 3px}
+.cob .cm li b{display:block;font-size:12px;font-weight:900}.cob .cm li small{font-size:11px;color:var(--w);font-weight:700}
+.cob .cm .sin{padding:10px;font-size:12px;color:var(--g)}
+.cob .cm .sin button{font:inherit;font-size:12px;font-weight:900;background:none;border:1.5px solid var(--y);color:var(--y);border-radius:8px;padding:4px 8px;margin:4px 4px 0 0;cursor:pointer;min-height:32px}
+.cob .tot{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cob .tot div{flex:1 1 140px;background:var(--bg2);border-radius:12px;padding:10px 12px}.cob .tot small{display:block;color:var(--g);font-size:11px;font-weight:800;text-transform:uppercase}.cob .tot b{font-size:22px;font-weight:900;color:var(--y)}
+@media(max-width:760px){.cob .cg{grid-template-columns:repeat(2,minmax(0,1fr))}.cob .cm ul{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px}.cob .cm li{display:flex;align-items:center;gap:5px;text-align:left;padding:5px 6px}.cob .cm li img{width:20px;height:20px;margin:0;flex:none}.cob .cm li small{margin-left:auto;white-space:nowrap}.cob .cm h5{font-size:11px;padding:7px 8px;letter-spacing:.02em}.cob .cm h5 span{font-size:12px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#0A0A0B;border:2px solid var(--y);color:var(--w);font-weight:800;padding:12px 18px;border-radius:14px;z-index:99;transition:transform .25s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.fila.nueva{animation:nueva 1.6s}
+@keyframes nueva{0%,40%{box-shadow:0 0 0 3px var(--y);border-radius:10px}100%{box-shadow:none}}
+.mp-t td,.mp-t th,.cal-t td,.cal-t th{border:none!important;padding:2px 3px!important}
+.cal-t table{table-layout:auto;min-width:960px}
+.cal-t td.m{width:40px;min-width:40px}.cal-t td.nm{width:210px;white-space:normal!important;line-height:1.15;padding:4px 10px!important}
+.cal-t td.nm img{float:left;margin-top:3px}.cal-t td.nm small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.mp-c .gm{display:none}.cal-t td.yy,.cal-t td.fq{white-space:nowrap;padding:0 6px!important}
+.cal-t td.ad{white-space:nowrap;width:86px}.cal-t td.nm{padding:0 10px!important}
+#mapa h3,#cal h3{text-transform:uppercase;font-size:18px;letter-spacing:.04em}#mapa h3 span,#cal h3 span{color:var(--y)}
+@media(max-width:700px){
+.mp-t table{min-width:0}.mp-t tr:first-child{display:none}.mp-t table,.mp-t tbody,.mp-t tr{display:block}.mp-t tr{margin-bottom:14px}
+.mp-t td{display:inline-block;width:32.5%;vertical-align:top}.mp-t td:first-child{display:block;width:100%;margin-bottom:4px}.mp-t td:empty{display:none}
+.mp-c .gm{display:block;font-size:10px;color:var(--g);font-style:normal;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.cal-t table{min-width:0}.cal-t tr:first-child{display:none}.cal-t table,.cal-t tbody{display:block}
+.cal-t tr{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:12px}
+.cal-t td.nm,.cal-t td.gr{grid-column:1/-1;width:auto;height:36px;line-height:36px}.cal-t td.fq{grid-column:1/5;text-align:left}.cal-t td.yy{grid-column:5/9}.cal-t td.ad{grid-column:9/13;width:auto;text-align:right}
+.cal-t td.m{min-width:0;width:auto;height:34px;font-size:10px;line-height:1.1;padding-top:3px!important}
+.cal-t td.nm{grid-row:1}.cal-t td.fq,.cal-t td.yy,.cal-t td.ad{grid-row:2}.cal-t td.m{grid-row:3}.cal-t td.nm small{display:inline;max-width:none}.cal-t td.nm img{float:none;margin-top:0}
+.cal-t td.m::before{content:attr(data-m);display:block;font-size:8px;font-weight:800;opacity:.6}
+}
+.vcirc{display:inline-block;margin-left:8px;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#0A0A0B;background:var(--y);border-radius:8px;padding:3px 9px;vertical-align:middle}
+
+#armar>*,.pasos>*,.card,.elige,.el-p,.mp-t,.cal-t{min-width:0;max-width:100%}
+.elige{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.02)}
+.elige .el-t{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.elige .el-t span{color:var(--y)}
+.elige .el-h{font-size:14px;color:#D4D4D8;margin-top:6px;line-height:1.45}.elige .el-h b{color:var(--y)}
+.elige .el-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.elige .el-b button{font:inherit;text-align:left;background:#141417;border:2px solid var(--line);border-radius:14px;color:var(--w);padding:12px 14px;cursor:pointer}
+.elige .el-b button b{display:block;font-size:15px;font-weight:900}.elige .el-b button small{display:block;color:var(--g);font-size:12px;font-weight:600;margin-top:3px}
+.elige .el-b button.rec{border-color:rgba(248,186,0,.55)}.elige .el-b button.on{border-color:var(--y);background:rgba(248,186,0,.1)}
+.elige .el-b button .rt{float:right;font-size:10px;font-weight:900;color:#0A0A0B;background:var(--y);border-radius:6px;padding:2px 6px;letter-spacing:.05em}
+@media(max-width:700px){.elige .el-b{grid-template-columns:1fr}}
+.el-p{margin-top:14px}
+.el-ley{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--g);margin-top:10px}.el-ley i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mp-c.en,.cal-t tr.en td.nm{border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 18%,#141417)!important}
+.mp-c.en .mas{color:var(--c)}
+.cal-t tr.en td.nm{border-left-color:var(--c)!important}
+.cal-t td.ad button.ya{background:var(--c);border-color:var(--c);color:#0A0A0B}
+.cal-ctl{display:grid;gap:8px;margin-top:6px}.cal-ctl .lb{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-top:6px}
+.cal-ctl .chips{margin-top:0}.cal-ctl .chips button{font-size:12px;padding:5px 9px}
+.cal-t td.cc{text-align:center;font-weight:800;white-space:nowrap;color:#D4D4D8;padding:0 6px!important}
+.cal-t td.se{text-align:center;font-size:16px}
+@media(max-width:700px){.cal-t td.nm{grid-row:1;grid-column:1/10!important}.cal-t td.ad{grid-row:1!important;grid-column:10/13!important}
+.cal-t td.se{grid-row:2;grid-column:1/2}.cal-t td.fq{grid-row:2;grid-column:2/5!important}.cal-t td.yy{grid-row:2;grid-column:5/9!important}.cal-t td.cc{grid-row:2;grid-column:9/13}
+.cal-t td.yy::before{content:'Paga ';font-weight:600;color:var(--g)}.cal-t td.cc::before{content:'Cobra ';font-weight:600;color:var(--g)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="https://www.instagram.com/wallstreetconleo/"><img src="img/logo-oveja-chico.png" alt=""><span><b>WALL STREET</b> CON LEO</span></a>
+    <div class="redes"><a class="btn lleno" href="https://www.instagram.com/wallstreetconleo/"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>Seguime en Instagram</a><a class="btn" href="https://www.youtube.com/@wallstreetconleo"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y="0" width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8l7.6-4.4z" fill="#fff"/></svg>YouTube</a></div>
+  </div>
+  <div class="hola"><img src="img/leo-perfil.jpg" alt="Leo Arrieta"><p><b>Hola, soy Leo.</b> Enseño a invertir en acciones y ETFs de Estados Unidos, en simple y desde cero. Esta es la versión completa del Círculo Oveja Negra: es tuya y no se comparte. Me encontrás como <span class="at">@WallStreetConLeo</span>.</p></div>
+  <h1>Portafolio <span>Oveja Negra</span><span class="vcirc">Versión Círculo</span></h1>
+  <div class="sub">Armá tu portafolio paso a paso y mirá cuánto puede ser tu dinero con los años.</div>
+
+  <div class="tabs">
+    <button class="on" data-t="armar">🥧 Armá tu portafolio</button>
+    <button data-t="proy">📈 ¿Cuánto voy a tener?</button>
+    <button data-t="meta">🎯 ¿Cuánto pongo por mes para llegar?</button>
+    <button data-t="num">🏖️ ¿Cuál es mi número para vivir de esto?</button>
+    <button data-t="div">💵 ¿Cuánto me pagan los dividendos?</button>
+  </div>
+
+  <div id="armar">
+    <div class="pasos">
+      <div class="card">
+        <h3>Paso 1 · <span>tu reparto</span></h3>
+        <label>Tu edad</label><div class="in"><input type="number" id="a-edad" value="42" min="18" max="90" step="1"><span>años</span></div>
+        <label>Si el mercado cae un 30 %, vos…</label><div class="chips e" id="a-est"><button data-v="-10">😱 Vendo todo (−10)</button><button data-v="0" class="on">😐 Espero</button><button data-v="10">😎 Compro más (+10)</button></div>
+      </div>
+      <div class="card">
+        <h3>Tu plan · <span>según tus datos</span></h3>
+        <div class="plan" id="a-plan"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Paso 2 · <span>tu camino y tu torta</span></h3>
+      <label>¿Cuánto vas a invertir?</label><div class="in" style="max-width:320px"><span>US$</span><input type="number" id="a-cap" value="10000" min="0" step="500"></div>
+      <label>Tu camino (te llena las canastas de ejemplo; después cambiá lo que quieras)</label>
+      <div class="chips e" id="a-cam"><button data-v="A">1️⃣ A · Todo en uno</button><button data-v="B" class="on">🧺 B · Con canastas</button><button data-v="C">🏢 C · Solo empresas</button><button data-v="D">🧺+🏢 D · Mixto</button></div>
+      <div class="todo hide" id="a-todo"></div>
+      
+      <div class="elige" id="elige">
+        <div class="el-t">Elegí lo que va <span>en tu torta</span></div>
+        <div class="el-h" id="el-hint"></div>
+        <div class="el-b" id="el-b">
+          <button data-v="acc"><b>🧺 Tus canastas</b><small>Acciones: una por sector o el mercado entero</small></button>
+          <button data-v="cal"><b>📅 Tus empresas</b><small>Calendario de dividendos: quién paga, cuándo y cuánto</small></button>
+          <button data-v="def"><b>🛡️ Tus defensivas</b><small>Bonos según a cuántos años</small></button>
+        </div>
+        <div class="el-ley"><span><i style="background:#F8BA00"></i>Núcleo · canasta o empresa</span><span><i style="background:#38BDF8"></i>Defensa</span><span style="font-weight:600">Lo que ya está en tu torta se pinta con su color. Tocalo de nuevo para sacarlo.</span></div>
+        <div class="el-p hide" id="el-acc">
+          <div class="chips e" id="mp-chips"><button data-v="sect" class="on">🧩 Una por sector</button><button data-v="idx">🌎 El mercado entero</button></div>
+          <div class="mp-t" id="mp-tabla"></div>
+          <div class="sub" style="margin-top:8px;font-size:12px">En verde, la más barata de cada fila. El % es lo que te cobran por año: 0,03 % = US$ 0,30 por cada 1.000. Datos de stockanalysis.com al 12/12/2026.</div>
+        </div>
+        <div class="el-p hide" id="el-def">
+          <div class="mp-t" id="mp-tabla-d"></div>
+          <div class="sub" style="margin-top:8px;font-size:12px">Un bono es un préstamo: le prestás al gobierno o a una empresa y te lo devuelve con un extra. Más años = sube y baja más. En verde, la más barata.</div>
+        </div>
+        <div class="el-p hide" id="el-cal">
+          <div class="cal-ctl">
+            <div class="lb">Cada cuánto paga</div><div class="chips e" id="cal-chips"><button data-v="" class="on">Todas</button><button data-v="M">🟢 Mensual</button><button data-v="T">🟡 Trimestral</button><button data-v="S">🔵 Semestral</button><button data-v="A">🟣 Anual</button></div>
+            <div class="lb">Ordenar</div><div class="chips e" id="cal-ord"><button data-v="" class="on">Por grupo</button><button data-v="mas">💰 Las que más pagan</button><button data-v="menos">Las que menos pagan</button><button data-v="com">Menos comisión</button></div>
+            <div class="lb">Sector (qué significa cada dibujito · tocá uno para filtrar)</div><div class="chips e" id="cal-sec"></div>
+          </div>
+          <div class="cal-t" id="cal-tabla"></div>
+          <div class="sub" style="margin-top:8px;font-size:12px">«Te paga» y «Te cobra» son dólares por año por cada 1.000 invertidos, a precio de hoy. Las empresas no cobran comisión por año; las canastas sí (es su %). El número de cada mes es el día en que pagó en el último año (★ = pago especial). Datos de stockanalysis.com al 12/12/2026.</div>
+        </div>
+      </div>
+      <div class="torta" style="margin-top:16px"><svg id="a-torta" viewBox="-110 -110 220 220"></svg><div><div class="leyt" id="a-ley"></div><div class="big2" id="a-chk"></div></div></div>
+      <div class="lista-t">Lo que elegiste · <span>tu lista</span></div>
+      <div class="filas" id="a-filas"></div>
+      <div class="herr"><button class="add" id="a-add">+ Sumar una canasta o empresa</button><button class="add" id="a-ord">↕ Juntar por tipo</button><span class="sub" style="font-size:13px;margin-top:12px">Arrastrá desde ⠿ para mover una fila.</span></div>
+      <div class="cob" id="a-cob"></div>
+    </div>
+    <div class="card" id="seg">
+      <h3>Paso 3 · <span>aceptá tu portafolio y seguilo</span></h3>
+      <div class="sub" style="margin-top:8px">Cuando tu torta esté como la querés, aceptala. Desde ese día te muestro, con precios reales de cada día, cuánto sube o baja tu portafolio, y te aviso cuándo te toca ordenarlo.</div>
+      <div class="seg-ok"><button class="acepto" id="s-ok">✔ Acepto mi portafolio</button><div class="s-est" id="s-est"></div></div>
+      <div class="chips e hide" id="s-modo" style="margin-top:14px"><button data-v="ac" class="on">Desde que lo acepté</button><button data-v="hi">Si lo hubiera armado antes</button></div>
+      <label style="margin-top:14px">Mirá cómo le fue en…</label>
+      <div class="chips e" id="s-plazo"></div>
+      <div class="s-res" id="s-res">Cargando los precios…</div>
+      <div class="s-lin"><svg id="s-linea"></svg><div class="s-tip" id="s-tip"></div></div>
+      <div class="s-bars" id="s-bars"></div>
+      <div class="s-tab" id="s-tab"></div>
+      <div class="alarma">
+        <h4>Tu alarma de <span>rebalanceo</span></h4>
+        <div class="sub" style="margin-top:6px">Rebalancear es volver a tu torta: con el tiempo lo que más sube ocupa más lugar del que le toca. ¿Cada cuánto querés revisarla?</div>
+        <div class="chips e" id="s-cada" style="margin-top:10px"><button data-v="6">Cada 6 meses</button><button data-v="12" class="on">Cada 1 año</button><button data-v="24">Cada 2 años</button></div>
+        <div id="s-alarma"></div>
+      </div>
+      <div class="sub" id="s-fuente" style="margin-top:14px;font-size:12px"></div>
+    </div>
+    <div class="card">
+      <h3>Paso 4 · <span>ordená la mochila a mano</span> (si no aceptaste)</h3>
+      <div class="sub" style="margin-top:8px">Esto no se llena solo: cuando ya tengas tus canastas, abrí tu bróker y copiá cuánto vale hoy cada una. Te dice cuánto mover para volver a tu torta.</div><div class="vhl" id="a-vh"></div>
+      <div class="big2" id="a-reb">Todavía no pusiste lo que vale hoy cada una.</div>
+    </div>
+  </div>
+
+  <div class="grid hide" id="grid">
+    <div class="card">
+      <div id="f-proy">
+        <label>Lo que ya tenés invertido</label><div class="in"><span>US$</span><input type="number" id="ini" value="1000" min="0" step="100"></div>
+        <label>Lo que ponés por mes</label><div class="in"><span>US$</span><input type="number" id="mes" value="300" min="0" step="50"></div>
+      </div>
+      <div id="f-meta" class="hide">
+        <label>¿A cuánto querés llegar?</label><div class="in"><span>US$</span><input type="number" id="obj" value="300000" min="0" step="10000"></div>
+        <label>Lo que ya tenés invertido</label><div class="in"><span>US$</span><input type="number" id="ini2" value="1000" min="0" step="100"></div>
+      </div>
+      <div id="f-num" class="hide">
+        <label>Lo que gastás por mes</label><div class="in"><span>US$</span><input type="number" id="gasto" value="1000" min="0" step="100"></div>
+        <label>Pensión u otro ingreso fijo por mes</label><div class="in"><span>US$</span><input type="number" id="pension" value="0" min="0" step="100"></div>
+        <label>Cuánto sacás por año, de cada 100</label><div class="in"><input type="number" id="retiro" value="4" min="1" max="10" step="0.5"><span>%</span></div>
+      </div>
+      <div id="f-div" class="hide">
+        <label>Lo que tenés en empresas de dividendos</label><div class="in"><span>US$</span><input type="number" id="dcap" value="25000" min="0" step="1000"></div>
+        <label>Cuánto te pagan por año, de cada 100</label><div class="in"><input type="number" id="dy" value="3" min="0" max="12" step="0.1"><span>%</span></div>
+        <label>Cuánto suben el dividendo por año</label><div class="in"><input type="number" id="dg" value="5" min="0" max="15" step="0.5"><span>%</span></div>
+        <label>¿Reinvertís los dividendos?</label><div class="chips" id="dre"><button data-v="1" class="on">Sí, los reinvierto</button><button data-v="0">No, los cobro</button></div>
+        <div class="dondediv"><b>¿Dónde miro cuándo y cuánto paga cada empresa?</b> Gratis:
+          <a href="https://stockanalysis.com/" target="_blank" rel="noopener">stockanalysis.com</a> (ponés el ticker → «Dividends») ·
+          <a href="https://www.nasdaq.com/market-activity/dividends" target="_blank" rel="noopener">calendario de Nasdaq</a> ·
+          <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> (ficha → «Dividends») · y la página de la empresa («Investors» → «Dividends»).<br>
+          <span>«Ex-Dividend Date» = fecha de corte: la acción tiene que ser tuya antes de ese día. «Pay Date» = el día que te cae el dinero.</span></div>
+      </div>
+      <div id="f-comun">
+        <label>Años</label><div class="in"><input type="number" id="anios" value="30" min="1" max="60" step="1"><span>años</span></div>
+        <div id="f-rend">
+        <label>Cuánto crece por año (lo suponés vos)</label><div class="in"><input type="number" id="rend" value="6" min="0" max="15" step="0.5"><span>%</span></div>
+        <div class="chips" id="chips"><button data-r="4">Prudente 4 %</button><button data-r="6" class="on">Del medio 6 %</button><button data-r="8">Con estómago 8 %</button></div>
+        <label>Cuánto suben los precios por año (inflación)</label><div class="in"><input type="number" id="infl" value="3" min="0" max="15" step="0.5"><span>%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="salida">
+      <div id="o-proy">
+        <div class="res">
+          <div class="big"><small>Vas a tener</small><b id="r-total">—</b></div>
+          <div><small>Pusiste vos</small><b id="r-puesto">—</b></div>
+          <div><small>Lo que puso el tiempo</small><b id="r-gan" style="color:var(--gr)">—</b></div>
+        </div>
+        <div class="hoy" id="r-hoy"></div>
+        <svg id="graf" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="ley"><span><i style="background:var(--bl)"></i>Lo que pusiste</span><span><i style="background:var(--y)"></i>Lo que puso el tiempo</span></div>
+        <div class="tbl"><table id="tabla"></table></div>
+      </div>
+      <div id="o-meta" class="hide"><div class="meta" id="m-txt"></div></div>
+      <div id="o-num" class="hide"><div class="meta" id="n-txt"></div></div>
+      <div id="o-div" class="hide"><div class="meta" id="d-txt"></div><div class="tbl"><table id="dtabla"></table></div></div>
+    </div>
+  </div>
+
+  <div class="aviso">Contenido educativo · No es recomendación de inversión. Es una simulación con un rendimiento parejo todos los años, algo que el mercado nunca tiene: hay años que sube y años que cae. No resta impuestos ni comisiones. Lo que pasó no garantiza lo que viene. El aporte se suma a fin de cada mes y el rendimiento se compone todos los meses.</div>
+
+  <section class="sigue">
+    <img src="img/leo-perfil.jpg" alt="Leo Arrieta">
+    <div>
+      <h2>¿Te sirvió? <span style="color:var(--y)">Seguime</span></h2>
+      <p>Todas las semanas explico cómo invertir en Estados Unidos, paso a paso y sin vueltas. Soy <b>@WallStreetConLeo</b>.</p>
+      <div class="redes"><a class="btn lleno" href="https://www.instagram.com/wallstreetconleo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>Seguime en Instagram</a><a class="btn" href="https://www.youtube.com/@wallstreetconleo"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y="0" width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.6v8.8l7.6-4.4z" fill="#fff"/></svg>Suscribite en YouTube</a></div>
+    </div>
+  </section>
+  <div class="firma">Hecha por @WallStreetConLeo · Contenido educativo · No es recomendación de inversión</div>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(x){ return 'US$ ' + Math.round(x).toLocaleString('es-AR'); };
+  var num = function(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+  var tab = 'armar', reinv = true;
+
+  function serie(ini, mes, anios, R){
+    var r = Math.pow(1 + R, 1/12) - 1, v = ini, out = [{a:0, v:ini, p:ini}], p = ini;
+    for (var a = 1; a <= anios; a++){ for (var m = 0; m < 12; m++){ v = v * (1 + r) + mes; p += mes; } out.push({a:a, v:v, p:p}); }
+    return out;
+  }
+  function mesPara(obj, ini, anios, R){
+    var r = Math.pow(1 + R, 1/12) - 1, n = anios * 12, f = Math.pow(1 + r, n);
+    var falta = obj - ini * f; if (falta <= 0) return 0;
+    return r === 0 ? falta / n : falta * r / (f - 1);
+  }
+  function grafico(s){
+    var W = 700, H = 300, L = 70, B = 30, T = 10, max = s[s.length-1].v || 1, n = s.length, bw = (W - L - 10) / n;
+    var paso = Math.pow(10, Math.floor(Math.log10(max))); if (max / paso < 3) paso /= 2;
+    var g = '';
+    for (var y = 0; y <= max; y += paso){ var yy = H - B - (y / max) * (H - B - T);
+      g += '<line x1="'+L+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="#222227"/><text x="'+(L-8)+'" y="'+(yy+4)+'" fill="#6B6B73" font-size="11" text-anchor="end">'+(y>=1e6?(y/1e6).toLocaleString('es-AR')+' M':(y/1e3).toLocaleString('es-AR')+' mil')+'</text>'; }
+    s.forEach(function(d, i){
+      var x = L + i * bw + bw * .12, w = bw * .76, hp = (d.p / max) * (H - B - T), hv = (d.v / max) * (H - B - T);
+      g += '<rect x="'+x+'" y="'+(H-B-hv)+'" width="'+w+'" height="'+Math.max(0,hv-hp)+'" fill="#F8BA00" rx="2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>';
+      g += '<rect x="'+x+'" y="'+(H-B-hp)+'" width="'+w+'" height="'+hp+'" fill="#38BDF8" rx="2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>';
+      if (n <= 16 || d.a % 5 === 0) g += '<text x="'+(x+w/2)+'" y="'+(H-10)+'" fill="#A1A1AA" font-size="11" text-anchor="middle">'+d.a+'</text>';
+    });
+    $('graf').innerHTML = g;
+  }
+  function calc(){
+    var anios = Math.max(1, Math.min(60, Math.round(num('anios')))), R = num('rend') / 100, inf = num('infl') / 100;
+    var defl = Math.pow(1 + inf, anios);
+    if (tab === 'proy'){
+      var s = serie(num('ini'), num('mes'), anios, R), f = s[s.length-1];
+      $('r-total').textContent = fmt(f.v); $('r-puesto').textContent = fmt(f.p); $('r-gan').textContent = fmt(f.v - f.p);
+      $('r-hoy').innerHTML = 'Con una inflación del ' + num('infl') + ' % por año, eso compraría lo mismo que <b>' + fmt(f.v / defl) + '</b> de hoy.';
+      grafico(s);
+      $('tabla').innerHTML = '<tr><th>Año</th><th>Pusiste</th><th>Tenés</th><th>En dinero de hoy</th></tr>' + s.slice(1).map(function(d){
+        return '<tr' + (d.a % 10 === 0 ? ' class="hit"' : '') + '><td>' + d.a + '</td><td>' + fmt(d.p) + '</td><td>' + fmt(d.v) + '</td><td>' + fmt(d.v / Math.pow(1 + inf, d.a)) + '</td></tr>'; }).join('');
+    } else if (tab === 'meta'){
+      var obj = num('obj'), m = mesPara(obj, num('ini2'), anios, R), mHoy = mesPara(obj * defl, num('ini2'), anios, R);
+      $('m-txt').innerHTML = 'Para llegar a ' + fmt(obj) + ' en ' + anios + ' años, rindiendo un ' + num('rend') + ' % por año, tenés que poner por mes:<br><b>' + fmt(m) + '</b><br><br>Y si querés que esos ' + fmt(obj) + ' compren lo mismo que hoy (con un ' + num('infl') + ' % de inflación), necesitás llegar a ' + fmt(obj * defl) + ': son <b>' + fmt(mHoy) + '</b> por mes.';
+    } else if (tab === 'div'){
+      var cap = num('dcap'), y = num('dy') / 100, gr = num('dg') / 100, filas = '', fin = 0, finCap = cap;
+      for (var a = 0; a <= anios; a++){
+        var c2 = reinv ? cap * Math.pow(1 + y + gr, a) : cap * Math.pow(1 + gr, a), cobro = c2 * y;
+        if (a === anios){ fin = cobro; finCap = c2; }
+        if (a > 0 && (a <= 10 || a % 5 === 0)) filas += '<tr' + (a % 10 === 0 ? ' class="hit"' : '') + '><td>' + a + '</td><td>' + fmt(c2) + '</td><td>' + fmt(cobro) + '</td><td>' + fmt(cobro / 12) + '</td></tr>';
+      }
+      $('d-txt').innerHTML = 'Hoy te pagan unos <b>' + fmt(cap * y) + '</b> por año: ' + fmt(cap * y / 12) + ' por mes.<br><br>En ' + anios + ' años, ' + (reinv ? 'reinvirtiendo' : 'sin reinvertir') + ', te pagarían unos <b>' + fmt(fin) + '</b> por año: ' + fmt(fin / 12) + ' por mes, y tus empresas valdrían unos ' + fmt(finCap) + '.<br><span style="color:var(--g);font-size:14px">Supone que el precio sube igual que el dividendo. Antes de impuestos: a un inversionista de afuera de EE.UU. le suelen retener una parte.</span>';
+      $('dtabla').innerHTML = '<tr><th>Año</th><th>Valen</th><th>Te pagan por año</th><th>Por mes</th></tr>' + filas;
+    } else {
+      var falta = Math.max(0, num('gasto') - num('pension')), pct = Math.max(.5, num('retiro')) / 100, numero = falta * 12 / pct;
+      var m2 = mesPara(numero * defl, 0, anios, R);
+      $('n-txt').innerHTML = 'Gastás ' + fmt(num('gasto')) + ' por mes y tu pensión cubre ' + fmt(num('pension')) + '. Te faltan ' + fmt(falta) + ' por mes, ' + fmt(falta * 12) + ' por año.<br><br>Sacando un ' + num('retiro') + ' % por año, tu número es:<br><b>' + fmt(numero) + '</b> <span style="color:var(--g);font-size:15px">(en dinero de hoy)</span><br><br>Para juntarlo en ' + anios + ' años, rindiendo un ' + num('rend') + ' % y con un ' + num('infl') + ' % de inflación, son unos <b>' + fmt(m2) + '</b> por mes desde cero.';
+    }
+  }
+  // ---- Armá tu portafolio
+  var COL = {n:'#F8BA00', e:'#F8BA00', s:'#22C55E', d:'#38BDF8'}, NOM = {n:'Núcleo · canasta', e:'Núcleo · empresa', d:'Defensa', m:'Todo en uno'};
+  var MIX = {AOA:80, AOR:60, AOM:40, AOK:30};
+  var est = 0, sat = 0, cam = 'B', filas = [];
+  function plan(){ var acc = Math.max(10, Math.min(100, 110 - num('a-edad') + est)); return {acc:acc, def:100 - acc, sat:Math.min(sat, acc), nuc:acc - Math.min(sat, acc)}; }
+  function llenar(){
+    var p = plan(), r = function(x){ return Math.round(x); };
+    if (cam === 'A'){ var f = p.acc >= 70 ? 'AOA' : p.acc >= 50 ? 'AOR' : p.acc >= 35 ? 'AOM' : 'AOK';
+      filas = [{t:f, k:'m', p:100 - p.sat}]; if (p.sat) filas.push({t:'Método Oveja Negra', k:'s', p:p.sat}); }
+    else if (cam === 'B') filas = [{t:'VOO', k:'n', p:r(p.nuc*.7)}, {t:'VXUS', k:'n', p:p.nuc - r(p.nuc*.7)}, {t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.75)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.75)}];
+    else if (cam === 'C'){ var em = ['KO','PG','JNJ','MSFT','JPM','XOM','HD','MCD'], c8 = Math.floor(p.nuc / 8), resto = p.nuc - 8 * c8;
+      filas = em.map(function(t, i){ return {t:t, k:'e', p:c8 + (i < resto ? 1 : 0)}; }).concat([{t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.7)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.7)}]); }
+    else filas = [{t:'VOO', k:'n', p:r(p.nuc*.5)}, {t:'KO', k:'e', p:r(p.nuc*.5/3)}, {t:'PG', k:'e', p:r(p.nuc*.5/3)}, {t:'JNJ', k:'e', p:p.nuc - r(p.nuc*.5) - 2*r(p.nuc*.5/3)}, {t:'Método Oveja Negra', k:'s', p:p.sat}, {t:'BND', k:'d', p:r(p.def*.7)}, {t:'SGOV', k:'d', p:p.def - r(p.def*.7)}];
+    filas = filas.filter(function(f){ return f.p > 0; }).map(function(f){ f.h = ''; return f; });
+    pintarFilas();
+  }
+  var pintarFilas = function(){
+    var h = '<div class="fila cab"><div class="mano"></div><div>Canasta o empresa</div><div>Tipo</div><div>De cada 100</div><div class="h4">Dólares</div><div></div></div>';
+    filas.forEach(function(f, i){
+      h += '<div class="fila k-'+f.k+'" data-f="'+i+'"><div class="mano" data-i="'+i+'" title="Arrastrá para mover">⠿</div><input data-i="'+i+'" data-c="t" value="'+f.t.replace(/"/g,'')+'"><select data-i="'+i+'" data-c="k">' + ['n','e','d','m'].map(function(k){ return '<option value="'+k+'"'+(f.k===k?' selected':'')+'>'+NOM[k]+'</option>'; }).join('') +
+        '</select><input type="number" data-i="'+i+'" data-c="p" value="'+f.p+'" min="0" max="100"><div class="usd" id="u'+i+'"></div><button class="x" data-i="'+i+'">×</button></div>';
+    });
+    $('a-filas').innerHTML = h;
+    $('a-filas').querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', function(){ var f = filas[+el.dataset.i], c = el.dataset.c; f[c] = (c === 'p') ? (parseFloat(el.value) || 0) : el.value; if (c === 't'){ var sp = $('a-vh').children[2 * (+el.dataset.i)]; if (sp) sp.textContent = el.value.replace(/</g,'') || 'Sin nombre'; } if (c === 'k') el.closest('.fila').className = 'fila k-' + el.value; armar(); if (c !== 'p') pintarTodo(); }); });
+    $('a-filas').querySelectorAll('.x').forEach(function(b){ b.addEventListener('click', function(){ filas.splice(+b.dataset.i, 1); pintarFilas(); }); });
+    $('a-filas').querySelectorAll('.mano[data-i]').forEach(function(m){ m.addEventListener('pointerdown', arrastrar); });
+    $('a-vh').innerHTML = filas.map(function(f, i){ return '<span>' + (String(f.t).replace(/</g,'') || 'Sin nombre') + '</span><input type="number" min="0" placeholder="US$ que vale hoy" data-i="'+i+'" value="'+f.h+'">'; }).join('');
+    $('a-vh').querySelectorAll('input').forEach(function(el){ el.addEventListener('input', function(){ filas[+el.dataset.i].h = el.value; armar(); }); });
+    pintarTodo(); armar();
+  };
+  function arrastrar(ev){ // mover una fila con el dedo o el mouse
+    ev.preventDefault(); var de = +ev.currentTarget.dataset.i, a = de, cont = $('a-filas');
+    cont.querySelector('[data-f="'+de+'"]').classList.add('arr');
+    function mover(e){ var rs = [].slice.call(cont.querySelectorAll('[data-f]')); a = 0;
+      rs.forEach(function(r, k){ var b = r.getBoundingClientRect(); if (e.clientY > b.top + b.height / 2) a = k; });
+      var b0 = rs[0].getBoundingClientRect(); if (e.clientY < b0.top + b0.height / 2) a = 0;
+      rs.forEach(function(r){ r.classList.remove('dest', 'dest-ab'); }); if (a !== de) rs[a].classList.add(a < de ? 'dest' : 'dest-ab'); }
+    function soltar(){ document.removeEventListener('pointermove', mover); document.removeEventListener('pointerup', soltar); document.removeEventListener('pointercancel', soltar);
+      if (a !== de){ var f = filas.splice(de, 1)[0]; filas.splice(a, 0, f); } pintarFilas(); }
+    document.addEventListener('pointermove', mover); document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
+  }
+  var TODO = [['AOA', 'La que se anima', 30, 2.3, 'Cada 3 meses'], ['AOR', 'La del medio', 50, 2.8, 'Cada 3 meses'], ['AOM', 'La tranquila', 70, 3.3, 'Cada 3 meses'], ['AOK', 'La muy tranquila', 80, 3.6, 'Todos los meses']];
+  function pintarTodo(){
+    var box = $('a-todo'); box.classList.toggle('hide', cam !== 'A'); if (cam !== 'A') return;
+    var p = plan(), rec = p.acc >= 70 ? 'AOA' : p.acc >= 50 ? 'AOR' : p.acc >= 35 ? 'AOM' : 'AOK', ya = '';
+    filas.forEach(function(f){ if (f.k === 'm') ya = String(f.t).toUpperCase().trim(); });
+    box.innerHTML = '<div class="todo-t">Las canastas <span>todo en uno</span> de iShares</div><div class="todo-h">Una sola canasta que ya trae acciones y bonos mezclados, y se ordena sola. Primer número: acciones. Segundo: defensa. Tocá la que querés: <b>la que dice «Tu plan» es la más cercana a tus ' + p.acc + ' en acciones.</b></div><div class="todo-g">' +
+      TODO.map(function(x){ var a = MIX[x[0]];
+        return '<button class="tc' + (ya === x[0] ? ' on' : '') + (rec === x[0] ? ' rec' : '') + '" data-t="' + x[0] + '">' + (rec === x[0] ? '<span class="rt">TU PLAN</span>' : '') + (ya === x[0] ? '<span class="ok2">✔ En tu torta</span>' : '') +
+          '<b class="tk">' + x[0] + '</b><small>' + x[1] + '</small><div class="mz">' + a + ' <span>/ ' + (100 - a) + '</span></div><div class="mini"><i style="width:' + a + '%"></i></div>' +
+          '<ul><li>Cerca de los <b>' + x[2] + ' años</b></li><li>Te cobra <b>US$ 1,50</b> por año c/1.000</li><li>Te paga <b>≈ US$ ' + Math.round(x[3] * 10) + '</b> por año c/1.000</li><li>' + x[4] + '</li></ul></button>'; }).join('') +
+      '</div><div class="todo-n">Datos de stockanalysis.com y de iShares al 12/12/2026. Cobran 0,15 % por año (con descuento). Armarlo vos con canastas separadas sale más barato, pero lo tenés que ordenar vos.</div>';
+    box.querySelectorAll('.tc').forEach(function(b){ b.addEventListener('click', function(){
+      var p2 = plan(), i = -1; filas.forEach(function(f, k){ if (f.k === 'm' && i < 0) i = k; });
+      if (i < 0) filas.unshift({t:b.dataset.t, k:'m', p:100 - p2.sat, h:''}); else filas[i].t = b.dataset.t;
+      pintarFilas(); }); });
+  }
+  function partes(){ // reparte cada fila en tipos (la de «todo en uno» se parte en acciones y defensa)
+    var out = [];
+    filas.forEach(function(f){ if (f.k === 'm'){ var a = MIX[(f.t||'').toUpperCase().trim()] || 60; out.push({t:f.t+' (acciones)', k:'n', p:f.p*a/100}); out.push({t:f.t+' (defensa)', k:'d', p:f.p*(100-a)/100}); } else out.push({t:f.t, k:f.k, p:f.p}); });
+    return out;
+  }
+  function armar(){
+    var p = plan(), cap = num('a-cap');
+    var ed = num('a-edad'), base = 110 - ed, usd = function(x){ return cap ? ' · ' + fmt(cap * x / 100) : ''; };
+    $('a-plan').innerHTML = '<div class="pq">¿De dónde sale?</div><p>En Wall Street se usa la <b>regla del 110</b>: a 110 le restás tu edad, y eso es lo que va a acciones de cada 100 que inviertas.</p>' +
+      '<div class="pcta">110 − ' + ed + ' = <b>' + base + '</b></div>' +
+      (est ? '<p>Como ante una caída del 30 % ' + (est > 0 ? 'comprarías más, le <b>sumamos 10</b>' : 'venderías, le <b>restamos 10</b>') + ': quedan <b>' + p.acc + '</b>.</p>' : '') +
+      '<p>De cada 100 dólares, <b>' + p.acc + '</b> van a acciones y <b style="color:var(--bl)">' + p.def + '</b> a defensa.</p>' +
+      '<div class="pq">Así queda tu plan</div>' +
+      '<div class="pr"><i style="background:var(--y)"></i><div><b>Núcleo</b><small>La base: canastas o empresas sólidas que guardás por años.</small></div><span>' + p.nuc + '<em>de cada 100' + usd(p.nuc) + '</em></span></div>' +
+      '<div class="pr"><i style="background:var(--bl)"></i><div><b>Defensa</b><small>Bonos y casi efectivo: te sostienen cuando el mercado cae.</small></div><span>' + p.def + '<em>de cada 100' + usd(p.def) + '</em></span></div>' ;
+    var tot = 0; filas.forEach(function(f, i){ tot += f.p; var u = $('u'+i); if (u) u.textContent = fmt(cap * f.p / 100); });
+    var ps = partes(), suma = {n:0, e:0, s:0, d:0}; ps.forEach(function(x){ suma[x.k] += x.p; });
+    // torta
+    var a0 = -Math.PI/2, svg = '', base = Math.max(tot, 100), tonos = {n:0, e:0, s:0, d:0};
+    ps.forEach(function(x){ if (x.p <= 0) return; var a1 = a0 + 2*Math.PI*x.p/base, big = (a1 - a0) > Math.PI ? 1 : 0;
+      var c = COL[x.k], op = 1 - 0.18 * (tonos[x.k]++ % 3);
+      var d = (x.p >= base - 1e-9) ? 'M0,-100 A100,100 0 1 1 -0.01,-100 Z' : 'M0,0 L' + (100*Math.cos(a0)).toFixed(2) + ',' + (100*Math.sin(a0)).toFixed(2) + ' A100,100 0 ' + big + ' 1 ' + (100*Math.cos(a1)).toFixed(2) + ',' + (100*Math.sin(a1)).toFixed(2) + ' Z';
+      svg += '<path d="' + d + '" fill="' + c + '" fill-opacity="' + op + '" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.6"/>';
+      var am = (a0 + a1) / 2; if (x.p/base > .06) svg += '<text x="' + (64*Math.cos(am)).toFixed(1) + '" y="' + (64*Math.sin(am)+4).toFixed(1) + '" fill="#0A0A0A" font-size="11" font-weight="900" text-anchor="middle">' + (/oveja negra/i.test(x.t) ? 'MON' : x.t.length > 8 ? x.t.slice(0, 7) + '…' : x.t) + '</text>';
+      a0 = a1; });
+    if (tot < 100) svg += '<path d="M0,0 L' + (100*Math.cos(a0)).toFixed(2) + ',' + (100*Math.sin(a0)).toFixed(2) + ' A100,100 0 ' + ((-Math.PI/2 + 2*Math.PI - a0) > Math.PI ? 1 : 0) + ' 1 0,-100 Z" fill="#26262B"/>';
+    svg += '<circle r="38" fill="#09090A" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.6"/><text y="-2" fill="#F7F5EE" font-size="20" font-weight="900" text-anchor="middle">' + Math.round(tot) + '</text><text y="16" fill="#A1A1AA" font-size="9" font-weight="800" text-anchor="middle">DE CADA 100</text>';
+    $('a-torta').innerHTML = svg;
+    var acc = suma.n + suma.e + suma.s;
+    suma.ne = suma.n + suma.e;
+    $('a-ley').innerHTML = [['ne','n','Núcleo · canastas y empresas'],['d','d','Defensa']].map(function(k){ return '<div><span><i style="background:'+COL[k[1]]+'"></i>'+k[2]+'</span><span>'+Math.round(suma[k[0]])+' · '+fmt(cap*suma[k[0]]/100)+'</span></div>'; }).join('');
+    var msg = '';
+    if (Math.round(tot) !== 100) msg = '<span class="no">Tu torta suma ' + Math.round(tot) + ' de cada 100: ' + (tot < 100 ? 'te faltan ' + Math.round(100 - tot) : 'te sobran ' + Math.round(tot - 100)) + '.</span>';
+    else { var dif = Math.round(acc - p.acc);
+      msg = 'Acciones: <b>' + Math.round(acc) + '</b> · defensa: <b style="color:var(--bl)">' + Math.round(suma.d) + '</b><br>' + (Math.abs(dif) <= 2 ? '<span class="ok">✔ Coincide con tu plan.</span>' : '<span class="no">Tu plan dice ' + p.acc + ' en acciones: ' + (dif > 0 ? 'te sobran ' + dif : 'te faltan ' + (-dif)) + '.</span>');
+      }
+    $('a-chk').innerHTML = msg; if (typeof cobros === 'function' && $('a-cob')) cobros();
+    // ordenar la mochila
+    var vh = filas.map(function(f){ return parseFloat(f.h) || 0; }), hoy = vh.reduce(function(a, b){ return a + b; }, 0);
+    if (hoy > 0 && Math.round(tot) === 100){
+      var li = filas.map(function(f, i){ var meta = hoy * f.p / 100, d = meta - vh[i]; return '<div>' + f.t + ': hoy ' + fmt(vh[i]) + ' · tu plan ' + fmt(meta) + ' → ' + (Math.abs(d) < hoy * .01 ? '<span class="ok">está bien</span>' : d > 0 ? '<span class="ok">comprá ' + fmt(d) + '</span>' : '<span class="no">te sobran ' + fmt(-d) + '</span>') + '</div>'; }).join('');
+      $('a-reb').innerHTML = 'Hoy tu mochila vale <b>' + fmt(hoy) + '</b>.<div class="leyt" style="margin-top:10px">' + li + '</div><span class="sub">Primero, sin vender: poné el aporte del mes en las que dicen «comprá». Si no alcanza, recién ahí vendés lo que sobra.</span>';
+    } else $('a-reb').innerHTML = hoy > 0 ? 'Primero hacé que tu torta sume 100.' : 'Todavía no pusiste lo que vale hoy cada una.';
+    if (typeof seguir === 'function' && PRE && (!ACE || sModo === 'hi')) seguir();
+  }
+  function chips(id, fn){ document.querySelectorAll('#' + id + ' button').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('#' + id + ' button').forEach(function(x){ x.classList.toggle('on', x === b); }); fn(b.dataset.v); }); }); }
+  chips('a-est', function(v){ est = +v; llenar(); });
+  chips('a-cam', function(v){ cam = v; llenar(); });
+  $('a-edad').addEventListener('input', llenar);
+  $('a-cap').addEventListener('input', armar);
+  $('a-add').addEventListener('click', function(){ filas.push({t:'', k:'n', p:0, h:''}); pintarFilas(); });
+  $('a-ord').addEventListener('click', function(){ var o = {m:0, n:1, e:2, s:3, d:4}; filas = filas.map(function(f, i){ return [f, i]; }).sort(function(x, y){ return (o[x[0].k] - o[y[0].k]) || (x[1] - y[1]); }).map(function(x){ return x[0]; }); pintarFilas(); });
+  llenar();
+
+  // ---- Paso 3: aceptá tu portafolio y seguilo (precios reales, línea, barras y alarma)
+  var PRE = null, sPlazo = 365, sModo = 'ac', sCada = 12, ACE = null, CLAVE = 'pon-aceptado-v1';
+  var PLZ = [[1,'1 día'],[7,'1 semana'],[15,'15 días'],[30,'1 mes'],[91,'3 meses'],[182,'6 meses'],[365,'1 año'],[1095,'3 años'],[1826,'5 años']];
+  var MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); };
+  var fecha = function(f){ var p = f.split('-'); return +p[2] + ' ' + MES[+p[1] - 1] + ' ' + p[0]; };
+  var pct = function(x){ return (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(1).replace('.', ',') + ' %'; };
+  var dias = function(a, b){ return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); };
+  try { ACE = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { ACE = null; }
+  if (ACE && ACE.cada) sCada = ACE.cada;
+  function guardar(){ try { if (ACE) localStorage.setItem(CLAVE, JSON.stringify(ACE)); else localStorage.removeItem(CLAVE); return true; } catch (e) { return false; } }
+  function tk(f){ return /oveja negra/i.test(f.t) ? 'MON' : String(f.t).toUpperCase().trim(); }
+  function desde(fin, d){ // posición del último día que cae d días antes del final
+    var F = PRE.f, lim = Date.parse(F[fin]) - d * 864e5;
+    if (d === 1) return fin - 1;
+    for (var i = fin; i >= 0; i--) if (Date.parse(F[i]) <= lim) return i;
+    return Date.parse(F[0]) - lim < 10 * 864e5 ? 0 : -1;
+  }
+  function cartera(fs, cap){ // separa lo que tiene precio de lo que no (MON y las que no conozco)
+    var con = [], sin = [], tot = 0;
+    fs.forEach(function(f){ if (!f.p) return; var t = tk(f); if (PRE.p[t]) { con.push({t:t, k:f.k, p:f.p}); tot += f.p; } else sin.push(t || 'Sin nombre'); });
+    con.forEach(function(c){ c.w = c.p / (tot || 1); c.usd = cap * c.p / 100; });
+    return {con:con, sin:sin, tot:tot, usd:cap * tot / 100};
+  }
+  function valores(c, i0, i1){ // cuánto vale la parte con precio, de i0 a i1, sin tocar nada en el medio
+    var out = [], falta = c.con.filter(function(x){ return !PRE.p[x.t][i0]; }).map(function(x){ return x.t; });
+    var ok = c.con.filter(function(x){ return PRE.p[x.t][i0]; }), wt = ok.reduce(function(a, x){ return a + x.w; }, 0) || 1;
+    for (var i = i0; i <= i1; i++){ var v = 0; ok.forEach(function(x){ v += x.w / wt * (PRE.p[x.t][i] || PRE.p[x.t][i0]) / PRE.p[x.t][i0]; }); out.push(v * c.usd); }
+    return {v:out, falta:falta, ok:ok, wt:wt};
+  }
+  function linea(v, i0){
+    var svg = $('s-linea'), W = svg.clientWidth || 640, H = 240, L = 62, R = 10, T = 12, B = 26;
+    if (v.length < 2){ svg.innerHTML = ''; return; }
+    var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), pad = (mx - mn) * .12 || mx * .01; mn -= pad; mx += pad;
+    var X = function(i){ return L + i / (v.length - 1) * (W - L - R); }, Y = function(y){ return T + (mx - y) / (mx - mn) * (H - T - B); };
+    var col = v[v.length - 1] >= v[0] ? '#22C55E' : '#EF4444', g = '<defs><linearGradient id="s-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".35"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>';
+    for (var k = 0; k <= 3; k++){ var yv = mn + (mx - mn) * k / 3, yy = Y(yv); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#222227"/><text x="' + (L - 6) + '" y="' + (yy + 4) + '" fill="#6B6B73" font-size="11" text-anchor="end">' + fmt(yv).replace('US$ ', '') + '</text>'; }
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v[0]) + '" y2="' + Y(v[0]) + '" stroke="#A1A1AA" stroke-dasharray="4 4" stroke-opacity=".6"/>';
+    var d = v.map(function(y, i){ return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(y).toFixed(1); }).join('');
+    g += '<path d="' + d + 'L' + X(v.length - 1).toFixed(1) + ',' + (H - B) + 'L' + L + ',' + (H - B) + 'Z" fill="url(#s-gr)"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linejoin="round"/>';
+    [0, Math.floor((v.length - 1) / 2), v.length - 1].forEach(function(i, n){ g += '<text x="' + X(i) + '" y="' + (H - 6) + '" fill="#A1A1AA" font-size="11" text-anchor="' + ['start','middle','end'][n] + '">' + fecha(PRE.f[i0 + i]) + '</text>'; });
+    g += '<circle id="s-pt" r="5" fill="' + col + '" stroke="#fff" stroke-width="2" style="display:none"/>';
+    svg.innerHTML = g;
+    svg.onpointermove = function(e){ var r = svg.getBoundingClientRect(), i = Math.round((e.clientX - r.left - L) / (W - L - R) * (v.length - 1)); i = Math.max(0, Math.min(v.length - 1, i));
+      var pt = $('s-pt'); pt.setAttribute('cx', X(i)); pt.setAttribute('cy', Y(v[i])); pt.style.display = '';
+      var tp = $('s-tip'); tp.style.display = 'block'; tp.style.left = Math.max(60, Math.min(W - 60, X(i))) + 'px'; tp.innerHTML = fecha(PRE.f[i0 + i]) + ' · <b>' + fmt(v[i]) + '</b> (' + pct(v[i] / v[0] - 1) + ')'; };
+    svg.onpointerleave = function(){ $('s-tip').style.display = 'none'; var pt = $('s-pt'); if (pt) pt.style.display = 'none'; };
+  }
+  function barras(c, i0, fin){ // rendimiento en cada plazo (si aceptaste, solo desde ese día)
+    var bs = [];
+    PLZ.forEach(function(p){ var s = desde(fin, p[0]); if (s < 0 || s < i0) return; var r = valores(c, s, fin); if (r.falta.length === c.con.length) return; bs.push([p[1], r.v[r.v.length - 1] / r.v[0] - 1, p[0]]); });
+    if (sModo === 'ac' && ACE && fin > i0){ var r2 = valores(c, i0, fin); bs.push(['Total', r2.v[r2.v.length - 1] / r2.v[0] - 1, 0]); }
+    if (!bs.length){ $('s-bars').innerHTML = ''; return; }
+    var mx = Math.max.apply(null, bs.map(function(b){ return Math.abs(b[1]); })) || 1;
+    $('s-bars').style.setProperty('--n', bs.length);
+    $('s-bars').innerHTML = bs.map(function(b){ var h = Math.max(3, Math.abs(b[1]) / mx * 72), up = b[1] >= 0;
+      return '<div class="s-bar' + (b[2] === sPlazo ? ' on' : '') + '"><div class="up">' + (up ? '<i style="height:' + h + '%"></i><em style="bottom:calc(' + h + '% + 2px)">' + pct(b[1]).replace(' %', '%') + '</em>' : '') + '</div><div class="dn">' + (!up ? '<i style="height:' + h + '%"></i><em style="top:calc(' + h + '% + 2px)">' + pct(b[1]).replace(' %', '%') + '</em>' : '') + '</div><small>' + b[0] + '</small></div>'; }).join('');
+  }
+  function seguir(){
+    if (!PRE) return;
+    var fin = PRE.f.length - 1, hay = !!ACE, modo = hay ? sModo : 'hi';
+    $('s-modo').classList.toggle('hide', !hay);
+    $('s-ok').textContent = hay ? '✔ Portafolio aceptado' : '✔ Acepto mi portafolio'; $('s-ok').classList.toggle('ya', hay);
+    $('s-est').innerHTML = hay ? 'Lo aceptaste el <b>' + fecha(ACE.dl || ACE.d) + '</b> con <b>' + fmt(ACE.cap) + '</b>.<br><button class="borrar" id="s-otro">Aceptar la torta de arriba en su lugar</button> · <button class="borrar" id="s-del">Borrar</button>' : 'Se guarda en este aparato (celular o compu). Si cambiás de aparato, lo volvés a aceptar.';
+    if (hay){ $('s-otro').onclick = aceptar; $('s-del').onclick = function(){ ACE = null; guardar(); seguir(); }; }
+    var fs = modo === 'ac' ? ACE.f : filas, cap = modo === 'ac' ? ACE.cap : num('a-cap'), c = cartera(fs, cap);
+    var i0 = 0; if (modo === 'ac'){ for (var i = 0; i <= fin; i++) if (PRE.f[i] >= ACE.d){ i0 = i; break; } if (PRE.f[fin] < ACE.d) i0 = fin; }
+    // chips de plazo: en «desde que lo acepté» solo los que ya pasaron
+    var pls = PLZ.filter(function(p){ var s = desde(fin, p[0]); return s >= 0 && (modo !== 'ac' || s >= i0); });
+    if (modo === 'ac') pls.push([0, 'Todo']);
+    if (!pls.some(function(p){ return p[0] === sPlazo; })) sPlazo = pls.length ? pls[pls.length - 1][0] : 0;
+    $('s-plazo').innerHTML = pls.map(function(p){ return '<button data-v="' + p[0] + '"' + (p[0] === sPlazo ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join('');
+    chips('s-plazo', function(v){ sPlazo = +v; seguir(); });
+    if (!c.con.length){ $('s-res').innerHTML = 'Sumá canastas o empresas a tu torta para ver cómo le va.'; linea([]); $('s-bars').innerHTML = ''; $('s-tab').innerHTML = ''; alarma(null); return; }
+    var s = modo === 'ac' && sPlazo === 0 ? i0 : desde(fin, sPlazo); if (s < i0) s = i0;
+    var r = valores(c, s, fin), v = r.v, ganado = v[v.length - 1] - v[0], rr = v[v.length - 1] / v[0] - 1, nom = (PLZ.filter(function(p){ return p[0] === sPlazo; })[0] || [0, ''])[1];
+    var txt;
+    if (modo === 'ac' && fin === i0) txt = 'Lo aceptaste con los precios del <b>' + fecha(PRE.f[fin]) + '</b>. Desde el próximo día de mercado vas a ver acá cuánto sube o baja. Mientras, tocá «Si lo hubiera armado antes».';
+    else if (modo === 'ac') txt = 'Tus <b>' + fmt(v[0]) + '</b> en canastas y empresas ' + (sPlazo ? 'de hace ' + nom : 'del día que aceptaste') + ' hoy valen<span class="big ' + (ganado >= 0 ? 'sube' : 'baja') + '">' + fmt(v[v.length - 1]) + ' <small style="font-size:20px">' + pct(rr) + '</small></span>' + (ganado >= 0 ? 'Ganaste ' : 'Perdiste ') + '<b>' + fmt(Math.abs(ganado)) + '</b> del ' + fecha(PRE.f[s]) + ' al ' + fecha(PRE.f[fin]) + '.';
+    else txt = 'Si hubieras armado esta torta hace <b>' + nom + '</b> (' + fecha(PRE.f[s]) + ') con <b>' + fmt(c.usd) + '</b>' + (c.sin.length ? ' (sin ' + c.sin.map(esc).join(', ') + ')' : '') + ', hoy tendrías<span class="big ' + (ganado >= 0 ? 'sube' : 'baja') + '">' + fmt(v[v.length - 1]) + ' <small style="font-size:20px">' + pct(rr) + '</small></span>' + (ganado >= 0 ? 'Son ' + fmt(ganado) + ' más que lo que pusiste.' : 'Son ' + fmt(-ganado) + ' menos que lo que pusiste.');
+    var notas = [];
+    if (c.sin.indexOf('MON') >= 0) notas.push('El MON no entra en el gráfico: es tu método y lo seguís aparte.');
+    var otras = c.sin.filter(function(t){ return t !== 'MON'; }); if (otras.length) notas.push('No tengo precios de ' + otras.map(esc).join(', ') + '.');
+    if (r.falta.length) notas.push(r.falta.join(', ') + ' todavía no existía' + (r.falta.length > 1 ? 'n' : '') + ' al principio de este plazo: lo cuento sin ' + (r.falta.length > 1 ? 'ellas' : 'ella') + '.');
+    $('s-res').innerHTML = txt + (notas.length ? '<br><span class="sub" style="font-size:12px">' + notas.join(' ') + '</span>' : '');
+    linea(modo === 'ac' && fin === i0 ? [] : v, s);
+    barras(c, modo === 'ac' ? i0 : 0, fin);
+    // cada canasta o empresa en el plazo elegido
+    $('s-tab').innerHTML = '<div class="cab"><span style="text-align:left">Canasta o empresa</span><span>Tenías</span><span>Hoy</span><span>Rindió</span></div>' + r.ok.map(function(x){
+      var a = x.w / r.wt * v[0], b = a * PRE.p[x.t][fin] / PRE.p[x.t][s];
+      return '<div style="--fc:' + (x.k === 'm' ? '#F8BA00' : COL[x.k] || '#888') + '"><b>' + esc(x.t) + '</b><span>' + fmt(a) + '</span><span>' + fmt(b) + '</span><span class="' + (b >= a ? 'ok' : 'no') + '">' + pct(b / a - 1) + '</span></div>'; }).join('');
+    alarma(hay ? {c:cartera(ACE.f, ACE.cap), i0:i0, fin:fin} : null);
+    $('s-fuente').innerHTML = 'Precios de cierre con los dividendos reinvertidos (' + esc(PRE.fuente || 'Yahoo Finance') + '), hasta el ' + fecha(PRE.f[fin]) + '. Se actualizan solos cada día de mercado. Lo que pasó no asegura lo que va a pasar. Contenido educativo, no es una recomendación de inversión.';
+  }
+  function masMeses(f, m){ var d = new Date(f + 'T12:00:00'); d.setMonth(d.getMonth() + m); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function alarma(a){
+    var box = $('s-alarma');
+    if (!a){ box.innerHTML = '<div class="al-est" style="background:#1A1A1E;border-color:var(--line)">Primero aceptá tu portafolio: desde ese día cuento el tiempo y te digo cuándo y qué mover.</div>'; return; }
+    var hoyL = new Date(), hoyS = hoyL.getFullYear() + '-' + ('0' + (hoyL.getMonth() + 1)).slice(-2) + '-' + ('0' + hoyL.getDate()).slice(-2);
+    var prox = masMeses(ACE.dl || ACE.d, sCada), faltan = dias(hoyS, prox);
+    // cuánto vale hoy cada parte (el MON lo cuento quieto)
+    var fs = ACE.f.filter(function(f){ return f.p > 0; }), val = fs.map(function(f){ var t = tk(f), P = PRE.p[t]; var u = ACE.cap * f.p / 100;
+      return (P && P[a.i0] && P[a.fin]) ? u * P[a.fin] / P[a.i0] : u; }), tot = val.reduce(function(x, y){ return x + y; }, 0) || 1;
+    var grupo = {n:[0,0], s:[0,0], d:[0,0]}, gk = function(k){ return k === 's' ? 's' : k === 'd' ? 'd' : 'n'; };
+    fs.forEach(function(f, i){ var p0 = f.p, p1 = val[i] / tot * 100;
+      if (f.k === 'm'){ var mz = (MIX[tk(f)] || 60) / 100; grupo.n[0] += p0 * mz; grupo.n[1] += p1 * mz; grupo.d[0] += p0 * (1 - mz); grupo.d[1] += p1 * (1 - mz); }
+      else { grupo[gk(f.k)][0] += p0; grupo[gk(f.k)][1] += p1; } });
+    var corr = Math.max.apply(null, ['n','s','d'].map(function(k){ return Math.abs(grupo[k][1] - grupo[k][0]); })), toca = faltan <= 0 || corr > 5;
+    var est = toca ? '🔔 <b>Te toca rebalancear.</b><br>' + (faltan <= 0 ? 'Llegó la fecha que elegiste (' + fecha(prox) + ').' : 'Una parte de tu torta se corrió ' + corr.toFixed(1).replace('.', ',') + ' puntos (más de 5): no esperes a la fecha.') : '🟢 <b>Tu torta está en orden.</b><br>Próxima revisión: <b>' + fecha(prox) + '</b> (faltan ' + faltan + ' días). Si antes una parte se corre más de 5 puntos, te aviso acá.';
+    var NG = {n:'Núcleo', s:'Otro', d:'Defensa'}, CG = {n:'#F8BA00', s:'#22C55E', d:'#38BDF8'};
+    var h = '<div class="al-est' + (toca ? ' toca' : '') + '">' + est + '</div>';
+    h += '<div class="s-tab"><div class="cab"><span style="text-align:left">Parte</span><span>Tu plan</span><span>Hoy</span><span>Se corrió</span></div>' + ['n','s','d'].filter(function(k){ return grupo[k][0] > 0; }).map(function(k){ var dd = grupo[k][1] - grupo[k][0];
+      return '<div style="--fc:' + CG[k] + '"><b>' + NG[k] + '</b><span>' + Math.round(grupo[k][0]) + '</span><span>' + grupo[k][1].toFixed(1).replace('.', ',') + '</span><span class="' + (Math.abs(dd) > 5 ? 'no' : 'ok') + '">' + (dd >= 0 ? '+' : '−') + Math.abs(dd).toFixed(1).replace('.', ',') + '</span></div>'; }).join('') + '</div>';
+    h += '<div class="s-tab"><div class="cab"><span style="text-align:left">Para volver a tu torta</span><span>Vale hoy</span><span>Debería</span><span>Mové</span></div>' + fs.map(function(f, i){ var meta = tot * f.p / 100, dd = meta - val[i];
+      return '<div style="--fc:' + (f.k === 'm' ? '#F8BA00' : COL[f.k] || '#888') + '"><b>' + esc(tk(f)) + '</b><span>' + fmt(val[i]) + '</span><span>' + fmt(meta) + '</span><span class="' + (Math.abs(dd) < tot * .005 ? '' : dd >= 0 ? 'ok' : 'no') + '">' + (Math.abs(dd) < tot * .005 ? 'nada' : (dd > 0 ? 'Comprá ' : 'Vendé ') + fmt(Math.abs(dd))) + '</span></div>'; }).join('') + '</div>';
+    h += '<div class="sub" style="font-size:12px;margin-top:8px">Primero, sin vender: poné el aporte nuevo en las que dicen «Comprá». Si no alcanza, recién ahí vendés lo que sobra.</div>';
+    var dd8 = prox.replace(/-/g, ''), d2 = masMeses(prox, 0).replace(/-/g, '');
+    var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Rebalancear mi Portafolio Oveja Negra') + '&dates=' + dd8 + '/' + dd8 + '&details=' + encodeURIComponent('Abrí tu Portafolio Oveja Negra, Paso 3: te dice qué comprar y qué vender para volver a tu torta.');
+    var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//WallStreetConLeo//Portafolio Oveja Negra//ES\r\nBEGIN:VEVENT\r\nUID:pon-' + dd8 + '@wallstreetconleo\r\nDTSTAMP:' + hoyS.replace(/-/g, '') + 'T120000Z\r\nDTSTART;VALUE=DATE:' + dd8 + '\r\nSUMMARY:Rebalancear mi Portafolio Oveja Negra\r\nDESCRIPTION:Abrí tu Portafolio Oveja Negra\\, Paso 3: te dice qué mover.\r\nRRULE:FREQ=MONTHLY;INTERVAL=' + sCada + '\r\nBEGIN:VALARM\r\nTRIGGER:-PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Rebalancear mi portafolio\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    h += '<div class="al-lnk"><a href="' + gcal + '" target="_blank" rel="noopener">📅 Agendala en Google Calendar</a></div>';
+    box.innerHTML = h;
+  }
+  function aceptar(){
+    var p = filas.reduce(function(a, f){ return a + (+f.p || 0); }, 0);
+    if (Math.round(p) !== 100){ $('s-est').innerHTML = '<span class="no">Tu torta suma ' + Math.round(p) + ' de cada 100: primero hacé que sume 100.</span>'; return; }
+    var hl = new Date(); ACE = {d:PRE.f[PRE.f.length - 1], dl:hl.getFullYear() + '-' + ('0' + (hl.getMonth() + 1)).slice(-2) + '-' + ('0' + hl.getDate()).slice(-2), cap:num('a-cap'), cada:sCada, f:filas.filter(function(f){ return f.p > 0; }).map(function(f){ return {t:String(f.t), k:f.k, p:+f.p}; })};
+    sModo = 'ac'; document.querySelectorAll('#s-modo button').forEach(function(x){ x.classList.toggle('on', x.dataset.v === 'ac'); });
+    var ok = guardar(); seguir();
+    if (!ok) $('s-est').innerHTML += '<br><span class="no">Este navegador no me deja guardarlo: si cerrás la página, se pierde.</span>';
+  }
+  $('s-ok').addEventListener('click', function(){ if (!ACE && PRE) aceptar(); });
+  chips('s-modo', function(v){ sModo = v; seguir(); });
+  document.querySelectorAll('#s-cada button').forEach(function(x){ x.classList.toggle('on', +x.dataset.v === sCada); });
+  chips('s-cada', function(v){ sCada = +v; if (ACE){ ACE.cada = sCada; guardar(); } seguir(); });
+  if (window.ResizeObserver) new ResizeObserver(function(){ if (PRE) seguir(); }).observe($('s-linea'));
+  (function(){ var urls = ['https://soyleoarrieta-tech.github.io/calculadora/precios.json', 'precios.json']; function pedir(i){ var x = new XMLHttpRequest(); x.open('GET', urls[i] + '?v=' + Date.now()); x.onload = function(){ try { if (x.status !== 200) throw 0; PRE = JSON.parse(x.responseText); seguir(); } catch (e) { if (i + 1 < urls.length) pedir(i + 1); else $('s-res').innerHTML = 'No pude leer los precios.'; } }; x.onerror = function(){ if (i + 1 < urls.length) pedir(i + 1); else $('s-res').innerHTML = 'No pude leer los precios.'; }; x.send(); } pedir(0); })();
+
+  document.querySelectorAll('.grid input').forEach(function(i){ i.addEventListener('input', calc); });
+  document.querySelectorAll('#chips button').forEach(function(b){ b.addEventListener('click', function(){
+    $('rend').value = b.dataset.r; document.querySelectorAll('#chips button').forEach(function(x){ x.classList.toggle('on', x === b); }); calc(); }); });
+  $('rend').addEventListener('input', function(){ document.querySelectorAll('#chips button').forEach(function(x){ x.classList.toggle('on', x.dataset.r === $('rend').value); }); });
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){
+    tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    $('armar').classList.toggle('hide', tab !== 'armar'); $('grid').classList.toggle('hide', tab === 'armar'); if (tab === 'armar') return;
+    ['proy','meta','num','div'].forEach(function(k){ $('f-' + k).classList.toggle('hide', k !== tab); $('o-' + k).classList.toggle('hide', k !== tab); });
+    $('f-rend').classList.toggle('hide', tab === 'div');
+    calc(); }); });
+  document.querySelectorAll('#dre button').forEach(function(b){ b.addEventListener('click', function(){
+    reinv = b.dataset.v === '1'; document.querySelectorAll('#dre button').forEach(function(x){ x.classList.toggle('on', x === b); }); calc(); }); });
+
+  // ---- Versión Círculo: elegir canastas, empresas y defensivas dentro del paso 2
+  var DATA = {"VGT":{"n":"Tecnología · Vanguard","l":"vanguard","e":"💻","f":"T","y":0.46,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYW":{"n":"Tecnología · iShares","l":"ishares","e":"💻","f":"T","y":0.12,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLK":{"n":"Tecnología · State Street","l":"spdr-sandp500-etf-tr","e":"💻","f":"T","y":0.54,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VHT":{"n":"Salud · Vanguard","l":"vanguard","e":"💊","f":"T","y":1.39,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYH":{"n":"Salud · iShares","l":"ishares","e":"💊","f":"T","y":1.06,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLV":{"n":"Salud · State Street","l":"spdr-sandp500-etf-tr","e":"💊","f":"T","y":1.42,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VFH":{"n":"Financiero · Vanguard","l":"vanguard","e":"🏦","f":"T","y":1.8,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYF":{"n":"Financiero · iShares","l":"ishares","e":"🏦","f":"T","y":1.57,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLF":{"n":"Financiero · State Street","l":"spdr-sandp500-etf-tr","e":"🏦","f":"T","y":1.52,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VDE":{"n":"Energía · Vanguard","l":"vanguard","e":"⛽","f":"T","y":2.51,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYE":{"n":"Energía · iShares","l":"ishares","e":"⛽","f":"T","y":2.18,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLE":{"n":"Energía · State Street","l":"spdr-sandp500-etf-tr","e":"⛽","f":"T","y":2.59,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VIS":{"n":"Industrial · Vanguard","l":"vanguard","e":"🏭","f":"T","y":0.97,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYJ":{"n":"Industrial · iShares","l":"ishares","e":"🏭","f":"T","y":0.68,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLI":{"n":"Industrial · State Street","l":"spdr-sandp500-etf-tr","e":"🏭","f":"T","y":1.15,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VCR":{"n":"Consumo que se puede dejar · Vanguard","l":"vanguard","e":"🛍️","f":"T","y":0.78,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYC":{"n":"Consumo que se puede dejar · iShares","l":"ishares","e":"🛍️","f":"T","y":0.51,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLY":{"n":"Consumo que se puede dejar · State Street","l":"spdr-sandp500-etf-tr","e":"🛍️","f":"T","y":0.81,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VDC":{"n":"Consumo de todos los días · Vanguard","l":"vanguard","e":"🛒","f":"T","y":2.0,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYK":{"n":"Consumo de todos los días · iShares","l":"ishares","e":"🛒","f":"T","y":2.44,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLP":{"n":"Consumo de todos los días · State Street","l":"spdr-sandp500-etf-tr","e":"🛒","f":"T","y":2.46,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VOX":{"n":"Comunicaciones · Vanguard","l":"vanguard","e":"📡","f":"T","y":1.0,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYZ":{"n":"Comunicaciones · iShares","l":"ishares","e":"📡","f":"T","y":1.64,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLC":{"n":"Comunicaciones · State Street","l":"spdr-sandp500-etf-tr","e":"📡","f":"T","y":1.24,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VPU":{"n":"Luz, agua y gas · Vanguard","l":"vanguard","e":"💡","f":"T","y":2.88,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IDU":{"n":"Luz, agua y gas · iShares","l":"ishares","e":"💡","f":"T","y":2.4,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLU":{"n":"Luz, agua y gas · State Street","l":"spdr-sandp500-etf-tr","e":"💡","f":"T","y":2.9,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VAW":{"n":"Materiales · Vanguard","l":"vanguard","e":"⛏️","f":"T","y":1.46,"m":["","","26","","","26","","","25","","","19"],"k":"n","c":0.09},"IYM":{"n":"Materiales · iShares","l":"ishares","e":"⛏️","f":"T","y":1.35,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLB":{"n":"Materiales · State Street","l":"spdr-sandp500-etf-tr","e":"⛏️","f":"T","y":1.73,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VNQ":{"n":"Edificios (bienes raíces) · Vanguard","l":"vanguard","e":"🏢","f":"T","y":3.59,"m":["","","26","","","26","","","25","","","24"],"k":"n","s":"reit","c":0.13},"IYR":{"n":"Edificios (bienes raíces) · iShares","l":"ishares","e":"🏢","f":"T","y":2.37,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.37},"XLRE":{"n":"Edificios (bienes raíces) · State Street","l":"spdr-sandp500-etf-tr","e":"🏢","f":"T","y":3.31,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.08},"VOO":{"n":"S&P 500 · Vanguard","l":"vanguard","e":"🧺","f":"T","y":1.15,"m":["","","31","","","30","","","30","","","24"],"k":"n","s":"cacc","c":0.03},"IVV":{"n":"S&P 500 · iShares","l":"ishares","e":"🇺🇸","f":"T","y":1.19,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.03},"SPY":{"n":"S&P 500 · State Street","l":"spdr-sandp500-etf-tr","e":"🇺🇸","f":"T","y":1.08,"m":["30","","","30","","","31","","","30","",""],"k":"n","c":0.09},"SCHX":{"n":"S&P 500 · Schwab","l":"schwab","e":"🇺🇸","f":"T","y":1.17,"m":["","","30","","","29","","","28","","","14"],"k":"n","c":0.03},"SPYM":{"n":"S&P 500, versión barata · State Street","l":"spdr-sandp500-etf-tr","e":"🇺🇸","f":"T","y":1.2,"m":["","","17","","","16","","","15","","","30"],"k":"n","c":0.02},"QQQ":{"n":"Nasdaq 100 · Invesco","l":"invesco","e":"💻","f":"T","y":0.48,"m":["","","27","","","","10","","","31","","31"],"k":"n","c":0.18},"QQQM":{"n":"Nasdaq 100, versión barata · Invesco","l":"invesco","e":"🧺","f":"T","y":0.5,"m":["","","27","","","26","","","25","","","26"],"k":"n","s":"cacc","c":0.15},"VTI":{"n":"Todo EE.UU. · Vanguard","l":"vanguard","e":"🧺","f":"T","y":1.13,"m":["","","31","","","30","","","30","","","24"],"k":"n","s":"cacc","c":0.03},"ITOT":{"n":"Todo EE.UU. · iShares","l":"ishares","e":"🇺🇸","f":"T","y":1.09,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.03},"SPTM":{"n":"Todo EE.UU. · State Street","l":"spdr-sandp500-etf-tr","e":"🇺🇸","f":"T","y":1.15,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.03},"SCHB":{"n":"Todo EE.UU. · Schwab","l":"schwab","e":"🇺🇸","f":"T","y":1.18,"m":["","","30","","","29","","","28","","","14"],"k":"n","c":0.03},"VO":{"n":"Medianas de EE.UU. · Vanguard","l":"vanguard","e":"🇺🇸","f":"T","y":1.41,"m":["","","31","","","30","","","30","","","24"],"k":"n","c":0.03},"IJH":{"n":"Medianas de EE.UU. · iShares","l":"ishares","e":"🇺🇸","f":"T","y":1.28,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.05},"SPMD":{"n":"Medianas de EE.UU. · State Street","l":"spdr-sandp500-etf-tr","e":"🇺🇸","f":"T","y":1.36,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.03},"SCHM":{"n":"Medianas de EE.UU. · Schwab","l":"schwab","e":"🇺🇸","f":"T","y":1.47,"m":["","","30","","","29","","","28","","","14"],"k":"n","c":0.03},"VB":{"n":"Chicas de EE.UU. · Vanguard","l":"vanguard","e":"🇺🇸","f":"T","y":1.31,"m":["","","31","","","30","","","30","","","24"],"k":"n","c":0.03},"IJR":{"n":"Chicas de EE.UU. · iShares","l":"ishares","e":"🇺🇸","f":"T","y":1.29,"m":["","","20","","","18","","","18","","","19"],"k":"n","c":0.06},"SPSM":{"n":"Chicas de EE.UU. · State Street","l":"spdr-sandp500-etf-tr","e":"🇺🇸","f":"T","y":1.59,"m":["","","25","","","24","","","23","","","24"],"k":"n","c":0.03},"SCHA":{"n":"Chicas de EE.UU. · Schwab","l":"schwab","e":"🇺🇸","f":"T","y":1.23,"m":["","","30","","","29","","","28","","","14"],"k":"n","c":0.03},"VEA":{"n":"Países desarrollados de afuera · Vanguard","l":"vanguard","e":"🌍","f":"T","y":2.59,"m":["","","24","","","23","","","22","","","23"],"k":"n","c":0.03},"IEFA":{"n":"Países desarrollados de afuera · iShares","l":"ishares","e":"🌍","f":"S","y":3.58,"m":["","","","","","18","","","","","","19"],"k":"n","c":0.08},"SPDW":{"n":"Países desarrollados de afuera · State Street","l":"spdr-sandp500-etf-tr","e":"🌍","f":"S","y":3.24,"m":["","","","","","26","","","","","","29"],"k":"n","c":0.03},"SCHF":{"n":"Países desarrollados de afuera · Schwab","l":"schwab","e":"🌍","f":"S","y":2.68,"m":["","","","","","29","","","","","","15"],"k":"n","c":0.03},"VWO":{"n":"Países emergentes · Vanguard","l":"vanguard","e":"🌏","f":"T","y":2.29,"m":["","","","","","23","","","22","","","23★"],"k":"n","c":0.06},"IEMG":{"n":"Países emergentes · iShares","l":"ishares","e":"🌏","f":"S","y":2.57,"m":["","","","","","18","","","","","","19"],"k":"n","c":0.09},"SPEM":{"n":"Países emergentes · State Street","l":"spdr-sandp500-etf-tr","e":"🌏","f":"S","y":2.81,"m":["","","","","","26","","","","","","29"],"k":"n","c":0.07},"SCHE":{"n":"Países emergentes · Schwab","l":"schwab","e":"🌏","f":"S","y":1.92,"m":["","","","","","29","","","","","","15"],"k":"n","c":0.06},"VXUS":{"n":"Todo el mundo menos EE.UU. · Vanguard","l":"vanguard","e":"🧺","f":"T","y":2.54,"m":["","","24","","","23","","","22","","","23"],"k":"n","s":"cacc","c":0.05},"IXUS":{"n":"Todo el mundo menos EE.UU. · iShares","l":"ishares","e":"🌍","f":"S","y":3.2,"m":["","","","","","18","","","","","","19"],"k":"n","c":0.07},"VT":{"n":"Todo el mundo · Vanguard","l":"vanguard","e":"🧺","f":"T","y":1.65,"m":["","","24","","","23","","","22","","","23"],"k":"n","s":"cacc","c":0.06},"ACWI":{"n":"Todo el mundo · iShares","l":"ishares","e":"🌎","f":"S","y":1.53,"m":["","","","","","18","","","","","","19"],"k":"n","c":0.32},"VYM":{"n":"Las que pagan dividendos · Vanguard","l":"vanguard","e":"💵","f":"T","y":2.35,"m":["","","24","","","23","","","22","","","23"],"k":"n","s":"cdiv","c":0.04},"HDV":{"n":"Las que pagan dividendos · iShares","l":"ishares","e":"💵","f":"M","y":3.46,"m":["","","20","","","18","20","24","21","26","23","19"],"k":"n","s":"cdiv","c":0.08},"SPYD":{"n":"Las que pagan dividendos · State Street","l":"spdr-sandp500-etf-tr","e":"💵","f":"T","y":4.34,"m":["","","25","","","24","","","23","","","24"],"k":"n","s":"cdiv","c":0.07},"SCHD":{"n":"Las que pagan dividendos · Schwab","l":"schwab","e":"💵","f":"T","y":3.1,"m":["","","30","","","29","","","28","","","14"],"k":"n","s":"cdiv","c":0.06},"VBIL":{"n":"Casi efectivo · Vanguard","l":"vanguard","e":"🛡️","f":"M","y":3.51,"m":["","4","4","6","5","3","6","5","3","5","4","22"],"k":"d","c":0.06},"SGOV":{"n":"Casi efectivo · iShares","l":"ishares","e":"🛡️","f":"M","y":3.64,"m":["","5","5","7","6","4","7","6","4","6","5","24"],"k":"d","s":"def","c":0.09},"BIL":{"n":"Casi efectivo · State Street","l":"spdr-sandp500-etf-tr","e":"🛡️","f":"M","y":3.69,"m":["","5","5","6","6","4","7","6","4","6","5","23"],"k":"d","c":0.14},"VGSH":{"n":"Gobierno de EE.UU., corto · Vanguard","l":"vanguard","e":"🛡️","f":"M","y":3.78,"m":["","4","4","6","5","3","6","5","3","5","4","22"],"k":"d","c":0.03},"SHY":{"n":"Gobierno de EE.UU., corto · iShares","l":"ishares","e":"🛡️","f":"M","y":3.61,"m":["","5","5","7","6","4","7","6","4","6","5","24"],"k":"d","c":0.15},"SPTS":{"n":"Gobierno de EE.UU., corto · State Street","l":"spdr-sandp500-etf-tr","e":"🛡️","f":"M","y":3.87,"m":["","5","5","6","6","4","7","6","4","6","5","23"],"k":"d","c":0.03},"SCHO":{"n":"Gobierno de EE.UU., corto · Schwab","l":"schwab","e":"🛡️","f":"M","y":3.84,"m":["","6","6","8","7","5","8","7","8","7","6","26"],"k":"d","c":0.03},"VGIT":{"n":"Gobierno de EE.UU., medio · Vanguard","l":"vanguard","e":"🛡️","f":"M","y":4.0,"m":["","4","4","6","5","3","6","5","3","5","4","22"],"k":"d","c":0.03},"IEF":{"n":"Gobierno de EE.UU., medio · iShares","l":"ishares","e":"🛡️","f":"M","y":4.08,"m":["","5","5","7","6","4","7","6","4","6","5","24"],"k":"d","c":0.15},"SPTI":{"n":"Gobierno de EE.UU., medio · State Street","l":"spdr-sandp500-etf-tr","e":"🛡️","f":"M","y":3.99,"m":["","5","5","6","6","4","7","6","4","6","5","23"],"k":"d","c":0.03},"SCHR":{"n":"Gobierno de EE.UU., medio · Schwab","l":"schwab","e":"🛡️","f":"M","y":4.06,"m":["","6","6","8","7","5","8","7","8","7","6","26"],"k":"d","c":0.03},"VGLT":{"n":"Gobierno de EE.UU., largo · Vanguard","l":"vanguard","e":"🛡️","f":"M","y":4.82,"m":["","4","4","6","5","3","6","5","3","5","4","22"],"k":"d","c":0.03},"TLT":{"n":"Gobierno de EE.UU., largo · iShares","l":"ishares","e":"🛡️","f":"M","y":4.79,"m":["","5","5","7","6","4","7","6","4","6","5","24"],"k":"d","c":0.15},"SPTL":{"n":"Gobierno de EE.UU., largo · State Street","l":"spdr-sandp500-etf-tr","e":"🛡️","f":"M","y":4.4,"m":["","5","5","6","6","4","7","6","4","6","5","23"],"k":"d","c":0.03},"SCHQ":{"n":"Gobierno de EE.UU., largo · Schwab","l":"schwab","e":"🛡️","f":"M","y":4.99,"m":["","6","6","8","7","5","8","7","8","7","6","26"],"k":"d","c":0.03},"VTIP":{"n":"Contra la inflación · Vanguard","l":"vanguard","e":"🛡️","f":"T","y":4.82,"m":["","","","6","","","6","","","5","","22"],"k":"d","c":0.03},"TIP":{"n":"Contra la inflación · iShares","l":"ishares","e":"🛡️","f":"M","y":4.7,"m":["","","","","6","4","7","6","","","5","24"],"k":"d","c":0.18},"SPIP":{"n":"Contra la inflación · State Street","l":"spdr-sandp500-etf-tr","e":"🛡️","f":"M","y":5.93,"m":["","","5","6","6","4","7","6","","6","5","23"],"k":"d","c":0.12},"SCHP":{"n":"Contra la inflación · Schwab","l":"schwab","e":"🛡️","f":"M","y":5.07,"m":["","","","8","7","5","8","7","8","7","6","26"],"k":"d","s":"def","c":0.03},"BND":{"n":"Todos los bonos de EE.UU. · Vanguard","l":"vanguard","e":"🛡️","f":"M","y":4.16,"m":["","4","4","6","5","3","6","5","3","5","4","22"],"k":"d","s":"def","c":0.03},"AGG":{"n":"Todos los bonos de EE.UU. · iShares","l":"ishares","e":"🛡️","f":"M","y":4.15,"m":["","5","5","7","6","4","7","6","4","6","5","24"],"k":"d","c":0.03},"SPAB":{"n":"Todos los bonos de EE.UU. · State Street","l":"spdr-sandp500-etf-tr","e":"🛡️","f":"M","y":4.27,"m":["","5","5","6","6","4","7","6","4","6","5","23"],"k":"d","c":0.03},"SCHZ":{"n":"Todos los bonos de EE.UU. · Schwab","l":"schwab","e":"🛡️","f":"M","y":4.32,"m":["","6","6","8","7","5","8","7","8","7","6","26"],"k":"d","c":0.03},"BNDX":{"n":"Bonos de otros países · Vanguard","l":"vanguard","e":"🛡️","f":"M","y":4.63,"m":["","4","4","6","5","3","6","5","3","5","4","3·22★"],"k":"d","s":"def","c":0.07},"IAGG":{"n":"Bonos de otros países · iShares","l":"ishares","e":"🛡️","f":"T","y":5.09,"m":["","5","","7","","","7","","","6","","24★"],"k":"d","c":0.07},"KO":{"n":"Coca-Cola","l":"coca-cola","e":"🍔","f":"T","y":2.25,"m":["","","","1","","","1","","","1","","15"],"k":"e","s":"comi","c":0},"PG":{"n":"Procter & Gamble","l":"procter-and-gamble","e":"🛒","f":"T","y":2.52,"m":["","17","","","15","","","17","","","16",""],"k":"e","s":"cons","c":0},"WMT":{"n":"Walmart","l":"walmart","e":"🛒","f":"T","y":0.8,"m":["4","","","6","26","","","","8","","",""],"k":"e","s":"cons","c":0},"COST":{"n":"Costco","l":"costco-wholesale","e":"🛒","f":"T","y":0.56,"m":["","13","","","15","","","7","","","13","4★"],"k":"e","s":"cons","c":0},"UL":{"n":"Unilever","l":"unilever","e":"🛒","f":"T","y":3.25,"m":["","","","10","","26","","","18","","","18"],"k":"e","s":"cons","c":0},"PM":{"n":"Philip Morris","l":"philip-morris","e":"🛒","f":"T","y":3.57,"m":["20","","","13","","","20","","","26","",""],"k":"e","s":"cons","c":0},"MCD":{"n":"McDonald's","l":"mcdonalds","e":"🍔","f":"T","y":2.72,"m":["","","17","","","16","","","16","","","15"],"k":"e","s":"comi","c":0},"HD":{"n":"Home Depot","l":"home-depot","e":"🔨","f":"T","y":2.69,"m":["","","26","","","18","","","17","","","17"],"k":"e","s":"casa","c":0},"LOW":{"n":"Lowe's","l":"lowe-s","e":"🔨","f":"T","y":2.19,"m":["","4","","","6","","","5","","","4",""],"k":"e","s":"casa","c":0},"JPM":{"n":"JPMorgan","l":"jpmorgan-chase","e":"🏦","f":"T","y":2.18,"m":["31","","","30","","","31","","","31","",""],"k":"e","s":"fin","c":0},"BAC":{"n":"Bank of America","l":"bank-of-america","e":"🏦","f":"T","y":2.82,"m":["","","27","","","26","","","25","","","24"],"k":"e","s":"fin","c":0},"V":{"n":"Visa","l":"visa","e":"🏦","f":"T","y":0.73,"m":["","","2","","","1","","","1","","","1"],"k":"e","s":"fin","c":0},"MA":{"n":"Mastercard","l":"mastercard","e":"🏦","f":"T","y":0.6,"m":["","9","","","8","","","7","","","9",""],"k":"e","s":"fin","c":0},"AXP":{"n":"American Express","l":"american-express","e":"🏦","f":"T","y":1.26,"m":["","10","","","8","","","10","","","10",""],"k":"e","s":"fin","c":0},"XOM":{"n":"Exxon","l":"exxon","e":"⛽","f":"T","y":2.81,"m":["","","10","","","10","","","10","","","10"],"k":"e","s":"ene","c":0},"CVX":{"n":"Chevron","l":"chevron","e":"⛽","f":"T","y":3.59,"m":["","","10","","","10","","","10","","","10"],"k":"e","s":"ene","c":0},"MSFT":{"n":"Microsoft","l":"microsoft","e":"💻","f":"T","y":0.89,"m":["","","12","","","11","","","10","","","10"],"k":"e","s":"tec","c":0},"AAPL":{"n":"Apple","l":"apple","e":"💻","f":"T","y":0.32,"m":["","12","","","14","","","13","","","16",""],"k":"e","s":"tec","c":0},"IBM":{"n":"IBM","l":"international-bus-mach","e":"💻","f":"T","y":2.46,"m":["","","10","","","10","","","10","","","10"],"k":"e","s":"tec","c":0},"CB":{"n":"Chubb (seguros)","l":"chubb","e":"🏦","f":"T","y":1.15,"m":["5","","","6","","","2","","","2","",""],"k":"e","s":"fin","c":0},"MCO":{"n":"Moody's","l":"moodys","e":"🏦","f":"T","y":0.87,"m":["","","13","","","5","","","4","","","11"],"k":"e","s":"fin","c":0},"OXY":{"n":"Occidental","l":"occidental-petroleum","e":"⛽","f":"T","y":2.24,"m":["15","","","15","","","15","","","15","",""],"k":"e","s":"ene","c":0},"GOOGL":{"n":"Alphabet (Google)","l":"alphabet","e":"💻","f":"T","y":0.33,"m":["","","16","","","15","","","14","","","14"],"k":"e","s":"tec","c":0},"JNJ":{"n":"Johnson & Johnson","l":"johnson-and-johnson","e":"💊","f":"T","y":2.07,"m":["","","10","","","9","","","8","","","8"],"k":"e","s":"sal","c":0},"PEP":{"n":"PepsiCo","l":"pepsico","e":"🍔","f":"T","y":4.42,"m":["6","","31","","","30","","","30","","",""],"k":"e","s":"comi","c":0},"KHC":{"n":"Kraft Heinz","l":"kraft-heinz","e":"🍔","f":"T","y":6.51,"m":["","","27","","","26","","","25","","","23"],"k":"e","s":"comi","c":0},"PFE":{"n":"Pfizer","l":"pfizer","e":"💊","f":"T","y":6.18,"m":["","","6","","","12","","","1","","","7"],"k":"e","s":"sal","c":0},"F":{"n":"Ford","l":"ford","e":"🚗","f":"T","y":5.14,"m":["","","2","","","1","","","1","","","1"],"k":"e","s":"ind","c":0},"ABBV":{"n":"AbbVie (salud)","l":"abbvie","e":"💊","f":"T","y":2.5,"m":["","17","","","15","","","14","","","16",""],"k":"e","s":"sal","c":0},"MO":{"n":"Altria (tabaco)","l":"altria","e":"🛒","f":"T","y":5.89,"m":["9","","","30","","","10","","","9","",""],"k":"e","s":"cons","c":0},"T":{"n":"AT&T","l":"at-and-t","e":"📶","f":"T","y":4.93,"m":["","2","","","1","","","3","","","2",""],"k":"e","s":"tel","c":0},"VZ":{"n":"Verizon","l":"verizon","e":"📶","f":"T","y":5.9,"m":["","2","","","1","","","3","","","2",""],"k":"e","s":"tel","c":0},"CAT":{"n":"Caterpillar","l":"caterpillar","e":"🚗","f":"T","y":1.23,"m":["","19","","","19","","","19","","","19",""],"k":"e","s":"ind","c":0},"TGT":{"n":"Target","l":"target","e":"🛒","f":"T","y":2.82,"m":["","","1","","","1","","","1","","","1"],"k":"e","s":"cons","c":0},"CSCO":{"n":"Cisco","l":"cisco","e":"💻","f":"T","y":1.43,"m":["20","","","22","","","22","","","21","",""],"k":"e","s":"tec","c":0},"NVDA":{"n":"NVIDIA","l":"nvidia","e":"💻","f":"T","y":0.78,"m":["","","","1","","26","","","","1","","23"],"k":"e","s":"tec","c":0},"META":{"n":"Meta","l":"meta-platforms","e":"💻","f":"T","y":0.31,"m":["","","26","","","25","","","28","","","22"],"k":"e","s":"tec","c":0},"AVGO":{"n":"Broadcom","l":"broadcom","e":"💻","f":"T","y":0.82,"m":["","","31","","","30","","","30","","","31"],"k":"e","s":"tec","c":0},"TSM":{"n":"TSMC (Taiwán)","l":"taiwan-semiconductor","e":"💻","f":"T","y":1.35,"m":["7","","","9","","","9","","","8","",""],"k":"e","s":"tec","c":0},"ASML":{"n":"ASML (Países Bajos)","l":"asml","e":"💻","f":"T","y":0.6,"m":["","18","","","5","","","5","","","4",""],"k":"e","s":"tec","c":0},"O":{"n":"Realty Income (locales)","l":"realty-income","e":"🏢","f":"M","y":5.54,"m":["15","13","13","15","15","15","15","14","15","15","13","15"],"k":"e","s":"reit","c":0},"ADC":{"n":"Agree Realty (locales)","l":"agree-realty","e":"🏢","f":"M","y":4.48,"m":["15","13","13","15","14","12","15","14","15","14","13","14"],"k":"e","s":"reit","c":0},"MAIN":{"n":"Main Street Capital","l":"main-street-capital","e":"🏦","f":"M","y":7.83,"m":["15","13","13","15","15","15","15","14","15","15","13","15"],"k":"e","s":"fin","c":0},"NVO":{"n":"Novo Nordisk (Dinamarca)","l":"novo-nordisk","e":"💊","f":"S","y":3.15,"m":["","","","8","","","","25","","","",""],"k":"e","s":"sal","c":0},"TM":{"n":"Toyota (Japón)","l":"toyota","e":"🚗","f":"S","y":2.67,"m":["","","","","","8","","","","","","7"],"k":"e","s":"ind","c":0},"SONY":{"n":"Sony (Japón)","l":"sony","e":"💻","f":"S","y":0.51,"m":["","","","","","8","","","","","","11"],"k":"e","s":"tec","c":0},"BHP":{"n":"BHP (minería)","l":"bhp","e":"⛽","f":"S","y":4.61,"m":["","","26","","","","","","23","","",""],"k":"e","s":"ene","c":0},"RIO":{"n":"Rio Tinto (minería)","l":"rio-tinto","e":"⛽","f":"S","y":5.83,"m":["","","","16","","","","","24","","",""],"k":"e","s":"ene","c":0},"SAN":{"n":"Banco Santander (España)","l":"santander","e":"🏦","f":"S","y":1.88,"m":["","","","","8","","","","","","5",""],"k":"e","s":"fin","c":0},"BABA":{"n":"Alibaba (China)","l":"alibaba","e":"💻","f":"A","y":1.2,"m":["","","","","","","13","","","","",""],"k":"e","s":"tec","c":0},"SAP":{"n":"SAP (Alemania)","l":"sap","e":"💻","f":"A","y":1.09,"m":["","","","","23","","","","","","",""],"k":"e","s":"tec","c":0},"SCHH":{"n":"Edificios · Schwab","l":"schwab","e":"🏢","f":"T","y":2.99,"m":["","","30","","","29","","","28","","","14"],"k":"n","s":"reit","c":0.07},"DGRO":{"n":"Dividendos que suben · iShares","l":"ishares","e":"💵","f":"T","y":1.92,"m":["","","20","","","18","","","18","","","19"],"k":"n","s":"cdiv","c":0.08},"VIG":{"n":"Dividendos que suben · Vanguard","l":"vanguard","e":"💵","f":"T","y":1.53,"m":["","","31","","","30","","","30","","","24"],"k":"n","s":"cdiv","c":0.04},"JEPI":{"n":"Acciones + opciones · JPMorgan","l":"jpmorgan","e":"💵","f":"M","y":8.33,"m":["5","4","4","6","5","3","6","5","3","5","4","3"],"k":"n","s":"cdiv","c":0.35},"AOA":{"n":"Todo en uno 80/20 · iShares","l":"ishares","e":"🧺","f":"T","y":2.3,"m":["","","","7","","","7","","","7","","28"],"k":"m","c":0.15},"AOR":{"n":"Todo en uno 60/40 · iShares","l":"ishares","e":"🧺","f":"T","y":2.8,"m":["","","","7","","","7","","","7","","28"],"k":"m","c":0.15},"AOM":{"n":"Todo en uno 40/60 · iShares","l":"ishares","e":"🧺","f":"T","y":3.3,"m":["","","","7","","","7","","","7","","28"],"k":"m","c":0.15},"AOK":{"n":"Todo en uno 30/70 · iShares","l":"ishares","e":"🧺","f":"M","y":3.6,"m":["","9","8","7","9","7","7","9","8","7","8","7·28"],"k":"m","c":0.15}}, MAPA = {"sect":[["Tecnología","Apple, Microsoft, NVIDIA",[["VGT",0.09,""],["IYW",0.37,""],["XLK",0.08,""]]],["Salud","Eli Lilly, Johnson & Johnson",[["VHT",0.09,""],["IYH",0.37,""],["XLV",0.08,""]]],["Financiero","JPMorgan, Visa, Berkshire",[["VFH",0.09,""],["IYF",0.37,""],["XLF",0.08,""]]],["Energía","Exxon, Chevron",[["VDE",0.09,""],["IYE",0.37,""],["XLE",0.08,""]]],["Industrial","Caterpillar, GE, aviones y trenes",[["VIS",0.09,""],["IYJ",0.37,""],["XLI",0.08,""]]],["Consumo que se puede dejar","Amazon, Tesla, McDonald's",[["VCR",0.09,""],["IYC",0.37,""],["XLY",0.08,""]]],["Consumo de todos los días","Walmart, Costco, P&G, Coca-Cola",[["VDC",0.09,""],["IYK",0.37,""],["XLP",0.08,""]]],["Comunicaciones","Google, Meta, Netflix",[["VOX",0.09,""],["IYZ",0.37,"solo teléfonos"],["XLC",0.08,""]]],["Luz, agua y gas","Las que cobran los servicios",[["VPU",0.09,""],["IDU",0.37,""],["XLU",0.08,""]]],["Materiales","Químicos, minería, acero",[["VAW",0.09,""],["IYM",0.37,""],["XLB",0.08,""]]],["Edificios (bienes raíces)","Depósitos, torres, alquileres",[["VNQ",0.13,""],["IYR",0.37,""],["XLRE",0.08,""]]]],"idx":[["S&P 500","Las 500 más grandes de EE.UU.",[["VOO",0.03,""],["IVV",0.03,""],["SPY",0.09,""],["SCHX",0.03,"parecida"],null]],["S&P 500, versión barata","Mismas 500 empresas",[null,null,["SPYM",0.02,""],null,null]],["Nasdaq 100","Las 100 grandes del Nasdaq: mucha tecnología",[null,null,null,null,["QQQ",0.18,""]]],["Nasdaq 100, versión barata","Las mismas 100",[null,null,null,null,["QQQM",0.15,""]]],["Todo EE.UU.","Grandes, medianas y chicas: miles",[["VTI",0.03,""],["ITOT",0.03,""],["SPTM",0.03,""],["SCHB",0.03,""],null]],["Medianas de EE.UU.","Las que vienen creciendo",[["VO",0.03,""],["IJH",0.05,""],["SPMD",0.03,""],["SCHM",0.03,""],null]],["Chicas de EE.UU.","Más riesgo, más recorrido",[["VB",0.03,""],["IJR",0.06,""],["SPSM",0.03,""],["SCHA",0.03,""],null]],["Países desarrollados de afuera","Europa, Japón, Canadá, Australia",[["VEA",0.03,""],["IEFA",0.08,""],["SPDW",0.03,""],["SCHF",0.03,""],null]],["Países emergentes","China, India, Taiwán, Brasil, México",[["VWO",0.06,""],["IEMG",0.09,""],["SPEM",0.07,""],["SCHE",0.06,""],null]],["Todo el mundo menos EE.UU.","Desarrollados + emergentes",[["VXUS",0.05,""],["IXUS",0.07,""],null,null,null]],["Todo el mundo","EE.UU. y el resto, en una sola",[["VT",0.06,""],["ACWI",0.32,""],null,null,null]],["Las que pagan dividendos","Empresas que pagan más que el promedio",[["VYM",0.04,""],["HDV",0.08,""],["SPYD",0.07,""],["SCHD",0.06,""],null]]],"bon":[["Casi efectivo","Préstamos al gobierno de 0 a 3 meses",[["VBIL",0.06,""],["SGOV",0.09,""],["BIL",0.14,"1–3 meses"],null]],["Gobierno de EE.UU., corto","De 1 a 3 años",[["VGSH",0.03,""],["SHY",0.15,""],["SPTS",0.03,""],["SCHO",0.03,""]]],["Gobierno de EE.UU., medio","De 3 a 10 años",[["VGIT",0.03,"3–10 años"],["IEF",0.15,"7–10 años"],["SPTI",0.03,"3–10 años"],["SCHR",0.03,"3–10 años"]]],["Gobierno de EE.UU., largo","Más de 10 años",[["VGLT",0.03,"10+ años"],["TLT",0.15,"20+ años"],["SPTL",0.03,"10+ años"],["SCHQ",0.03,"10+ años"]]],["Contra la inflación","Bonos que suben con los precios (TIPS)",[["VTIP",0.03,"cortos"],["TIP",0.18,""],["SPIP",0.12,""],["SCHP",0.03,""]]],["Todos los bonos de EE.UU.","Gobierno y empresas, de todos los plazos",[["BND",0.03,""],["AGG",0.03,""],["SPAB",0.03,""],["SCHZ",0.03,""]]],["Bonos de otros países","Gobiernos y empresas de afuera, cubiertos al dólar",[["BNDX",0.07,""],["IAGG",0.07,""],null,null]]]}, GRUPOS = [["Las que seguimos · watchlist Oveja Negra", ["KO", "PG", "WMT", "COST", "UL", "PM", "MCD", "HD", "LOW", "JPM", "BAC", "V", "MA", "AXP", "XOM", "CVX", "MSFT", "AAPL", "IBM"]], ["Las de Warren", ["CB", "MCO", "OXY", "GOOGL"]], ["Las de la clase", ["JNJ", "PEP"]], ["Ojo: cortaron o bajaron el dividendo alguna vez", ["KHC", "PFE", "F"]], ["Otras muy conocidas", ["ABBV", "MO", "T", "VZ", "CAT", "TGT", "CSCO", "NVDA", "META", "AVGO", "TSM", "ASML"]], ["Pagan todos los meses", ["O", "ADC", "MAIN"]], ["Cada 6 meses o una vez al año (de afuera)", ["NVO", "TM", "SONY", "BHP", "RIO", "SAN", "BABA", "SAP"]], ["Canastas de acciones y edificios", ["VOO", "VTI", "VXUS", "VT", "QQQM", "VNQ", "SCHH"]], ["Canastas que te pagan", ["SCHD", "VYM", "HDV", "DGRO", "VIG", "SPYD", "JEPI"]], ["Defensa", ["BND", "BNDX", "SGOV", "SCHP"]]], GEST = {"sect": ["Vanguard", "iShares", "State Street"], "idx": ["Vanguard", "iShares", "State Street", "Schwab", "Invesco"], "bon": ["Vanguard", "iShares", "State Street", "Schwab"]}, GLOGO = {"Vanguard": "vanguard", "iShares": "ishares", "State Street": "spdr-sandp500-etf-tr", "Schwab": "schwab", "Invesco": "invesco"}, SECT = [["cons", "🛒", "Consumo de todos los días"], ["comi", "🍔", "Comida y bebidas"], ["casa", "🔨", "Casa y construcción"], ["fin", "🏦", "Bancos, tarjetas y seguros"], ["ene", "⛽", "Energía y minería"], ["tec", "💻", "Tecnología"], ["sal", "💊", "Salud"], ["ind", "🚗", "Autos e industria"], ["tel", "📶", "Teléfonos e internet"], ["reit", "🏢", "Edificios y locales"], ["cacc", "🧺", "Canastas de acciones"], ["cdiv", "💵", "Canastas que pagan"], ["def", "🛡️", "Defensa: bonos"]];
+  var MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  var FQN = {M:['Mensual','#22C55E'], T:['Trimestral','#F8BA00'], S:['Semestral','#38BDF8'], A:['Anual','#C084FC']};
+  var logo = function(l){ return l ? '<img src="img/logos/' + l + '.svg" alt="" loading="lazy">' : ''; };
+  var idx = function(t){ for (var i = 0; i < filas.length; i++) if (String(filas[i].t).toUpperCase().trim() === t) return i; return -1; };
+  var colDe = function(t){ var i = idx(t); return i < 0 ? '' : COL[filas[i].k === 'm' ? 'n' : filas[i].k]; };
+  var dol = function(x){ return x == null ? '—' : 'US$ ' + (x >= 10 ? String(Math.round(x)) : x.toFixed(2).replace('.', ',')); };
+  function toast(txt){ var el = $('toast'); el.innerHTML = txt; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('on'); }, 2600); }
+  function sumar(t){
+    var i = idx(t);
+    if (i >= 0){ filas.splice(i, 1); pintarFilas(); toast('Saqué ' + t + ' de tu torta.'); return; }
+    var d = DATA[t] || {k:'n'}; filas.push({t:t, k:d.k, p:0, h:''}); pintarFilas();
+    toast('✔ ' + t + ' sumada a tu torta (' + NOM[d.k] + '). Arriba, poné cuánto de cada 100.');
+  }
+  var abierto = '', mapaVer = 'sect', calVer = '', calOrd = '', calSec = '';
+  function pintarMapa(key, dest){
+    var g = GEST[key], h = '<table><tr><th></th>' + g.map(function(x){ return '<th>' + logo(GLOGO[x]) + x + '</th>'; }).join('') + '</tr>';
+    MAPA[key].forEach(function(r){
+      var ps = r[2].filter(Boolean).map(function(c){ return c[1]; }), mn = Math.min.apply(null, ps);
+      h += '<tr><td><div class="mp-r"><b>' + ((DATA[(r[2].filter(Boolean)[0]||[])[0]] || {}).e || '') + ' ' + r[0] + '</b><small>' + r[1] + '</small></div></td>';
+      r[2].forEach(function(c, gi){ if (!c){ h += '<td></td>'; return; } var col = colDe(c[0]);
+        h += '<td><button class="mp-c' + (c[1] === mn && ps.length > 1 ? ' best' : '') + (col ? ' en' : '') + '"' + (col ? ' style="--c:' + col + '"' : '') + ' data-t="' + c[0] + '"><i class="gm">' + g[gi] + '</i><b>' + c[0] + '<span class="mas">' + (col ? '✔' : '+') + '</span></b><span>' + String(c[1]).replace('.', ',') + ' % · ' + dol(c[1] * 10) + '</span>' + (c[2] ? '<i>' + c[2] + '</i>' : '') + '</button></td>'; });
+      h += '</tr>'; });
+    $(dest).innerHTML = h + '</table>';
+    $(dest).querySelectorAll('.mp-c').forEach(function(b){ b.addEventListener('click', function(){ sumar(b.dataset.t); }); });
+  }
+  function filaCal(t){ var d = DATA[t], fq = FQN[d.f] || ['—', '#888'], col = colDe(t);
+    return '<tr' + (col ? ' class="en" style="--c:' + col + '"' : '') + '><td class="nm">' + logo(d.l) + '<b>' + t + '</b><small>' + d.n + '</small></td><td class="se" title="' + ((SECT.filter(function(x){ return x[0] === d.s; })[0] || [])[2] || '') + '">' + d.e + '</td><td class="fq" style="color:' + fq[1] + '">' + fq[0] + '</td><td class="yy">' + (d.y == null ? '—' : dol(d.y * 10)) + '</td><td class="cc">' + (d.c == null ? '—' : dol(d.c * 10)) + '</td>' +
+      d.m.map(function(x, i){ return '<td class="m" data-m="' + MESES[i] + '"' + (x ? ' style="background:' + fq[1] + '"' : ' style="color:#6B6B73"') + '>' + x + '</td>'; }).join('') +
+      '<td class="ad"><button data-t="' + t + '"' + (col ? ' class="ya">✔ Quitar' : '>+ Sumar') + '</button></td></tr>'; }
+  function pintarCal(){
+    var cab = '<tr><th></th><th>Sector</th><th>Paga</th><th>Te paga c/1.000</th><th>Te cobra c/1.000</th>' + MESES.map(function(m){ return '<th>' + m + '</th>'; }).join('') + '<th></th></tr>';
+    var ok = function(t){ var d = DATA[t]; return (!calVer || d.f === calVer) && (!calSec || d.s === calSec); }, h = '<table>' + cab;
+    if (!calOrd){ GRUPOS.forEach(function(g){ var ts = g[1].filter(ok); if (!ts.length) return; h += '<tr><td class="gr" colspan="18">' + g[0] + '</td></tr>' + ts.map(filaCal).join(''); }); }
+    else { var todos = []; GRUPOS.forEach(function(g){ g[1].forEach(function(t){ if (ok(t) && todos.indexOf(t) < 0) todos.push(t); }); });
+      todos.sort(function(a, b){ var A = DATA[a], B = DATA[b]; if (calOrd === 'mas') return (B.y || 0) - (A.y || 0); if (calOrd === 'menos') return (A.y || 0) - (B.y || 0); return (A.c || 0) - (B.c || 0) || (B.y || 0) - (A.y || 0); });
+      h += '<tr><td class="gr" colspan="18">' + {mas:'De las que más pagan a las que menos', menos:'De las que menos pagan a las que más', com:'De la que menos cobra a la que más'}[calOrd] + ' · ' + todos.length + '</td></tr>' + todos.map(filaCal).join(''); }
+    $('cal-tabla').innerHTML = h + '</table>';
+    $('cal-tabla').querySelectorAll('.ad button').forEach(function(b){ b.addEventListener('click', function(){ sumar(b.dataset.t); }); });
+  }
+  var PISTA = {A:'<b>Camino A · todo en uno:</b> una sola canasta ya trae acciones y bonos adentro. No hace falta elegir más; si querés, sumá alguna defensiva.',
+    B:'<b>Camino B · con canastas:</b> elegí <b>canastas</b> para el núcleo (🧺) y <b>defensivas</b> para la defensa (🛡️).',
+    C:'<b>Camino C · solo empresas:</b> elegí <b>empresas</b> en el calendario de dividendos (📅), de sectores distintos, y <b>defensivas</b> para la defensa (🛡️).',
+    D:'<b>Camino D · mixto:</b> el núcleo con <b>canastas y empresas</b> (🧺 + 📅), y <b>defensivas</b> para la defensa (🛡️).'};
+  var REC = {A:['def'], B:['acc','def'], C:['cal','def'], D:['acc','cal','def']};
+  function pintarElige(){
+    $('el-hint').innerHTML = PISTA[cam] || '';
+    document.querySelectorAll('#el-b button').forEach(function(b){ var r = (REC[cam] || []).indexOf(b.dataset.v) >= 0; b.classList.toggle('rec', r); b.classList.toggle('on', abierto === b.dataset.v);
+      var t = b.querySelector('.rt'); if (r && !t){ t = document.createElement('span'); t.className = 'rt'; t.textContent = 'PARA TU CAMINO'; b.querySelector('b').appendChild(t); } if (!r && t) t.remove(); });
+    ['acc','cal','def'].forEach(function(k){ $('el-' + k).classList.toggle('hide', abierto !== k); });
+    if (abierto === 'acc') pintarMapa(mapaVer, 'mp-tabla'); if (abierto === 'def') pintarMapa('bon', 'mp-tabla-d'); if (abierto === 'cal') pintarCal();
+  }
+  document.querySelectorAll('#el-b button').forEach(function(b){ b.addEventListener('click', function(){ abierto = abierto === b.dataset.v ? '' : b.dataset.v; pintarElige(); }); });
+  $('cal-sec').innerHTML = '<button data-v="" class="on">Todos</button>' + SECT.map(function(x){ return '<button data-v="' + x[0] + '">' + x[1] + ' ' + x[2] + '</button>'; }).join('');
+  chips('mp-chips', function(v){ mapaVer = v; pintarElige(); });
+  chips('cal-chips', function(v){ calVer = v; pintarCal(); });
+  chips('cal-ord', function(v){ calOrd = v; pintarCal(); });
+  chips('cal-sec', function(v){ calSec = v; pintarCal(); });
+  function cobros(){
+    if (!DATA) return;
+    var MESL = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    var cap = num('a-cap'), mes = [[],[],[],[],[],[],[],[],[],[],[],[]], tot = 0, sin = [], ya = {};
+    filas.forEach(function(f){ var t = String(f.t).toUpperCase().trim(), d = DATA[t]; ya[t] = 1;
+      if (!d || d.y == null){ if (f.p && f.t) sin.push(/oveja negra/i.test(f.t) ? 'MON' : f.t); return; }
+      var anual = cap * (+f.p || 0) / 100 * d.y / 100, ms = []; d.m.forEach(function(x, i){ if (x) ms.push(i); });
+      if (!ms.length) return; tot += anual; ms.forEach(function(i){ mes[i].push({t:t, d:d, k:f.k, u:anual / ms.length, cero:!f.p}); }); });
+    var vacio = function(l){ return !l.some(function(x){ return !x.cero; }); };
+    var suma = mes.map(function(l){ return l.reduce(function(a, x){ return a + x.u; }, 0); }), vacios = MESES.filter(function(m, i){ return vacio(mes[i]); });
+    var tipo = cam === 'B' ? ['n'] : cam === 'A' ? ['m', 'n'] : ['e'];
+    var idea = function(i){ var c = []; GRUPOS.forEach(function(g){ g[1].forEach(function(t){ var d = DATA[t]; if (d && !ya[t] && d.m[i] && tipo.indexOf(d.k) >= 0 && d.y && d.y < 7 && c.indexOf(t) < 0) c.push(t); }); });
+      if (!c.length && tipo[0] !== 'e'){ tipo = ['e']; c = idea(i); tipo = cam === 'B' ? ['n'] : ['m', 'n']; return c; }
+      return c.sort(function(a, b){ return DATA[b].y - DATA[a].y; }).slice(0, 2); };
+    var h = '<h4>Tu calendario <span>de cobros</span></h4><div class="sub" style="font-size:13px;margin-top:4px">Con lo que elegiste, esto es lo que te entraría cada mes por dividendos (en dólares, por tus ' + fmt(cap) + ').</div>';
+    h += '<div class="tot"><div><small>Por año</small><b>' + fmt(tot) + '</b></div><div><small>Por mes, en promedio</small><b>' + fmt(tot / 12) + '</b></div><div><small>Meses que cobrás</small><b>' + (12 - vacios.length) + ' de 12</b></div></div>';
+    h += '<div class="cg">' + mes.map(function(l, i){
+      if (!l.length){ var id = idea(i); return '<div class="cm vac"><h5>' + MESL[i] + '<span>—</span></h5><div class="sin">Este mes no cobrás.' + (id.length ? '<br>Lo llenan:<br>' + id.map(function(t){ return '<button data-t="' + t + '">+ ' + t + '</button>'; }).join('') : '') + '</div></div>'; }
+      return '<div class="cm' + (vacio(l) ? ' vac' : '') + '"><h5>' + MESL[i] + '<span>' + (vacio(l) ? '—' : fmt(suma[i])) + '</span></h5><ul>' + l.sort(function(a, b){ return b.u - a.u; }).map(function(x){
+        return '<li style="--fc:' + (x.k === 'm' ? '#F8BA00' : COL[x.k] || '#888') + '">' + logo(x.d.l) + '<b>' + x.t + '</b><small>' + (x.cero ? 'poné su %' : dol(x.u)) + '</small></li>'; }).join('') + '</ul>' + (vacio(l) ? '<div class="sin" style="padding-top:0">Todavía no cobrás: poné cuánto de cada 100 en tu lista.</div>' : '') + '</div>'; }).join('') + '</div>';
+    h += '<div class="txt">' + (tot ? (vacios.length ? 'Te quedan <b>' + vacios.length + ' meses sin cobro</b>: tocá una de las que «lo llenan» para sumarla a tu torta.' : '<b>¡Cobrás los 12 meses!</b>') : 'Sumá canastas o empresas que paguen dividendo para ver en qué meses cobrás.') +
+      (sin.length ? '<br><span class="sub" style="font-size:12px">No cuento: ' + sin.join(', ') + ' (no paga dividendo o no tengo sus datos).</span>' : '') +
+      '<br><span class="sub" style="font-size:12px">El mes es cuando te llega el pago, según lo que pagó cada una en el último año. Los dividendos cambian: es una guía, no una promesa. Antes de impuestos.</span></div>';
+    $('a-cob').innerHTML = h;
+    $('a-cob').querySelectorAll('.sin button').forEach(function(bt){ bt.addEventListener('click', function(){ sumar(bt.dataset.t); }); });
+  }
+  var _pf = pintarFilas; pintarFilas = function(){ _pf(); pintarElige(); };
+  var _ch = $('a-cam'); _ch.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(pintarElige, 0); }); });
+  pintarElige(); cobros();
+
+  var h = location.hash.slice(1); var bt = document.querySelector('.tabs button[data-t="' + h + '"]'); if (bt) bt.click();
+})();
+</script>
+<div class="toast" id="toast"></div>
+</body>
+</html>
