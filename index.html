@@ -173,6 +173,15 @@ tr.hit td{background:rgba(248,186,0,.12)}
 .al-lnk{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .al-lnk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#1E1E22;border:1px solid var(--line);color:var(--w);font-weight:800;font-size:14px;text-decoration:none}
 @media(max-width:620px){.s-bar{grid-template-rows:56px 56px auto}.s-bar small{font-size:9px}.s-tab div{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));font-size:12px;padding:8px}}
+.apo-in{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:560px){.apo-in{grid-template-columns:1fr}}
+.neto{margin-top:14px}
+.neto button{font:inherit;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--g);cursor:pointer}
+.neto button.on{border-color:var(--y);color:var(--y)}
+#p-neto{margin-top:10px;font-size:15px;line-height:1.5}
+#p-neto b{color:var(--y);font-size:22px}
+.nopromesa{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--g);font-size:13px;line-height:1.5}
+.nopromesa b{color:var(--y)}
 </style>
 </head>
 <body>
@@ -216,8 +225,31 @@ tr.hit td{background:rgba(248,186,0,.12)}
       <div class="filas" id="a-filas"></div>
       <div class="herr"><button class="add" id="a-add">+ Sumar una canasta o empresa</button><button class="add" id="a-ord">↕ Juntar por tipo</button><span class="sub" style="font-size:13px;margin-top:12px">Arrastrá desde ⠿ para mover una fila.</span></div>
     </div>
+    <div class="card" id="apo">
+      <h3>Paso 3 · <span>tu aporte y hasta dónde puede llegar</span></h3>
+      <div class="sub" style="margin:8px 0 14px">Lo que más hace crecer un portafolio es ponerle dinero seguido. Poné cuánto vas a sumarle y cada cuánto, y mirá hasta dónde puede llegar con los años.</div>
+      <div class="apo-in">
+        <div><label>¿Cuánto vas a sumar cada vez?</label><div class="in"><span>US$</span><input type="number" id="p-imp" value="300" min="0" step="50"></div></div>
+        <div><label>Durante cuántos años</label><div class="in"><input type="number" id="p-anios" value="20" min="1" max="60" step="1"><span>años</span></div></div>
+      </div>
+      <label>¿Cada cuánto?</label>
+      <div class="chips e" id="p-frec"><button data-v="52">Cada semana</button><button data-v="24">Cada quincena</button><button data-v="12" class="on">Cada mes</button><button data-v="4">Cada 3 meses</button></div>
+      <label>Cuánto crece por año</label>
+      <div class="chips e" id="p-rend"><button data-r="10" class="on">📊 Como el S&amp;P 500 · 10 %</button><button data-r="13">S&amp;P + 3 · 13 %</button><button data-r="15">S&amp;P + 5 · 15 %</button></div>
+      <div class="sub" style="font-size:12px;margin-top:8px">La base es el S&amp;P 500: unos 10 % por año en promedio desde 1926, <b>con los dividendos reinvertidos</b>. Con tu portafolio buscamos ganarle por 3 o 5 puntos.</div>
+      <div class="res" style="margin-top:16px">
+        <div class="big"><small>Podrías llegar a (lo que diría tu bróker)</small><b id="p-total">—</b></div>
+        <div><small>Pusiste vos</small><b id="p-puesto">—</b></div>
+        <div><small>Lo que puso el tiempo</small><b id="p-gan" style="color:var(--gr)">—</b></div>
+      </div>
+      <div class="hoy" id="p-hoy"></div>
+      <svg id="p-graf" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="ley"><span><i style="background:var(--bl)"></i>Lo que pusiste</span><span><i style="background:var(--y)"></i>Lo que puso el tiempo</span></div>
+      <div class="neto"><button id="p-infl">➖ Descontar una inflación del 3 % por año</button><div id="p-neto" class="hide"></div></div>
+      <div class="nopromesa">⚠️ <b>Es una proyección, no una promesa.</b> Supone que crece parejo todos los años, y el mercado nunca hace eso: hay años que sube y años que cae. No resta impuestos ni comisiones. Lo que pasó no garantiza lo que viene.</div>
+    </div>
     <div class="card" id="seg">
-      <h3>Paso 3 · <span>aceptá tu portafolio y seguilo</span></h3>
+      <h3>Paso 4 · <span>aceptá tu portafolio y seguilo</span></h3>
       <div class="sub" style="margin-top:8px">Cuando tu torta esté como la querés, aceptala. Desde ese día te muestro, con precios reales de cada día, cuánto sube o baja tu portafolio, y te aviso cuándo te toca ordenarlo.</div>
       <div class="seg-ok"><button class="acepto" id="s-ok">✔ Acepto mi portafolio</button><div class="s-est" id="s-est"></div></div>
       <div class="chips e hide" id="s-modo" style="margin-top:14px"><button data-v="ac" class="on">Desde que lo acepté</button><button data-v="hi">Si lo hubiera armado antes</button></div>
@@ -236,7 +268,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
       <div class="sub" id="s-fuente" style="margin-top:14px;font-size:12px"></div>
     </div>
     <div class="card">
-      <h3>Paso 4 · <span>ordená la mochila a mano</span> (si no aceptaste)</h3>
+      <h3>Paso 5 · <span>ordená la mochila a mano</span> (si no aceptaste)</h3>
       <div class="sub" style="margin-top:8px">Esto no se llena solo: cuando ya tengas tus canastas, abrí tu bróker y copiá cuánto vale hoy cada una. Te dice cuánto mover para volver a tu torta.</div><div class="vhl" id="a-vh"></div>
       <div class="big2" id="a-reb">Todavía no pusiste lo que vale hoy cada una.</div>
     </div>
@@ -246,7 +278,8 @@ tr.hit td{background:rgba(248,186,0,.12)}
     <div class="card">
       <div id="f-proy">
         <label>Lo que ya tenés invertido</label><div class="in"><span>US$</span><input type="number" id="ini" value="1000" min="0" step="100"></div>
-        <label>Lo que ponés por mes</label><div class="in"><span>US$</span><input type="number" id="mes" value="300" min="0" step="50"></div>
+        <label>Lo que sumás cada vez</label><div class="in"><span>US$</span><input type="number" id="mes" value="300" min="0" step="50"></div>
+        <label>¿Cada cuánto?</label><div class="chips" id="frec"><button data-v="52">Semana</button><button data-v="24">Quincena</button><button data-v="12" class="on">Mes</button><button data-v="4">3 meses</button></div>
       </div>
       <div id="f-meta" class="hide">
         <label>¿A cuánto querés llegar?</label><div class="in"><span>US$</span><input type="number" id="obj" value="300000" min="0" step="10000"></div>
@@ -271,8 +304,8 @@ tr.hit td{background:rgba(248,186,0,.12)}
       <div id="f-comun">
         <label>Años</label><div class="in"><input type="number" id="anios" value="30" min="1" max="60" step="1"><span>años</span></div>
         <div id="f-rend">
-        <label>Cuánto crece por año (lo suponés vos)</label><div class="in"><input type="number" id="rend" value="6" min="0" max="15" step="0.5"><span>%</span></div>
-        <div class="chips" id="chips"><button data-r="4">Prudente 4 %</button><button data-r="6" class="on">Del medio 6 %</button><button data-r="8">Con estómago 8 %</button></div>
+        <label>Cuánto crece por año, antes de la inflación</label><div class="in"><input type="number" id="rend" value="10" min="0" max="20" step="0.5"><span>%</span></div>
+        <div class="chips" id="chips"><button data-r="10" class="on">S&amp;P 500 · 10 %</button><button data-r="13">S&amp;P + 3 · 13 %</button><button data-r="15">S&amp;P + 5 · 15 %</button></div>
         <label>Cuánto suben los precios por año (inflación)</label><div class="in"><input type="number" id="infl" value="3" min="0" max="15" step="0.5"><span>%</span></div>
         </div>
       </div>
@@ -313,11 +346,22 @@ tr.hit td{background:rgba(248,186,0,.12)}
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(x){ return 'US$ ' + Math.round(x).toLocaleString('es-AR'); };
   var num = function(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
-  var tab = 'armar', reinv = true;
+  var tab = 'armar', reinv = true, frec = 12, pFrec = 12, pRend = 10;
+  var NFREC = {52:'cada semana', 24:'cada quincena', 12:'cada mes', 4:'cada 3 meses'};
+  function aporte(){
+    var anios = Math.max(1, Math.min(60, Math.round(num('p-anios')))), imp = Math.max(0, num('p-imp'));
+    var s = serie(Math.max(0, num('a-cap')), imp, anios, pRend / 100, pFrec), f = s[s.length - 1];
+    $('p-total').textContent = fmt(f.v); $('p-puesto').textContent = fmt(f.p); $('p-gan').textContent = fmt(f.v - f.p);
+    $('p-hoy').innerHTML = 'Arrancando con ' + fmt(num('a-cap')) + ' y sumando ' + fmt(imp) + ' ' + NFREC[pFrec] + (pFrec === 12 ? '' : ' (' + fmt(imp * pFrec / 12) + ' por mes, en promedio)') + ' durante ' + anios + ' años, creciendo un ' + pRend + ' % por año' + (pRend === 10 ? ' (como el S&amp;P 500)' : ' (el S&amp;P 500 + ' + (pRend - 10) + ')') + ', con los dividendos reinvertidos.';
+    var hoy = Math.pow(1.03, anios);
+    $('p-neto').innerHTML = 'Valor neto aproximado, sin la inflación (en dinero de hoy):<br><b>' + fmt(f.v / hoy) + '</b><br><span style="color:var(--g);font-size:13px">Es lo que podrías comprar con ' + fmt(f.v) + ' dentro de ' + anios + ' años, a los precios de ahora.</span>';
+    grafico(s, 'p-graf');
+  }
 
-  function serie(ini, mes, anios, R){
-    var r = Math.pow(1 + R, 1/12) - 1, v = ini, out = [{a:0, v:ini, p:ini}], p = ini;
-    for (var a = 1; a <= anios; a++){ for (var m = 0; m < 12; m++){ v = v * (1 + r) + mes; p += mes; } out.push({a:a, v:v, p:p}); }
+  function serie(ini, mes, anios, R, k){
+    k = k || 12;
+    var r = Math.pow(1 + R, 1/k) - 1, v = ini, out = [{a:0, v:ini, p:ini}], p = ini;
+    for (var a = 1; a <= anios; a++){ for (var m = 0; m < k; m++){ v = v * (1 + r) + mes; p += mes; } out.push({a:a, v:v, p:p}); }
     return out;
   }
   function mesPara(obj, ini, anios, R){
@@ -325,7 +369,7 @@ tr.hit td{background:rgba(248,186,0,.12)}
     var falta = obj - ini * f; if (falta <= 0) return 0;
     return r === 0 ? falta / n : falta * r / (f - 1);
   }
-  function grafico(s){
+  function grafico(s, id){
     var W = 700, H = 300, L = 70, B = 30, T = 10, max = s[s.length-1].v || 1, n = s.length, bw = (W - L - 10) / n;
     var paso = Math.pow(10, Math.floor(Math.log10(max))); if (max / paso < 3) paso /= 2;
     var g = '';
@@ -337,13 +381,13 @@ tr.hit td{background:rgba(248,186,0,.12)}
       g += '<rect x="'+x+'" y="'+(H-B-hp)+'" width="'+w+'" height="'+hp+'" fill="#38BDF8" rx="2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1"/>';
       if (n <= 16 || d.a % 5 === 0) g += '<text x="'+(x+w/2)+'" y="'+(H-10)+'" fill="#A1A1AA" font-size="11" text-anchor="middle">'+d.a+'</text>';
     });
-    $('graf').innerHTML = g;
+    $(id || 'graf').innerHTML = g;
   }
   function calc(){
     var anios = Math.max(1, Math.min(60, Math.round(num('anios')))), R = num('rend') / 100, inf = num('infl') / 100;
     var defl = Math.pow(1 + inf, anios);
     if (tab === 'proy'){
-      var s = serie(num('ini'), num('mes'), anios, R), f = s[s.length-1];
+      var s = serie(num('ini'), num('mes'), anios, R, frec), f = s[s.length-1];
       $('r-total').textContent = fmt(f.v); $('r-puesto').textContent = fmt(f.p); $('r-gan').textContent = fmt(f.v - f.p);
       $('r-hoy').innerHTML = 'Con una inflación del ' + num('infl') + ' % por año, eso compraría lo mismo que <b>' + fmt(f.v / defl) + '</b> de hoy.';
       grafico(s);
@@ -619,6 +663,14 @@ tr.hit td{background:rgba(248,186,0,.12)}
   document.querySelectorAll('#chips button').forEach(function(b){ b.addEventListener('click', function(){
     $('rend').value = b.dataset.r; document.querySelectorAll('#chips button').forEach(function(x){ x.classList.toggle('on', x === b); }); calc(); }); });
   $('rend').addEventListener('input', function(){ document.querySelectorAll('#chips button').forEach(function(x){ x.classList.toggle('on', x.dataset.r === $('rend').value); }); });
+  function grupo(id, fn){ document.querySelectorAll('#' + id + ' button').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('#' + id + ' button').forEach(function(x){ x.classList.toggle('on', x === b); }); fn(b); }); }); }
+  grupo('frec', function(b){ frec = +b.dataset.v; calc(); });
+  grupo('p-frec', function(b){ pFrec = +b.dataset.v; aporte(); });
+  grupo('p-rend', function(b){ pRend = +b.dataset.r; aporte(); });
+  $('p-infl').addEventListener('click', function(){ var on = this.classList.toggle('on'); $('p-neto').classList.toggle('hide', !on); });
+  ['p-imp', 'p-anios', 'a-cap'].forEach(function(id){ $(id).addEventListener('input', aporte); });
+  aporte();
   document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){
     tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
     $('armar').classList.toggle('hide', tab !== 'armar'); $('grid').classList.toggle('hide', tab === 'armar'); if (tab === 'armar') return;
