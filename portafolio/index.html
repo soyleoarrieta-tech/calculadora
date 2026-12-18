@@ -98,6 +98,39 @@ button:disabled{opacity:.55;cursor:wait}
     return 'Otro aparato';
   }
 
+  var CLAVE_PORT = 'pon-aceptado-v1';
+
+  // Corre adentro de la app: cada vez que el alumno guarda o borra su portafolio, lo sube a la nube;
+  // y cuando vuelve a la pestaña, si en otro aparato cambió, lo trae.
+  function nube(){
+    var K = 'pon-aceptado-v1', sb = window.__ponSb, t = null;
+    if (!sb) return;
+    function subir(){
+      clearTimeout(t);
+      t = setTimeout(async function(){
+        try {
+          var s = await sb.auth.getSession(); var c = s.data.session && s.data.session.user.email;
+          if (!c) return;
+          var v = localStorage.getItem(K), ahora = new Date().toISOString();
+          var r = await sb.from('portafolios').upsert({ email: c.toLowerCase(), datos: v ? JSON.parse(v) : null, actualizado: ahora });
+          if (!r.error) localStorage.setItem('pon-nube-fecha', ahora);
+        } catch (e) {}
+      }, 600);
+    }
+    var set = Storage.prototype.setItem, rem = Storage.prototype.removeItem;
+    Storage.prototype.setItem = function(k, v){ set.call(this, k, v); if (k === K) subir(); };
+    Storage.prototype.removeItem = function(k){ rem.call(this, k); if (k === K) subir(); };
+    document.addEventListener('visibilitychange', async function(){
+      if (document.visibilityState !== 'visible') return;
+      try {
+        var r = await sb.from('portafolios').select('datos, actualizado').maybeSingle();
+        if (r.error || !r.data) return;
+        var a = Date.parse(r.data.actualizado), b = Date.parse(localStorage.getItem('pon-nube-fecha') || 0);
+        if (a && a > (b || 0) + 1000) location.reload();
+      } catch (e) {}
+    });
+  }
+
   async function salir(){ try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} location.replace(location.pathname); }
   $('salir1').onclick = salir; $('salir2').onclick = salir;
 
@@ -107,6 +140,15 @@ button:disabled{opacity:.55;cursor:wait}
     if (r.error) { ver('paso-correo'); msj('No se pudo comprobar tu licencia. Probá de nuevo en un rato.', true); return; }
     if (r.data === 'limite') { ver('paso-tope'); return; }
     if (r.data !== 'ok') { ver('paso-sin'); return; }
+    // El portafolio del alumno vive en la nube: se baja antes de abrir la app, así se ve igual en todos sus aparatos
+    try {
+      var pn = await sb.from('portafolios').select('datos, actualizado').maybeSingle();
+      if (!pn.error) {
+        if (pn.data && pn.data.datos) { localStorage.setItem(CLAVE_PORT, JSON.stringify(pn.data.datos)); localStorage.setItem('pon-nube-fecha', pn.data.actualizado); }
+        else { localStorage.removeItem(CLAVE_PORT); localStorage.removeItem('pon-nube-fecha'); }
+      }
+    } catch (e) {}
+    window.__ponSb = sb;
     var d = await sb.storage.from('app').download('portafolio.html?v=' + Date.now());
     if (d.error || !d.data) { ver('paso-correo'); msj('No se pudo abrir el portafolio. Probá de nuevo en un rato.', true); return; }
     var html = await d.data.text();
@@ -114,7 +156,8 @@ button:disabled{opacity:.55;cursor:wait}
     var barra = '<div id="pon-licencia" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#141417;border-top:1px solid #2A2A30;color:#A1A1AA;font:600 12px Montserrat,system-ui,sans-serif;padding:7px 12px;display:flex;justify-content:center;gap:14px;align-items:center">'
       + '<span style="text-align:center;line-height:1.4">Hecho por <b style="color:#F7F5EE">Wall Street con Leo</b> · Todos los derechos reservados a <b style="color:#F7F5EE">Leo Arrieta Research</b>. Prohibida su copia o distribución.</span>'
       + '<a href="#" id="pon-salir" style="background:#F8BA00;color:#09090A;text-decoration:none;font-weight:800;padding:6px 16px;border-radius:999px;white-space:nowrap">Salir</a></div>'
-      + '<script>document.getElementById("pon-salir").onclick=function(e){e.preventDefault();Object.keys(localStorage).forEach(function(k){if(k.indexOf("sb-")===0)localStorage.removeItem(k)});location.reload()};document.body.style.paddingBottom="70px"<\/script>';
+      + '<script>document.getElementById("pon-salir").onclick=function(e){e.preventDefault();Object.keys(localStorage).forEach(function(k){if(k.indexOf("sb-")===0||k==="pon-aceptado-v1"||k==="pon-nube-fecha")localStorage.removeItem(k)});location.reload()};document.body.style.paddingBottom="70px"<\/script>'
+      + '<script>(' + nube.toString() + ')()<\/script>';
     html = html.replace(/<\/body>/i, barra + '</body>');
     document.open(); document.write(html); document.close();
   }
